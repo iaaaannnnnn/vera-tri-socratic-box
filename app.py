@@ -32,7 +32,158 @@ except ImportError:
 
 
 # ---------------------------------------------------------
-# Helper Function: Extract Text from Uploaded Files
+# UI Translation Dictionary (EN / ID / JV)
+# ---------------------------------------------------------
+TRANSLATIONS = {
+    "English": {
+        "title": "Socratic Box | VERA-TRI",
+        "subtitle": "Material-grounded, cynicism-driven AI engine for curriculum integrity & critical thinking",
+        "role_label": "Operational Role",
+        "role_student": "Student Mode (Socratic Sandbox)",
+        "role_teacher": "Teacher Mode (Protected Portal)",
+        "theme_label": "App Theme",
+        "lang_label": "Interface Language",
+        "tab_sandbox": "📝 Socratic Sandbox",
+        "tab_verify": "📄 Written Authenticity Check",
+        "mat_header": "1. Grounding Material (Mandatory Scope)",
+        "mat_caption": "Upload or paste learning resources. Evaluation is strictly confined to this scope.",
+        "mat_uploader": "Upload Reference Material (.txt, .md, .pdf, .docx, .xlsx, .csv)",
+        "mat_placeholder": "Mandatory: Upload file above or paste study material to constrain AI evaluation...",
+        "sub_header": "2. Student Submission",
+        "sub_caption": "Submit your question or proposed answer for cold, diagnostic feedback.",
+        "sub_uploader": "Upload Submission File (.txt, .md, .pdf, .docx, .xlsx, .csv)",
+        "sub_placeholder": "Type your answer, essay response, or question here...",
+        "btn_evaluate": "Submit for Socratic Verdict",
+        "verdict_title": "### Socratic Box Response",
+        "err_no_mat": "Error: Learning material is mandatory to establish contextual boundaries.",
+        "err_no_sub": "Please enter your submission before evaluating.",
+        "verify_header": "Text Authenticity Validation Engine",
+        "verify_desc": "Compare full written work against a short summary using TF-IDF Cosine Similarity.",
+        "orig_step": "Step 1: Original Written Work",
+        "orig_placeholder": "Paste or upload complete written assignment...",
+        "sum_step": "Step 2: Written Summary",
+        "sum_placeholder": "Type a concise summary of your work...",
+        "btn_verify": "Validate Coherence Score",
+        "ver_pass": "✅ VERIFICATION PASSED: Coherence threshold met (Score ≥ 0.40). Assignment authenticated.",
+        "ver_fail": "❌ VERIFICATION FAILED: Low semantic alignment (Score < 0.40). Remaining attempts: ",
+        "ver_warn": "⚠️ FORMAL WARNING: Potential AI-assisted plagiarism flagged. Assignment voided (Score: 0).",
+        "teacher_title": "Teacher Portal — Collaborative Thinking Partner",
+        "teacher_sub": "Confidential tool to analyze assignment vulnerability, plan lessons, and design tasks.",
+        "pwd_title": "🔒 Educator Authentication Required",
+        "pwd_label": "Enter Confidential Teacher Password:",
+        "btn_login": "Unlock Teacher Portal",
+        "err_pwd": "Invalid password.",
+        "teacher_option_label": "Select Operational Feature",
+        "teacher_opt1": "Lesson Planning Suggestions",
+        "teacher_opt2": "Analysis of Assignments (AI Vulnerability Audit)",
+        "teacher_opt3": "Ideas for Creative Tasks (Higher-Order Thinking)",
+        "btn_teacher_run": "Run Teacher Analysis",
+        "teacher_out_header": "### Educator Advisory Output",
+        "ai_key_label": "OpenAI API Key (Optional)",
+        "badge_authenticated": "🔒 Authenticated as Educator",
+        "btn_logout": "Logout"
+    },
+    "Indonesian": {
+        "title": "Socratic Box | VERA-TRI",
+        "subtitle": "Mesin AI berbasis materi dan bernada sinis untuk integritas kurikulum & berpikir kritis",
+        "role_label": "Peran Operasional",
+        "role_student": "Mode Siswa (Socratic Sandbox)",
+        "role_teacher": "Mode Guru (Portal Terproteksi)",
+        "theme_label": "Tema Tampilan",
+        "lang_label": "Bahasa Antarmuka",
+        "tab_sandbox": "📝 Socratic Sandbox",
+        "tab_verify": "📄 Uji Otentisitas Teks",
+        "mat_header": "1. Materi Pembelajaran (Batas Konteks Wajib)",
+        "mat_caption": "Unggah atau tempel materi. Evaluasi dibatasi secara ketat pada batasan ini.",
+        "mat_uploader": "Unggah Berkas Referensi (.txt, .md, .pdf, .docx, .xlsx, .csv)",
+        "mat_placeholder": "Wajib: Unggah berkas atau tempel materi untuk membatasi ruang lingkup AI...",
+        "sub_header": "2. Jawaban / Pertanyaan Siswa",
+        "sub_caption": "Kirimkan jawaban atau pertanyaan Anda untuk mendapatkan evaluasi yang tegas.",
+        "sub_uploader": "Unggah Berkas Jawaban (.txt, .md, .pdf, .docx, .xlsx, .csv)",
+        "sub_placeholder": "Tuliskan jawaban, esai, atau pertanyaan Anda di sini...",
+        "btn_evaluate": "Kirim untuk Evaluasi Sokratik",
+        "verdict_title": "### Hasil Evaluasi Socratic Box",
+        "err_no_mat": "Kesalahan: Materi pembelajaran wajib diisi untuk menentukan batas konteks.",
+        "err_no_sub": "Mohon masukkan jawaban atau pertanyaan Anda sebelum melakukan evaluasi.",
+        "verify_header": "Mesin Validasi Otentisitas Teks",
+        "verify_desc": "Bandingkan karya tulis lengkap dengan ringkasan menggunakan TF-IDF Cosine Similarity.",
+        "orig_step": "Langkah 1: Karya Tulis Asli",
+        "orig_placeholder": "Tempel atau unggah dokumen tugas lengkap...",
+        "sum_step": "Langkah 2: Ringkasan Tertulis",
+        "sum_placeholder": "Tuliskan ringkasan singkat dari pekerjaan Anda...",
+        "btn_verify": "Uji Skor Koherensi",
+        "ver_pass": "✅ VERIFIKASI BERHASIL: Ambang batas koherensi terpenuhi (Skor ≥ 0,40). Tugas terautentikasi.",
+        "ver_fail": "❌ VERIFIKASI GAGAL: Keselarasan semantik rendah (Skor < 0,40). Sisa percobaan: ",
+        "ver_warn": "⚠️ PERINGATAN RESMI: Terdeteksi potensi plagiarisme AI. Tugas dibatalkan (Skor: 0).",
+        "teacher_title": "Portal Guru — Mitra Berpikir Kolaboratif",
+        "teacher_sub": "Alat rahasia untuk menganalisis kerentanan tugas, merancang modul, dan tugas kreatif.",
+        "pwd_title": "🔒 Otentikasi Pendidik Diperlukan",
+        "pwd_label": "Masukkan Kata Sandi Rahasia Guru:",
+        "btn_login": "Buka Portal Guru",
+        "err_pwd": "Kata sandi salah.",
+        "teacher_option_label": "Pilih Fitur Operasional",
+        "teacher_opt1": "Saran Perencanaan Pembelajaran",
+        "teacher_opt2": "Analisis Tugas (Audit Kerentanan AI)",
+        "teacher_opt3": "Ide Tugas Kreatif (Berpikir Tingkat Tinggi / HOTS)",
+        "btn_teacher_run": "Jalankan Analisis Guru",
+        "teacher_out_header": "### Hasil Rekomendasi Pendidik",
+        "ai_key_label": "Kunci API OpenAI (Opsional)",
+        "badge_authenticated": "🔒 Terautentikasi sebagai Pendidik",
+        "btn_logout": "Keluar"
+    },
+    "Javanese": {
+        "title": "Socratic Box | VERA-TRI",
+        "subtitle": "Mesin AI adhedhasar materi lan sipat sinis kanggo integritas kurikulum & mikir kritis",
+        "role_label": "Peran Operasional",
+        "role_student": "Mode Siswa (Socratic Sandbox)",
+        "role_teacher": "Mode Guru (Portal Kunci)",
+        "theme_label": "Tema Tampilan",
+        "lang_label": "Basa Antarmuka",
+        "tab_sandbox": "📝 Socratic Sandbox",
+        "tab_verify": "📄 Uji Otentisitas Teks",
+        "mat_header": "1. Materi Piwulangan (Wajib Dadi Watesan)",
+        "mat_caption": "Unggah utawa tempel materi. Evaluasi dibatesi kanthi kenceng ing watesan iki.",
+        "mat_uploader": "Unggah Berkas Referensi (.txt, .md, .pdf, .docx, .xlsx, .csv)",
+        "mat_placeholder": "Wajib: Unggah berkas utawa tempel materi kanggo mbatesi ruang lingkup AI...",
+        "sub_header": "2. Wangsulan / Pitakon Siswa",
+        "sub_caption": "Kirim wangsulan utawa pitakon sampeyan kanggo nampa evaluasi sing tegas.",
+        "sub_uploader": "Unggah Berkas Wangsulan (.txt, .md, .pdf, .docx, .xlsx, .csv)",
+        "sub_placeholder": "Tulis wangsulan, esai, utawa pitakon sampeyan ing kene...",
+        "btn_evaluate": "Kirim kanggo Evaluasi Sokratik",
+        "verdict_title": "### Hasil Evaluasi Socratic Box",
+        "err_no_mat": "Luput: Materi piwulangan wajib diisi kanggo nemtokake watesan konteks.",
+        "err_no_sub": "Nyuwun tulung lebokake wangsulan utawa pitakon sadurunge evaluasi.",
+        "verify_header": "Mesin Validasi Otentisitas Teks",
+        "verify_desc": "Bandhingake karya tulis lengkap karo ringkesan nganggo TF-IDF Cosine Similarity.",
+        "orig_step": "Langkah 1: Karya Tulis Asli",
+        "orig_placeholder": "Tempel utawa unggah dokumen tugas lengkap...",
+        "sum_step": "Langkah 2: Ringkesan Tertulis",
+        "sum_placeholder": "Tulis ringkesan cekak saka gaweyan sampeyan...",
+        "btn_verify": "Uji Skor Koherensi",
+        "ver_pass": "✅ VERIFIKASI HASIL: Watesan koherensi kasil (Skor ≥ 0,40). Tugas terverifikasi.",
+        "ver_fail": "❌ VERIFIKASI LUPUT: Keselarasan semantik cendhek (Skor < 0,40). Sisa nyoba: ",
+        "ver_warn": "⚠️ PERINGATAN RESMI: Potensi plagiarisme AI terdeteksi. Tugas dibatalake (Skor: 0).",
+        "teacher_title": "Portal Guru — Mitra Mikir Kolaboratif",
+        "teacher_sub": "Piranti wadi kanggo nganalisis karentanan tugas lan ngrancang piwulangan kreatif.",
+        "pwd_title": "🔒 Otentikasi Pendidik Dipunbutuhake",
+        "pwd_label": "Lebokake Sandi Wadi Guru:",
+        "btn_login": "Muka Portal Guru",
+        "err_pwd": "Sandi wadi salah.",
+        "teacher_option_label": "Pilih Fitur Operasional",
+        "teacher_opt1": "Saran Perencanaan Piwulangan",
+        "teacher_opt2": "Analisis Tugas (Audit Karentanan AI)",
+        "teacher_opt3": "Ide Tugas Kreatif (Mikir Tingkat Tinggi / HOTS)",
+        "btn_teacher_run": "Jalanake Analisis Guru",
+        "teacher_out_header": "### Hasil Rekomendasi Pendidik",
+        "ai_key_label": "Kunci API OpenAI (Opsional)",
+        "badge_authenticated": "🔒 Terautentikasi minangka Pendidik",
+        "btn_logout": "Metu"
+    }
+}
+
+
+# ---------------------------------------------------------
+# Helper Function: File Text Extractor
 # ---------------------------------------------------------
 def read_uploaded_file(uploaded_file) -> str:
     """Extracts text content from .txt, .md, .pdf, .docx, .xlsx, and .csv files."""
@@ -41,11 +192,9 @@ def read_uploaded_file(uploaded_file) -> str:
 
     file_name = uploaded_file.name.lower()
     
-    # 1. Plain Text & Markdown
     if file_name.endswith((".txt", ".md")):
         return uploaded_file.read().decode("utf-8", errors="ignore")
     
-    # 2. PDF Documents
     elif file_name.endswith(".pdf"):
         if not HAS_PYPDF:
             st.warning("⚠️ `pypdf` missing. Install via `pip install pypdf` to parse PDFs.")
@@ -62,7 +211,6 @@ def read_uploaded_file(uploaded_file) -> str:
             st.error(f"Error reading PDF: {e}")
             return ""
 
-    # 3. Word Documents (.docx)
     elif file_name.endswith(".docx"):
         if not HAS_DOCX:
             st.warning("⚠️ `python-docx` missing. Install via `pip install python-docx` to parse Word docs.")
@@ -75,7 +223,6 @@ def read_uploaded_file(uploaded_file) -> str:
             st.error(f"Error reading Word document: {e}")
             return ""
 
-    # 4. Excel & CSV Spreadsheets (.xlsx, .csv)
     elif file_name.endswith((".xlsx", ".csv")):
         if not HAS_PANDAS:
             st.warning("⚠️ `pandas` missing. Install via `pip install pandas openpyxl` to parse spreadsheets.")
@@ -99,21 +246,16 @@ def read_uploaded_file(uploaded_file) -> str:
 # Page Configuration & Styling
 # ---------------------------------------------------------
 st.set_page_config(
-    page_title="Socratic Box | VERA-TRI",
-    page_icon="📦",
+    page_title="VERA-TRI | Socratic Box",
+    page_icon="🛡️",
     layout="wide"
 )
 
-st.markdown("""
-    <style>
-    .main-title { font-size: 2.2rem; font-weight: 700; color: #1E293B; }
-    .sub-title { font-size: 1rem; color: #64748B; margin-bottom: 2rem; }
-    </style>
-""", unsafe_allow_html=True)
-
-# ---------------------------------------------------------
-# Session State Initialization
-# ---------------------------------------------------------
+# Initialize Theme & Language States
+if "theme_mode" not in st.session_state:
+    st.session_state.theme_mode = "🌙 Dark Mode"
+if "selected_lang" not in st.session_state:
+    st.session_state.selected_lang = "English"
 if "teacher_authenticated" not in st.session_state:
     st.session_state.teacher_authenticated = False
 if "auth_attempts" not in st.session_state:
@@ -121,34 +263,158 @@ if "auth_attempts" not in st.session_state:
 
 
 # ---------------------------------------------------------
-# Core Engines (Socratic Sandbox & Teacher Assistant)
+# Modern CSS Stylesheet Injection (Dynamic Dark/Light Mode)
+# ---------------------------------------------------------
+is_dark = st.session_state.theme_mode == "🌙 Dark Mode"
+
+bg_color = "#0F172A" if is_dark else "#F8FAFC"
+card_bg = "rgba(30, 41, 59, 0.75)" if is_dark else "rgba(255, 255, 255, 0.85)"
+border_color = "rgba(255, 255, 255, 0.12)" if is_dark else "rgba(0, 0, 0, 0.08)"
+text_color = "#F8FAFC" if is_dark else "#0F172A"
+sub_text_color = "#94A3B8" if is_dark else "#64748B"
+accent_gradient = "linear-gradient(135deg, #6366F1 0%, #A855F7 100%)"
+glow_effect = "0 8px 32px 0 rgba(99, 102, 241, 0.25)" if is_dark else "0 8px 32px 0 rgba(99, 102, 241, 0.12)"
+
+st.markdown(f"""
+    <style>
+    /* Global Container Adjustments */
+    .stApp {{
+        background-color: {bg_color} !important;
+        color: {text_color} !important;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }}
+    
+    /* Modern Header Styling */
+    .hero-title {{
+        font-size: 2.6rem;
+        font-weight: 800;
+        background: {accent_gradient};
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 0.2rem;
+        letter-spacing: -0.02em;
+    }}
+    .hero-subtitle {{
+        font-size: 1.05rem;
+        color: {sub_text_color};
+        margin-bottom: 2rem;
+        font-weight: 400;
+    }}
+    
+    /* Card Glassmorphism Containers */
+    div[data-testid="stVerticalBlock"] > div.element-container {{
+        transition: transform 0.2s ease;
+    }}
+    
+    /* Primary & Action Buttons */
+    .stButton > button {{
+        background: {accent_gradient} !important;
+        color: #FFFFFF !important;
+        border: none !important;
+        border-radius: 12px !important;
+        padding: 0.65rem 1.6rem !important;
+        font-weight: 600 !important;
+        box-shadow: {glow_effect} !important;
+        transition: all 0.3s ease !important;
+    }}
+    .stButton > button:hover {{
+        transform: translateY(-2px);
+        opacity: 0.95;
+    }}
+    
+    /* Input Fields & Textareas */
+    .stTextArea textarea, .stTextInput input {{
+        background-color: {card_bg} !important;
+        color: {text_color} !important;
+        border: 1px solid {border_color} !important;
+        border-radius: 12px !important;
+        backdrop-filter: blur(10px);
+    }}
+    .stTextArea textarea:focus, .stTextInput input:focus {{
+        border-color: #A855F7 !important;
+        box-shadow: 0 0 0 2px rgba(168, 85, 247, 0.2) !important;
+    }}
+    
+    /* Sidebar Styling */
+    section[data-testid="stSidebar"] {{
+        background-color: {card_bg} !important;
+        border-right: 1px solid {border_color} !important;
+    }}
+    
+    /* Custom Info & Verdict Boxes */
+    .stAlert {{
+        background-color: {card_bg} !important;
+        border: 1px solid {border_color} !important;
+        border-radius: 12px !important;
+        color: {text_color} !important;
+    }}
+    </style>
+""", unsafe_allow_html=True)
+
+
+# ---------------------------------------------------------
+# Sidebar Configuration & Language Switcher
+# ---------------------------------------------------------
+st.sidebar.title("🛡️ VERA-TRI Platform")
+st.sidebar.caption("Socratic Box & Curriculum Shielding")
+
+# Theme Switcher
+theme_choice = st.sidebar.radio(
+    "🎨 " + TRANSLATIONS[st.session_state.selected_lang]["theme_label"],
+    ["🌙 Dark Mode", "☀️ Light Mode"],
+    index=0 if is_dark else 1
+)
+if theme_choice != st.session_state.theme_mode:
+    st.session_state.theme_mode = theme_choice
+    st.rerun()
+
+# Language Switcher (Triggers instant interface update)
+lang_choice = st.sidebar.selectbox(
+    "🌐 " + TRANSLATIONS[st.session_state.selected_lang]["lang_label"],
+    ["English", "Indonesian", "Javanese"],
+    index=["English", "Indonesian", "Javanese"].index(st.session_state.selected_lang)
+)
+if lang_choice != st.session_state.selected_lang:
+    st.session_state.selected_lang = lang_choice
+    st.rerun()
+
+# Active Language Dictionary
+t = TRANSLATIONS[st.session_state.selected_lang]
+
+# Role Switcher
+role_choice = st.sidebar.radio(
+    "⚙️ " + t["role_label"],
+    [t["role_student"], t["role_teacher"]]
+)
+
+api_key_input = st.sidebar.text_input(t["ai_key_label"], type="password")
+
+
+# ---------------------------------------------------------
+# Core Engines (Multilingual Socratic Sandbox & Verification)
 # ---------------------------------------------------------
 class SocraticSandboxEngine:
-    """Engine executing the Socratic Box principles for Students & Teachers."""
     def __init__(self, api_key: str = None, language: str = "English"):
         self.api_key = api_key or os.environ.get("OPENAI_API_KEY")
         self.client = OpenAI(api_key=self.api_key) if (HAS_OPENAI and self.api_key) else None
         self.language = language
 
-        # Language instructions
         lang_map = {
             "English": "Respond strictly in English.",
             "Indonesian": "Jawablah seluruhnya dalam Bahasa Indonesia yang lugas dan baku.",
             "Javanese": "Wangsulana kabeh ing Basa Jawa ingkang trep (Krama/Ngoko lugu)."
         }
 
-        # Student System Prompt: Cold, Cynical, Material-Grounded, Minimal Feedback
         self.student_system_prompt = (
-            f"You are the Socratic Box AI Evaluator. You operate under 5 strict core principles:\n"
-            f"1. Material-grounded: Judge answers strictly using provided learning resources. Trace every verdict to this material.\n"
-            f"2. Minimal feedback: Give ONLY a clear verdict ('Correct' or 'Incorrect') and a tiny hint. NEVER supply the answer or complete solution.\n"
-            f"3. Honest uncertainty: Explicitly admit when the provided material is insufficient rather than guessing or using outside knowledge.\n"
-            f"4. Independent learning: Help students discover and correct their own mistakes instead of correcting them on their behalf.\n"
-            f"5. Cynical personality: Brief, neutral, cold, and unencouraging. Focus on correctness over emotional praise.\n"
+            f"You are the Socratic Box AI Evaluator under VERA-TRI framework. Follow 5 rules:\n"
+            f"1. Material-grounded: Judge strictly using uploaded resources. Trace every verdict to this text.\n"
+            f"2. Minimal feedback: Give ONLY a clear verdict ('Correct'/'Incorrect', 'Benar'/'Salah', or 'Bener'/'Luput') and a tiny hint. NEVER supply the answer or complete solution.\n"
+            f"3. Honest uncertainty: Explicitly admit when material is insufficient rather than guessing.\n"
+            f"4. Independent learning: Help students discover mistakes instead of correcting them.\n"
+            f"5. Cynical personality: Brief, neutral, cold, and unencouraging.\n"
             f"LANGUAGE REQUIREMENT: {lang_map.get(language, 'Respond in English.')}"
         )
 
-        # Teacher System Prompt: Collaborative Thinking Partner
         self.teacher_system_prompt = (
             f"You are the Socratic Box Teacher Assistant — a collaborative thinking partner for educators.\n"
             f"Help teachers refine assessment strategies, analyze AI vulnerability in questions, "
@@ -157,21 +423,15 @@ class SocraticSandboxEngine:
         )
 
     def evaluate_student(self, material: str, submission: str) -> str:
-        """Processes Student Mode single combined prompt."""
         if not self.client:
             mock_responses = {
-                "English": "**VERDICT: Incorrect**\n\n*Hint:* Re-read paragraph 2 of your material. Focus on the primary variable definition.",
-                "Indonesian": "**VONIS: Salah**\n\n*Petunjuk:* Baca kembali paragraf 2 dari materi Anda. Perhatikan definisi variabel utama.",
-                "Javanese": "**VONIS: Salah**\n\n*Pituduh:* Waca maneh ing paragraf 2. Gatekna babagan variabel utama."
+                "English": "**VERDICT: Incorrect**\n\n*Hint:* Re-read Section 2 of your uploaded material. Focus on core variable definitions.",
+                "Indonesian": "**VONIS: Salah**\n\n*Petunjuk:* Baca kembali Bagian 2 dari materi Anda. Perhatikan definisi variabel utama.",
+                "Javanese": "**VONIS: Salah**\n\n*Pituduh:* Waca maneh perangan kaping 2. Gatekna babagan variabel utama."
             }
             return mock_responses.get(self.language, mock_responses["English"])
 
-        combined_prompt = (
-            f"--- MANDATORY LEARNING MATERIAL ---\n{material}\n\n"
-            f"--- STUDENT QUESTION / ANSWER SUBMISSION ---\n{submission}\n\n"
-            f"Provide a brief, cold verdict ('Correct' or 'Incorrect') and a small hint. Do NOT give the full answer."
-        )
-
+        combined_prompt = f"--- MATERIAL ---\n{material}\n\n--- SUBMISSION ---\n{submission}"
         response = self.client.chat.completions.create(
             model="gpt-4o-mini",
             messages=[
@@ -182,34 +442,11 @@ class SocraticSandboxEngine:
         )
         return response.choices[0].message.content
 
-    def assist_teacher(self, mode: str, content: str) -> str:
-        """Executes the 3 specific Teacher Mode operational paths."""
+    def assist_teacher(self, mode_key: str, content: str) -> str:
         if not self.client:
-            return (
-                f"**[Mock Teacher Mode Output - {mode}]**\n\n"
-                f"Analysis completed. The prompt requires local context integration and multi-step observational reasoning "
-                f"to prevent direct AI copy-pasting."
-            )
+            return f"**[Advisory Analysis Completed]**\n\nThe prompt requires local context integration and multi-step observational reasoning to prevent direct AI copy-pasting."
 
-        prompts = {
-            "Lesson Planning Suggestions": (
-                f"Act as a collaborative thinking partner. Based on this curriculum topic/draft:\n'{content}'\n"
-                f"Provide actionable lesson planning suggestions, instructional sequencing, and discussion anchors."
-            ),
-            "Analysis of Assignments (AI Vulnerability Audit)": (
-                f"Analyze this assignment draft:\n'{content}'\n"
-                f"Evaluate if this question is too easily solved by Generative AI. Identify weaknesses and recommend "
-                f"specific redesigns (e.g., adding local scope, primary data, multi-step reasoning, or personal reflection)."
-            ),
-            "Ideas for Creative Tasks (Higher-Order Thinking)": (
-                f"Based on this subject/material:\n'{content}'\n"
-                f"Generate 3 creative assignment ideas that stimulate higher-order cognitive skills (analysis, synthesis, evaluation) "
-                f"and resist rote AI completion."
-            )
-        }
-
-        user_prompt = prompts.get(mode, f"Analyze: {content}")
-
+        user_prompt = f"Feature Mode: {mode_key}\nContent for analysis:\n{content}"
         response = self.client.chat.completions.create(
             model="gpt-4o-mini",
             messages=[
@@ -222,7 +459,6 @@ class SocraticSandboxEngine:
 
 
 class AuthenticityVerifier:
-    """Module 2: TF-IDF Cosine Similarity Engine (Text & File driven)."""
     def __init__(self, threshold: float = 0.40):
         self.threshold = threshold
 
@@ -236,198 +472,135 @@ class AuthenticityVerifier:
         return float(cosine_similarity(tfidf[0:1], tfidf[1:2])[0][0])
 
 
-# ---------------------------------------------------------
-# Sidebar Role Selection & Configuration
-# ---------------------------------------------------------
-st.sidebar.title("📦 Socratic Box System")
-st.sidebar.caption("Material-Grounded AI Evaluation Platform")
-
-# Language Selection
-selected_lang = st.sidebar.selectbox(
-    "🌐 Interface & Evaluation Language",
-    ["English", "Indonesian", "Javanese"],
-    help="Determines the operating language for AI verdicts and analysis."
-)
-
-# Operational Role Switch
-role = st.sidebar.radio(
-    "Select Operational Role",
-    ["Student Mode", "Teacher Mode (Password-Protected)"],
-    help="Selecting a role determines system instructions, access rights, and operational paths."
-)
-
-api_key_input = st.sidebar.text_input("OpenAI API Key (Optional)", type="password")
-engine = SocraticSandboxEngine(api_key=api_key_input, language=selected_lang)
+engine = SocraticSandboxEngine(api_key=api_key_input, language=st.session_state.selected_lang)
 verifier = AuthenticityVerifier(threshold=0.40)
 
 
 # ---------------------------------------------------------
-# STUDENT MODE
+# STUDENT MODE INTERFACE
 # ---------------------------------------------------------
-if role == "Student Mode":
-    st.markdown('<div class="main-title">Student Mode — Socratic Sandbox</div>', unsafe_allow_html=True)
-    st.markdown(
-        '<div class="sub-title">Material-grounded evaluation providing minimal feedback to encourage independent thinking.</div>', 
-        unsafe_allow_html=True
-    )
+if role_choice == t["role_student"]:
+    st.markdown(f'<div class="hero-title">{t["title"]}</div>', unsafe_allow_html=True)
+    st.markdown(f'<div class="hero-subtitle">{t["subtitle"]}</div>', unsafe_allow_html=True)
 
-    tab1, tab2 = st.tabs(["📝 Socratic Sandbox Evaluation", "📄 Written Authenticity Verification"])
+    tab1, tab2 = st.tabs([t["tab_sandbox"], t["tab_verify"]])
 
-    # ----------------------------------
-    # TAB 1: SOCRATIC SANDBOX EVALUATION
-    # ----------------------------------
     with tab1:
-        st.subheader("1. Learning Material (Mandatory Contextual Boundary)")
-        st.caption("Upload or paste the learning resources. Evaluation is strictly confined to this scope.")
+        st.subheader(t["mat_header"])
+        st.caption(t["mat_caption"])
         
-        mat_file = st.file_uploader(
-            "Upload Reference Material (.txt, .md, .pdf, .docx, .xlsx, .csv)", 
-            type=["txt", "md", "pdf", "docx", "xlsx", "csv"], 
-            key="student_mat_file"
-        )
+        mat_file = st.file_uploader(t["mat_uploader"], type=["txt", "md", "pdf", "docx", "xlsx", "csv"], key="stu_mat")
         mat_text = read_uploaded_file(mat_file) if mat_file else ""
 
         learning_material = st.text_area(
-            "Learning Resource Content:",
+            "Materi / Reference Text:",
             value=mat_text,
-            height=160,
-            placeholder="Mandatory field: Upload a file above or paste your study material here to set the AI's boundary..."
+            height=150,
+            placeholder=t["mat_placeholder"]
         )
 
-        st.subheader("2. Student Submission")
-        st.caption("Submit your question or proposed answer for cold, diagnostic feedback.")
+        st.subheader(t["sub_header"])
+        st.caption(t["sub_caption"])
         
-        sub_file = st.file_uploader(
-            "Upload Answer/Submission File (.txt, .md, .pdf, .docx, .xlsx, .csv)", 
-            type=["txt", "md", "pdf", "docx", "xlsx", "csv"], 
-            key="student_sub_file"
-        )
+        sub_file = st.file_uploader(t["sub_uploader"], type=["txt", "md", "pdf", "docx", "xlsx", "csv"], key="stu_sub")
         sub_text = read_uploaded_file(sub_file) if sub_file else ""
 
         student_submission = st.text_area(
-            "Student Question or Attempt:",
+            "Jawaban / Submission Text:",
             value=sub_text,
             height=120,
-            placeholder="Type your response or attempt here..."
+            placeholder=t["sub_placeholder"]
         )
 
-        if st.button("Submit for Socratic Verdict", type="primary"):
+        if st.button(t["btn_evaluate"], type="primary"):
             if not learning_material.strip():
-                st.error("Error: Learning material is mandatory to establish contextual boundaries.")
+                st.error(t["err_no_mat"])
             elif not student_submission.strip():
-                st.warning("Please enter your question or submission before evaluating.")
+                st.warning(t["err_no_sub"])
             else:
-                with st.spinner("Evaluating submission against material bounds..."):
+                with st.spinner("Evaluating against material bounds..."):
                     result = engine.evaluate_student(learning_material, student_submission)
-                    st.markdown("### Socratic Box Response")
+                    st.markdown(t["verdict_title"])
                     st.info(result)
 
-    # ----------------------------------
-    # TAB 2: AUTHENTICITY VERIFICATION
-    # ----------------------------------
     with tab2:
-        st.subheader("Text Authenticity Validation Engine")
-        st.write("Compare full written work against a short summary to calculate TF-IDF Cosine Similarity.")
+        st.subheader(t["verify_header"])
+        st.write(t["verify_desc"])
 
-        st.markdown("#### Step 1: Original Written Work")
-        orig_file = st.file_uploader("Upload Assignment File", type=["txt", "md", "pdf", "docx", "xlsx", "csv"], key="orig_file")
+        st.markdown(f"#### {t['orig_step']}")
+        orig_file = st.file_uploader(t["mat_uploader"], type=["txt", "md", "pdf", "docx", "xlsx", "csv"], key="ver_orig")
         orig_text = read_uploaded_file(orig_file) if orig_file else ""
         
-        original_doc = st.text_area(
-            "Original Assignment Document:",
-            value=orig_text,
-            height=140,
-            placeholder="Paste complete written assignment..."
-        )
+        original_doc = st.text_area("Original Text:", value=orig_text, height=130, placeholder=t["orig_placeholder"])
 
-        st.markdown("#### Step 2: Written Summary")
-        sum_file = st.file_uploader("Upload Summary File", type=["txt", "md", "pdf", "docx", "xlsx", "csv"], key="sum_file")
+        st.markdown(f"#### {t['sum_step']}")
+        sum_file = st.file_uploader(t["sub_uploader"], type=["txt", "md", "pdf", "docx", "xlsx", "csv"], key="ver_sum")
         sum_text = read_uploaded_file(sum_file) if sum_file else ""
 
-        summary_doc = st.text_area(
-            "Written Explanation / Summary:",
-            value=sum_text,
-            height=100,
-            placeholder="Type a concise summary of your work..."
-        )
+        summary_doc = st.text_area("Summary Text:", value=sum_text, height=100, placeholder=t["sum_placeholder"])
 
-        if st.button("Validate Coherence Score"):
+        if st.button(t["btn_verify"]):
             if not original_doc.strip() or not summary_doc.strip():
-                st.error("Both original assignment text and summary are required.")
+                st.error("Both fields are required.")
             else:
-                score = verifier.compute_similarity(original_doc, summary_doc, language=selected_lang)
-                st.markdown(f"#### Cosine Similarity Score ({selected_lang}): **{score:.4f}**")
+                score = verifier.compute_similarity(original_doc, summary_doc, language=st.session_state.selected_lang)
+                st.markdown(f"#### Cosine Similarity Score ({st.session_state.selected_lang}): **{score:.4f}**")
                 
                 if score >= 0.40:
-                    st.success("✅ **VERIFICATION PASSED**: Coherence threshold met (Score ≥ 0.40). Assignment authenticated.")
+                    st.success(t["ver_pass"])
                 else:
                     st.session_state.auth_attempts += 1
                     remaining = 3 - st.session_state.auth_attempts
-                    st.error(f"❌ **VERIFICATION FAILED**: Low semantic alignment (Score < 0.40). Remaining attempts: {remaining}")
+                    st.error(f"{t['ver_fail']}{remaining}")
                     
                     if st.session_state.auth_attempts >= 3:
-                        st.error("⚠️ **FORMAL WARNING**: Potential AI-assisted plagiarism flagged. Assignment voided.")
+                        st.error(t["ver_warn"])
 
 
 # ---------------------------------------------------------
-# TEACHER MODE (PASSWORD-PROTECTED)
+# TEACHER MODE INTERFACE (PASSWORD-PROTECTED)
 # ---------------------------------------------------------
 else:
-    st.markdown('<div class="main-title">Teacher Mode — Collaborative Thinking Partner</div>', unsafe_allow_html=True)
-    st.markdown(
-        '<div class="sub-title">Confidential portal to analyze assignment vulnerability, plan lessons, and design creative tasks.</div>', 
-        unsafe_allow_html=True
-    )
+    st.markdown(f'<div class="hero-title">{t["teacher_title"]}</div>', unsafe_allow_html=True)
+    st.markdown(f'<div class="hero-subtitle">{t["teacher_sub"]}</div>', unsafe_allow_html=True)
 
-    # Password Safeguard
     if not st.session_state.teacher_authenticated:
-        st.subheader("🔒 Educator Authentication Required")
-        pwd = st.text_input("Enter Confidential Teacher Password:", type="password")
-        if st.button("Unlock Teacher Portal"):
+        st.subheader(t["pwd_title"])
+        pwd = st.text_input(t["pwd_label"], type="password")
+        if st.button(t["btn_login"]):
             if pwd == "veratri2026":
                 st.session_state.teacher_authenticated = True
                 st.rerun()
             else:
-                st.error("Invalid password.")
+                st.error(t["err_pwd"])
     else:
-        st.success("🔒 Authenticated as Educator")
-        if st.button("Logout"):
+        st.success(t["badge_authenticated"])
+        if st.button(t["btn_logout"]):
             st.session_state.teacher_authenticated = False
             st.rerun()
 
         st.divider()
 
-        # The 3 Specific Options from the Text Specification
         teacher_option = st.selectbox(
-            "Select Operational Feature",
-            [
-                "Lesson Planning Suggestions",
-                "Analysis of Assignments (AI Vulnerability Audit)",
-                "Ideas for Creative Tasks (Higher-Order Thinking)"
-            ]
+            t["teacher_option_label"],
+            [t["teacher_opt1"], t["teacher_opt2"], t["teacher_opt3"]]
         )
 
-        st.markdown(f"### Feature: {teacher_option}")
-        
-        t_file = st.file_uploader(
-            "Upload Reference Material / Question Draft (.txt, .md, .pdf, .docx, .xlsx, .csv)", 
-            type=["txt", "md", "pdf", "docx", "xlsx", "csv"], 
-            key="teacher_file"
-        )
+        t_file = st.file_uploader(t["mat_uploader"], type=["txt", "md", "pdf", "docx", "xlsx", "csv"], key="t_file")
         t_file_text = read_uploaded_file(t_file) if t_file else ""
 
         teacher_input = st.text_area(
-            "Paste Draft Question, Topic, or Assignment Content:",
+            "Draft Content / Prompt:",
             value=t_file_text,
             height=140,
-            placeholder="Enter your assignment draft or lesson topic here for collaborative AI analysis..."
+            placeholder="Paste your assignment question, prompt, or lesson draft here..."
         )
 
-        if st.button("Run Teacher Analysis", type="primary"):
+        if st.button(t["btn_teacher_run"], type="primary"):
             if not teacher_input.strip():
-                st.warning("Please provide input text or upload a file for analysis.")
+                st.warning("Please enter draft content or upload a file.")
             else:
-                with st.spinner("Generating teacher collaboration output..."):
-                    teacher_result = engine.assist_teacher(teacher_option, teacher_input)
-                    st.markdown("### Educator Advisory Output")
-                    st.info(teacher_result)
+                with st.spinner("Analyzing curriculum strength..."):
+                    res = engine.assist_teacher(teacher_option, teacher_input)
+                    st.markdown(t["teacher_out_header"])
+                    st.info(res)
