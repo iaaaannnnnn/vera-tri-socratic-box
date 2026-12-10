@@ -67,16 +67,26 @@ TRANSLATIONS = {
         "ver_pass": "✅ VERIFICATION PASSED: Coherence threshold met (Score ≥ 0.40). Assignment authenticated.",
         "ver_fail": "❌ VERIFICATION FAILED: Low semantic alignment (Score < 0.40). Remaining attempts: ",
         "ver_warn": "⚠️ FORMAL WARNING: Potential AI-assisted plagiarism flagged. Assignment voided (Score: 0).",
-        "teacher_title": "Teacher Portal — Collaborative Thinking Partner",
-        "teacher_sub": "Confidential tool to analyze assignment vulnerability, plan lessons, and design tasks.",
+        "teacher_title": "Teacher Portal — Collaborative Thinking & Grading Suite",
+        "teacher_sub": "Confidential workspace to grade student submissions, audit AI vulnerability, and plan lessons.",
         "pwd_title": "🔒 Educator Authentication Required",
         "pwd_label": "Enter Confidential Teacher Password:",
         "btn_login": "Unlock Teacher Portal",
         "err_pwd": "Invalid password.",
         "teacher_option_label": "Select Operational Feature",
-        "teacher_opt1": "Lesson Planning Suggestions",
+        "teacher_opt1": "AI Grading Assistant (Rubric-Based Evaluation)",
         "teacher_opt2": "Analysis of Assignments (AI Vulnerability Audit)",
-        "teacher_opt3": "Ideas for Creative Tasks (Higher-Order Thinking)",
+        "teacher_opt3": "Lesson Planning Suggestions",
+        "teacher_opt4": "Ideas for Creative Tasks (Higher-Order Thinking)",
+        "rubric_header": "1. Grading Rubric & Answer Key (Mandatory)",
+        "rubric_uploader": "Upload Rubric / Answer Key (.txt, .md, .pdf, .docx, .xlsx, .csv)",
+        "rubric_placeholder": "Paste grading criteria, point weights, and expected key concepts...",
+        "grade_sub_header": "2. Student Work to Grade",
+        "grade_sub_uploader": "Upload Student Assignment (.txt, .md, .pdf, .docx, .xlsx, .csv)",
+        "grade_sub_placeholder": "Paste the student's essay, code explanation, or answer here...",
+        "btn_grade": "Grade Submission",
+        "grade_out_header": "### Automated Grading & Feedback Report",
+        "btn_download_report": "Download Grading Report (.txt)",
         "btn_teacher_run": "Run Teacher Analysis",
         "teacher_out_header": "### Educator Advisory Output",
         "ai_key_label": "OpenAI API Key (Optional)",
@@ -115,16 +125,26 @@ TRANSLATIONS = {
         "ver_pass": "✅ VERIFIKASI BERHASIL: Ambang batas koherensi terpenuhi (Skor ≥ 0,40). Tugas terautentikasi.",
         "ver_fail": "❌ VERIFIKASI GAGAL: Keselarasan semantik rendah (Skor < 0,40). Sisa percobaan: ",
         "ver_warn": "⚠️ PERINGATAN RESMI: Terdeteksi potensi plagiarisme AI. Tugas dibatalkan (Skor: 0).",
-        "teacher_title": "Portal Guru — Mitra Berpikir Kolaboratif",
-        "teacher_sub": "Alat rahasia untuk menganalisis kerentanan tugas, merancang modul, dan tugas kreatif.",
+        "teacher_title": "Portal Guru — Asisten Penilaian & Mitra Berpikir",
+        "teacher_sub": "Ruang kerja rahasia untuk menilai tugas siswa secara otomatis, audit kerentanan AI, dan perencanaan ajar.",
         "pwd_title": "🔒 Otentikasi Pendidik Diperlukan",
         "pwd_label": "Masukkan Kata Sandi Rahasia Guru:",
         "btn_login": "Buka Portal Guru",
         "err_pwd": "Kata sandi salah.",
         "teacher_option_label": "Pilih Fitur Operasional",
-        "teacher_opt1": "Saran Perencanaan Pembelajaran",
+        "teacher_opt1": "Asisten Penilaian AI (Evaluasi Berbasis Rubrik)",
         "teacher_opt2": "Analisis Tugas (Audit Kerentanan AI)",
-        "teacher_opt3": "Ide Tugas Kreatif (Berpikir Tingkat Tinggi / HOTS)",
+        "teacher_opt3": "Saran Perencanaan Pembelajaran",
+        "teacher_opt4": "Ide Tugas Kreatif (Berpikir Tingkat Tinggi / HOTS)",
+        "rubric_header": "1. Rubrik Penilaian & Kunci Jawaban (Wajib)",
+        "rubric_uploader": "Unggah Rubrik / Kunci Jawaban (.txt, .md, .pdf, .docx, .xlsx, .csv)",
+        "rubric_placeholder": "Tempel kriteria penilaian, bobot poin, dan konsep kunci yang diharapkan...",
+        "grade_sub_header": "2. Jawaban Siswa yang Akan Dinilai",
+        "grade_sub_uploader": "Unggah Berkas Tugas Siswa (.txt, .md, .pdf, .docx, .xlsx, .csv)",
+        "grade_sub_placeholder": "Tempel esai atau jawaban siswa di sini...",
+        "btn_grade": "Nilai Jawaban Siswa",
+        "grade_out_header": "### Laporan Penilaian & Umpan Balik Otomatis",
+        "btn_download_report": "Unduh Laporan Nilai (.txt)",
         "btn_teacher_run": "Jalankan Analisis Guru",
         "teacher_out_header": "### Hasil Rekomendasi Pendidik",
         "ai_key_label": "Kunci API OpenAI (Opsional)",
@@ -163,16 +183,26 @@ TRANSLATIONS = {
         "ver_pass": "✅ VERIFIKASI HASIL: Watesan koherensi kasil (Skor ≥ 0,40). Tugas terverifikasi.",
         "ver_fail": "❌ VERIFIKASI LUPUT: Keselarasan semantik cendhek (Skor < 0,40). Sisa nyoba: ",
         "ver_warn": "⚠️ PERINGATAN RESMI: Potensi plagiarisme AI terdeteksi. Tugas dibatalake (Skor: 0).",
-        "teacher_title": "Portal Guru — Mitra Mikir Kolaboratif",
-        "teacher_sub": "Piranti wadi kanggo nganalisis karentanan tugas lan ngrancang piwulangan kreatif.",
+        "teacher_title": "Portal Guru — Asisten Biji & Mitra Mikir",
+        "teacher_sub": "Piranti wadi kanggo mbiji tugas siswa kanthi otomatis, audit karentanan AI, lan rencana piwulangan.",
         "pwd_title": "🔒 Otentikasi Pendidik Dipunbutuhake",
         "pwd_label": "Lebokake Sandi Wadi Guru:",
         "btn_login": "Muka Portal Guru",
         "err_pwd": "Sandi wadi salah.",
         "teacher_option_label": "Pilih Fitur Operasional",
-        "teacher_opt1": "Saran Perencanaan Piwulangan",
+        "teacher_opt1": "Asisten Biji AI (Evaluasi Adhedhasar Rubrik)",
         "teacher_opt2": "Analisis Tugas (Audit Karentanan AI)",
-        "teacher_opt3": "Ide Tugas Kreatif (Mikir Tingkat Tinggi / HOTS)",
+        "teacher_opt3": "Saran Perencanaan Piwulangan",
+        "teacher_opt4": "Ide Tugas Kreatif (Mikir Tingkat Tinggi / HOTS)",
+        "rubric_header": "1. Rubrik Biji & Kunci Wangsulan (Wajib)",
+        "rubric_uploader": "Unggah Rubrik / Kunci Wangsulan (.txt, .md, .pdf, .docx, .xlsx, .csv)",
+        "rubric_placeholder": "Tempel kriteria biji, bobot poin, lan konsep utama sing dikarepake...",
+        "grade_sub_header": "2. Wangsulan Siswa sing Arep Dibiji",
+        "grade_sub_uploader": "Unggah Berkas Tugas Siswa (.txt, .md, .pdf, .docx, .xlsx, .csv)",
+        "grade_sub_placeholder": "Tempel esai utawa wangsulan siswa ing kene...",
+        "btn_grade": "Biji Wangsulan Siswa",
+        "grade_out_header": "### Laporan Biji & Evaluasi Otomatis",
+        "btn_download_report": "Undhuh Laporan Biji (.txt)",
         "btn_teacher_run": "Jalanake Analisis Guru",
         "teacher_out_header": "### Hasil Rekomendasi Pendidik",
         "ai_key_label": "Kunci API OpenAI (Opsional)",
@@ -251,7 +281,6 @@ st.set_page_config(
     layout="wide"
 )
 
-# Initialize Theme & Language States
 if "theme_mode" not in st.session_state:
     st.session_state.theme_mode = "🌙 Dark Mode"
 if "selected_lang" not in st.session_state:
@@ -260,54 +289,161 @@ if "teacher_authenticated" not in st.session_state:
     st.session_state.teacher_authenticated = False
 if "auth_attempts" not in st.session_state:
     st.session_state.auth_attempts = 0
+if "last_grade_report" not in st.session_state:
+    st.session_state.last_grade_report = ""
 
 
 # ---------------------------------------------------------
-# Modern CSS Stylesheet Injection (Dynamic Dark/Light Mode)
+# Complete Light & Dark Mode CSS Theme Engine
 # ---------------------------------------------------------
 is_dark = st.session_state.theme_mode == "🌙 Dark Mode"
 
-bg_color = "#0F172A" if is_dark else "#F8FAFC"
-card_bg = "rgba(30, 41, 59, 0.75)" if is_dark else "rgba(255, 255, 255, 0.85)"
-border_color = "rgba(255, 255, 255, 0.12)" if is_dark else "rgba(0, 0, 0, 0.08)"
-text_color = "#F8FAFC" if is_dark else "#0F172A"
-sub_text_color = "#94A3B8" if is_dark else "#64748B"
-accent_gradient = "linear-gradient(135deg, #6366F1 0%, #A855F7 100%)"
-glow_effect = "0 8px 32px 0 rgba(99, 102, 241, 0.25)" if is_dark else "0 8px 32px 0 rgba(99, 102, 241, 0.12)"
+if is_dark:
+    bg_color = "#0B1120"
+    sidebar_bg = "#111827"
+    surface_bg = "#1E293B"
+    surface_hover = "#334155"
+    border_color = "#334155"
+    text_primary = "#F8FAFC"
+    text_secondary = "#94A3B8"
+    placeholder_color = "#64748B"
+    color_scheme = "dark"
+    glow_effect = "0 8px 28px rgba(99, 102, 241, 0.30)"
+else:
+    bg_color = "#F1F5F9"
+    sidebar_bg = "#FFFFFF"
+    surface_bg = "#FFFFFF"
+    surface_hover = "#E2E8F0"
+    border_color = "#CBD5E1"
+    text_primary = "#0F172A"
+    text_secondary = "#475569"
+    placeholder_color = "#64748B"
+    color_scheme = "light"
+    glow_effect = "0 4px 14px rgba(99, 102, 241, 0.16)"
+
+accent_gradient = "linear-gradient(135deg, #4F46E5 0%, #9333EA 100%)"
 
 st.markdown(f"""
     <style>
-    /* Global Container Adjustments */
-    .stApp {{
+    :root {{
+        color-scheme: {color_scheme};
+    }}
+
+    /* Main App & Top Header Bar */
+    .stApp, [data-testid="stAppViewContainer"], [data-testid="stHeader"] {{
         background-color: {bg_color} !important;
-        color: {text_color} !important;
+        color: {text_primary} !important;
         font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     }}
-    
-    /* Modern Header Styling */
+
+    /* Sidebar Container */
+    section[data-testid="stSidebar"], section[data-testid="stSidebar"] > div {{
+        background-color: {sidebar_bg} !important;
+        border-right: 1px solid {border_color} !important;
+    }}
+
+    /* Global Typography & Markdown Text */
+    .stApp h1, .stApp h2, .stApp h3, .stApp h4, .stApp h5, .stApp h6,
+    .stApp p, .stApp span, .stApp label, .stApp li,
+    [data-testid="stMarkdownContainer"] p,
+    [data-testid="stMarkdownContainer"] li,
+    [data-testid="stMarkdownContainer"] strong,
+    [data-testid="stCaptionContainer"] {{
+        color: {text_primary} !important;
+    }}
+
+    /* Hero Title & Subtitle */
     .hero-title {{
         font-size: 2.6rem;
         font-weight: 800;
         background: {accent_gradient};
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
-        margin-bottom: 0.2rem;
+        margin-bottom: 0.25rem;
         letter-spacing: -0.02em;
     }}
     .hero-subtitle {{
         font-size: 1.05rem;
-        color: {sub_text_color};
-        margin-bottom: 2rem;
-        font-weight: 400;
+        color: {text_secondary} !important;
+        margin-bottom: 1.75rem;
+        font-weight: 500;
     }}
-    
-    /* Card Glassmorphism Containers */
-    div[data-testid="stVerticalBlock"] > div.element-container {{
-        transition: transform 0.2s ease;
+
+    /* Tabs Styling */
+    button[data-baseweb="tab"] {{
+        background-color: transparent !important;
+        color: {text_secondary} !important;
+        font-weight: 600 !important;
     }}
-    
-    /* Primary & Action Buttons */
-    .stButton > button {{
+    button[data-baseweb="tab"][aria-selected="true"] {{
+        color: #6366F1 !important;
+        border-bottom-color: #6366F1 !important;
+    }}
+    button[data-baseweb="tab"] p {{
+        color: inherit !important;
+    }}
+
+    /* Textareas & Text Inputs */
+    .stTextArea textarea, .stTextInput input {{
+        background-color: {surface_bg} !important;
+        color: {text_primary} !important;
+        caret-color: {text_primary} !important;
+        border: 1.5px solid {border_color} !important;
+        border-radius: 12px !important;
+        font-size: 0.95rem !important;
+    }}
+    .stTextArea textarea::placeholder, .stTextInput input::placeholder {{
+        color: {placeholder_color} !important;
+        opacity: 1 !important;
+    }}
+    .stTextArea textarea:focus, .stTextInput input:focus {{
+        border-color: #6366F1 !important;
+        box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2) !important;
+    }}
+
+    /* Selectbox / Dropdown Menus */
+    div[data-baseweb="select"] > div {{
+        background-color: {surface_bg} !important;
+        color: {text_primary} !important;
+        border: 1.5px solid {border_color} !important;
+        border-radius: 10px !important;
+    }}
+    div[data-baseweb="select"] span, div[data-baseweb="select"] svg {{
+        color: {text_primary} !important;
+        fill: {text_primary} !important;
+    }}
+    ul[data-baseweb="menu"] {{
+        background-color: {surface_bg} !important;
+        border: 1px solid {border_color} !important;
+    }}
+    ul[data-baseweb="menu"] li {{
+        color: {text_primary} !important;
+        background-color: {surface_bg} !important;
+    }}
+    ul[data-baseweb="menu"] li:hover {{
+        background-color: {surface_hover} !important;
+    }}
+
+    /* File Uploader Dropzone */
+    [data-testid="stFileUploaderDropzone"] {{
+        background-color: {surface_bg} !important;
+        border: 1.5px dashed {border_color} !important;
+        border-radius: 12px !important;
+    }}
+    [data-testid="stFileUploaderDropzone"] span,
+    [data-testid="stFileUploaderDropzone"] small,
+    [data-testid="stFileUploaderDropzone"] div {{
+        color: {text_primary} !important;
+    }}
+    [data-testid="stFileUploaderDropzone"] button {{
+        background: {surface_hover} !important;
+        color: {text_primary} !important;
+        border: 1px solid {border_color} !important;
+        box-shadow: none !important;
+    }}
+
+    /* Primary & Download Buttons */
+    .stButton > button, .stDownloadButton > button {{
         background: {accent_gradient} !important;
         color: #FFFFFF !important;
         border: none !important;
@@ -315,38 +451,29 @@ st.markdown(f"""
         padding: 0.65rem 1.6rem !important;
         font-weight: 600 !important;
         box-shadow: {glow_effect} !important;
-        transition: all 0.3s ease !important;
+        transition: all 0.25s ease !important;
     }}
-    .stButton > button:hover {{
+    .stButton > button p, .stDownloadButton > button p {{
+        color: #FFFFFF !important;
+    }}
+    .stButton > button:hover, .stDownloadButton > button:hover {{
         transform: translateY(-2px);
         opacity: 0.95;
     }}
-    
-    /* Input Fields & Textareas */
-    .stTextArea textarea, .stTextInput input {{
-        background-color: {card_bg} !important;
-        color: {text_color} !important;
-        border: 1px solid {border_color} !important;
-        border-radius: 12px !important;
-        backdrop-filter: blur(10px);
-    }}
-    .stTextArea textarea:focus, .stTextInput input:focus {{
-        border-color: #A855F7 !important;
-        box-shadow: 0 0 0 2px rgba(168, 85, 247, 0.2) !important;
-    }}
-    
-    /* Sidebar Styling */
-    section[data-testid="stSidebar"] {{
-        background-color: {card_bg} !important;
-        border-right: 1px solid {border_color} !important;
-    }}
-    
-    /* Custom Info & Verdict Boxes */
+
+    /* Info / Success / Warning / Error Alerts */
     .stAlert {{
-        background-color: {card_bg} !important;
-        border: 1px solid {border_color} !important;
+        background-color: {surface_bg} !important;
+        border: 1.5px solid {border_color} !important;
         border-radius: 12px !important;
-        color: {text_color} !important;
+    }}
+    .stAlert p, .stAlert span, .stAlert li {{
+        color: {text_primary} !important;
+    }}
+
+    /* Horizontal Divider */
+    hr {{
+        border-color: {border_color} !important;
     }}
     </style>
 """, unsafe_allow_html=True)
@@ -356,9 +483,8 @@ st.markdown(f"""
 # Sidebar Configuration & Language Switcher
 # ---------------------------------------------------------
 st.sidebar.title("🛡️ VERA-TRI Platform")
-st.sidebar.caption("Socratic Box & Curriculum Shielding")
+st.sidebar.caption("Socratic Box & AI Grading Suite")
 
-# Theme Switcher
 theme_choice = st.sidebar.radio(
     "🎨 " + TRANSLATIONS[st.session_state.selected_lang]["theme_label"],
     ["🌙 Dark Mode", "☀️ Light Mode"],
@@ -368,7 +494,6 @@ if theme_choice != st.session_state.theme_mode:
     st.session_state.theme_mode = theme_choice
     st.rerun()
 
-# Language Switcher (Triggers instant interface update)
 lang_choice = st.sidebar.selectbox(
     "🌐 " + TRANSLATIONS[st.session_state.selected_lang]["lang_label"],
     ["English", "Indonesian", "Javanese"],
@@ -378,10 +503,8 @@ if lang_choice != st.session_state.selected_lang:
     st.session_state.selected_lang = lang_choice
     st.rerun()
 
-# Active Language Dictionary
 t = TRANSLATIONS[st.session_state.selected_lang]
 
-# Role Switcher
 role_choice = st.sidebar.radio(
     "⚙️ " + t["role_label"],
     [t["role_student"], t["role_teacher"]]
@@ -391,7 +514,7 @@ api_key_input = st.sidebar.text_input(t["ai_key_label"], type="password")
 
 
 # ---------------------------------------------------------
-# Core Engines (Multilingual Socratic Sandbox & Verification)
+# Core Engines (Socratic Sandbox, AI Grader & Verification)
 # ---------------------------------------------------------
 class SocraticSandboxEngine:
     def __init__(self, api_key: str = None, language: str = "English"):
@@ -406,7 +529,7 @@ class SocraticSandboxEngine:
         }
 
         self.student_system_prompt = (
-            f"You are the Socratic Box AI Evaluator under VERA-TRI framework. Follow 5 rules:\n"
+            f"You are the Socratic Box AI Evaluator under the VERA-TRI framework. Follow 5 strict rules:\n"
             f"1. Material-grounded: Judge strictly using uploaded resources. Trace every verdict to this text.\n"
             f"2. Minimal feedback: Give ONLY a clear verdict ('Correct'/'Incorrect', 'Benar'/'Salah', or 'Bener'/'Luput') and a tiny hint. NEVER supply the answer or complete solution.\n"
             f"3. Honest uncertainty: Explicitly admit when material is insufficient rather than guessing.\n"
@@ -419,6 +542,17 @@ class SocraticSandboxEngine:
             f"You are the Socratic Box Teacher Assistant — a collaborative thinking partner for educators.\n"
             f"Help teachers refine assessment strategies, analyze AI vulnerability in questions, "
             f"suggest higher-order tasks, and design effective lesson plans.\n"
+            f"LANGUAGE REQUIREMENT: {lang_map.get(language, 'Respond in English.')}"
+        )
+
+        self.grading_system_prompt = (
+            f"You are a rigorous, objective AI Grading Assistant for educators.\n"
+            f"Evaluate the student's submission strictly against the provided grading rubric and answer key.\n"
+            f"Provide:\n"
+            f"1. Overall Numeric Score (0-100)\n"
+            f"2. Criterion-by-Criterion Breakdown\n"
+            f"3. Key Strengths & Conceptual Gaps\n"
+            f"4. Actionable Feedback for the Student\n"
             f"LANGUAGE REQUIREMENT: {lang_map.get(language, 'Respond in English.')}"
         )
 
@@ -442,9 +576,50 @@ class SocraticSandboxEngine:
         )
         return response.choices[0].message.content
 
+    def grade_submission(self, rubric: str, submission: str) -> str:
+        if not self.client:
+            mock_grades = {
+                "English": (
+                    "**OVERALL SCORE: 78 / 100**\n\n"
+                    "**Criterion Breakdown:**\n"
+                    "- Core Concept Accuracy: 40/50 (Main definition correct, secondary mechanism incomplete)\n"
+                    "- Evidence & Grounding: 23/30 (References key material but lacks specific examples)\n"
+                    "- Clarity & Structure: 15/20 (Logical flow, concise phrasing)\n\n"
+                    "**Feedback:** Solid foundational grasp of the primary concept, but expand on how the variables interact under edge cases."
+                ),
+                "Indonesian": (
+                    "**SKOR KESELURUHAN: 78 / 100**\n\n"
+                    "**Rincian Kriteria:**\n"
+                    "- Ketepatan Konsep Utama: 40/50 (Definisi utama benar, mekanisme lanjutan belum lengkap)\n"
+                    "- Bukti & Landasan Materi: 23/30 (Merujuk materi inti namun kurang contoh spesifik)\n"
+                    "- Kejelasan & Struktur: 15/20 (Alur logis dan ringkas)\n\n"
+                    "**Umpan Balik:** Pemahaman dasar sudah baik, namun perlu penjelasan lebih mendalam terkait hubungan antarvariabel."
+                ),
+                "Javanese": (
+                    "**BIJI TOTAL: 78 / 100**\n\n"
+                    "**Rincian Kriteria:**\n"
+                    "- Ketepatan Konsep Utama: 40/50 (Definisi utama bener, nanging mekanisme terusan durung jangkep)\n"
+                    "- Landhesan Materi: 23/30 (Ngarah ing materi inti nanging kurang tuladha)\n"
+                    "- Struktur Basa: 15/20 (Runut lan cetha)\n\n"
+                    "**Evaluasi:** Pangerten dhasar wis apik, nanging perlu njlentrehake maneh gegayutan antarvariabel."
+                )
+            }
+            return mock_grades.get(self.language, mock_grades["English"])
+
+        user_prompt = f"--- GRADING RUBRIC / ANSWER KEY ---\n{rubric}\n\n--- STUDENT SUBMISSION ---\n{submission}"
+        response = self.client.chat.completions.create(
+            model="gpt-4o-mini",
+            messages=[
+                {"role": "system", "content": self.grading_system_prompt},
+                {"role": "user", "content": user_prompt}
+            ],
+            temperature=0.2
+        )
+        return response.choices[0].message.content
+
     def assist_teacher(self, mode_key: str, content: str) -> str:
         if not self.client:
-            return f"**[Advisory Analysis Completed]**\n\nThe prompt requires local context integration and multi-step observational reasoning to prevent direct AI copy-pasting."
+            return "**[Advisory Analysis Completed]**\n\nThe prompt requires local context integration and multi-step observational reasoning to prevent direct AI copy-pasting."
 
         user_prompt = f"Feature Mode: {mode_key}\nContent for analysis:\n{content}"
         response = self.client.chat.completions.create(
@@ -583,24 +758,70 @@ else:
 
         teacher_option = st.selectbox(
             t["teacher_option_label"],
-            [t["teacher_opt1"], t["teacher_opt2"], t["teacher_opt3"]]
+            [t["teacher_opt1"], t["teacher_opt2"], t["teacher_opt3"], t["teacher_opt4"]]
         )
 
-        t_file = st.file_uploader(t["mat_uploader"], type=["txt", "md", "pdf", "docx", "xlsx", "csv"], key="t_file")
-        t_file_text = read_uploaded_file(t_file) if t_file else ""
+        # -----------------------------------------------------
+        # OPTION 1: AI GRADING ASSISTANT
+        # -----------------------------------------------------
+        if teacher_option == t["teacher_opt1"]:
+            st.subheader(t["rubric_header"])
+            rub_file = st.file_uploader(t["rubric_uploader"], type=["txt", "md", "pdf", "docx", "xlsx", "csv"], key="rub_file")
+            rub_text = read_uploaded_file(rub_file) if rub_file else ""
+            rubric_input = st.text_area(
+                "Rubric / Key:",
+                value=rub_text,
+                height=130,
+                placeholder=t["rubric_placeholder"]
+            )
 
-        teacher_input = st.text_area(
-            "Draft Content / Prompt:",
-            value=t_file_text,
-            height=140,
-            placeholder="Paste your assignment question, prompt, or lesson draft here..."
-        )
+            st.subheader(t["grade_sub_header"])
+            gsub_file = st.file_uploader(t["grade_sub_uploader"], type=["txt", "md", "pdf", "docx", "xlsx", "csv"], key="gsub_file")
+            gsub_text = read_uploaded_file(gsub_file) if gsub_file else ""
+            grade_sub_input = st.text_area(
+                "Student Submission:",
+                value=gsub_text,
+                height=150,
+                placeholder=t["grade_sub_placeholder"]
+            )
 
-        if st.button(t["btn_teacher_run"], type="primary"):
-            if not teacher_input.strip():
-                st.warning("Please enter draft content or upload a file.")
-            else:
-                with st.spinner("Analyzing curriculum strength..."):
-                    res = engine.assist_teacher(teacher_option, teacher_input)
-                    st.markdown(t["teacher_out_header"])
-                    st.info(res)
+            if st.button(t["btn_grade"], type="primary"):
+                if not rubric_input.strip() or not grade_sub_input.strip():
+                    st.warning("Both the grading rubric and the student submission are required.")
+                else:
+                    with st.spinner("Evaluating student work against rubric..."):
+                        grade_res = engine.grade_submission(rubric_input, grade_sub_input)
+                        st.session_state.last_grade_report = grade_res
+
+            if st.session_state.last_grade_report:
+                st.markdown(t["grade_out_header"])
+                st.info(st.session_state.last_grade_report)
+                st.download_button(
+                    label=t["btn_download_report"],
+                    data=st.session_state.last_grade_report,
+                    file_name="VERA_TRI_Grading_Report.txt",
+                    mime="text/plain"
+                )
+
+        # -----------------------------------------------------
+        # OPTIONS 2, 3, 4: CURRICULUM SHIELDING & PLANNING
+        # -----------------------------------------------------
+        else:
+            t_file = st.file_uploader(t["mat_uploader"], type=["txt", "md", "pdf", "docx", "xlsx", "csv"], key="t_file")
+            t_file_text = read_uploaded_file(t_file) if t_file else ""
+
+            teacher_input = st.text_area(
+                "Draft Content / Prompt:",
+                value=t_file_text,
+                height=140,
+                placeholder="Paste your assignment question, prompt, or lesson draft here..."
+            )
+
+            if st.button(t["btn_teacher_run"], type="primary"):
+                if not teacher_input.strip():
+                    st.warning("Please enter draft content or upload a file.")
+                else:
+                    with st.spinner("Analyzing curriculum strength..."):
+                        res = engine.assist_teacher(teacher_option, teacher_input)
+                        st.markdown(t["teacher_out_header"])
+                        st.info(res)
