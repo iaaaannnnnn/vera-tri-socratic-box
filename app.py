@@ -36,8 +36,10 @@ except ImportError:
 # ---------------------------------------------------------
 TRANSLATIONS = {
     "English": {
-        "title": "Socratic Box | VERA-TRI",
-        "subtitle": "Material-grounded, cynicism-driven AI engine for curriculum integrity & critical thinking",
+        "pill_badge": "✦ Spatial Pedagogical Intelligence • VERA-TRI",
+        "title_line1": "Think Deeper in",
+        "title_line2": "Every Moment",
+        "subtitle": "Material-grounded, cynicism-driven 3D Socratic Box engineered for curriculum integrity, critical thinking, and automated rubric grading.",
         "role_label": "Operational Role",
         "role_student": "Student Mode (Socratic Sandbox)",
         "role_teacher": "Teacher Mode (Protected Portal)",
@@ -53,7 +55,7 @@ TRANSLATIONS = {
         "sub_caption": "Submit your question or proposed answer for cold, diagnostic feedback.",
         "sub_uploader": "Upload Submission File (.txt, .md, .pdf, .docx, .xlsx, .csv)",
         "sub_placeholder": "Type your answer, essay response, or question here...",
-        "btn_evaluate": "Submit for Socratic Verdict",
+        "btn_evaluate": "Submit for Socratic Verdict →",
         "verdict_title": "### Socratic Box Response",
         "err_no_mat": "Error: Learning material is mandatory to establish contextual boundaries.",
         "err_no_sub": "Please enter your submission before evaluating.",
@@ -63,15 +65,16 @@ TRANSLATIONS = {
         "orig_placeholder": "Paste or upload complete written assignment...",
         "sum_step": "Step 2: Written Summary",
         "sum_placeholder": "Type a concise summary of your work...",
-        "btn_verify": "Validate Coherence Score",
+        "btn_verify": "Validate Coherence Score →",
         "ver_pass": "✅ VERIFICATION PASSED: Coherence threshold met (Score ≥ 0.40). Assignment authenticated.",
         "ver_fail": "❌ VERIFICATION FAILED: Low semantic alignment (Score < 0.40). Remaining attempts: ",
         "ver_warn": "⚠️ FORMAL WARNING: Potential AI-assisted plagiarism flagged. Assignment voided (Score: 0).",
-        "teacher_title": "Teacher Portal — Collaborative Thinking & Grading Suite",
-        "teacher_sub": "Confidential workspace to grade student submissions, audit AI vulnerability, and plan lessons.",
+        "teacher_title_1": "Teacher Portal &",
+        "teacher_title_2": "Grading Studio",
+        "teacher_sub": "Confidential spatial workspace to grade student submissions, audit AI vulnerability, and plan lessons.",
         "pwd_title": "🔒 Educator Authentication Required",
         "pwd_label": "Enter Confidential Teacher Password:",
-        "btn_login": "Unlock Teacher Portal",
+        "btn_login": "Unlock Teacher Portal →",
         "err_pwd": "Invalid password.",
         "teacher_option_label": "Select Operational Feature",
         "teacher_opt1": "AI Grading Assistant (Rubric-Based Evaluation)",
@@ -84,18 +87,28 @@ TRANSLATIONS = {
         "grade_sub_header": "2. Student Work to Grade",
         "grade_sub_uploader": "Upload Student Assignment (.txt, .md, .pdf, .docx, .xlsx, .csv)",
         "grade_sub_placeholder": "Paste the student's essay, code explanation, or answer here...",
-        "btn_grade": "Grade Submission",
+        "btn_grade": "Grade Submission →",
         "grade_out_header": "### Automated Grading & Feedback Report",
         "btn_download_report": "Download Grading Report (.txt)",
-        "btn_teacher_run": "Run Teacher Analysis",
+        "btn_teacher_run": "Run Teacher Analysis →",
         "teacher_out_header": "### Educator Advisory Output",
         "ai_key_label": "OpenAI API Key (Optional)",
         "badge_authenticated": "🔒 Authenticated as Educator",
-        "btn_logout": "Logout"
+        "btn_logout": "Logout",
+        "feat1_title": "Material Grounded",
+        "feat1_sub": "Zero external guessing",
+        "feat2_title": "Minimal Hints",
+        "feat2_sub": "Earn your own insight",
+        "feat3_title": "Cosine Shield",
+        "feat3_sub": "Semantic ownership check",
+        "feat4_title": "AI Grading Suite",
+        "feat4_sub": "Rubric-aligned scoring"
     },
     "Indonesian": {
-        "title": "Socratic Box | VERA-TRI",
-        "subtitle": "Mesin AI berbasis materi dan bernada sinis untuk integritas kurikulum & berpikir kritis",
+        "pill_badge": "✦ Kecerdasan Pedagogis Spasial • VERA-TRI",
+        "title_line1": "Berpikir Kritis di",
+        "title_line2": "Setiap Momen",
+        "subtitle": "Mesin Socratic Box 3D berbasis materi dan bernada sinis untuk integritas kurikulum, kemandirian belajar, dan penilaian otomatis.",
         "role_label": "Peran Operasional",
         "role_student": "Mode Siswa (Socratic Sandbox)",
         "role_teacher": "Mode Guru (Portal Terproteksi)",
@@ -111,7 +124,7 @@ TRANSLATIONS = {
         "sub_caption": "Kirimkan jawaban atau pertanyaan Anda untuk mendapatkan evaluasi yang tegas.",
         "sub_uploader": "Unggah Berkas Jawaban (.txt, .md, .pdf, .docx, .xlsx, .csv)",
         "sub_placeholder": "Tuliskan jawaban, esai, atau pertanyaan Anda di sini...",
-        "btn_evaluate": "Kirim untuk Evaluasi Sokratik",
+        "btn_evaluate": "Kirim untuk Evaluasi Sokratik →",
         "verdict_title": "### Hasil Evaluasi Socratic Box",
         "err_no_mat": "Kesalahan: Materi pembelajaran wajib diisi untuk menentukan batas konteks.",
         "err_no_sub": "Mohon masukkan jawaban atau pertanyaan Anda sebelum melakukan evaluasi.",
@@ -121,15 +134,16 @@ TRANSLATIONS = {
         "orig_placeholder": "Tempel atau unggah dokumen tugas lengkap...",
         "sum_step": "Langkah 2: Ringkasan Tertulis",
         "sum_placeholder": "Tuliskan ringkasan singkat dari pekerjaan Anda...",
-        "btn_verify": "Uji Skor Koherensi",
+        "btn_verify": "Uji Skor Koherensi →",
         "ver_pass": "✅ VERIFIKASI BERHASIL: Ambang batas koherensi terpenuhi (Skor ≥ 0,40). Tugas terautentikasi.",
         "ver_fail": "❌ VERIFIKASI GAGAL: Keselarasan semantik rendah (Skor < 0,40). Sisa percobaan: ",
         "ver_warn": "⚠️ PERINGATAN RESMI: Terdeteksi potensi plagiarisme AI. Tugas dibatalkan (Skor: 0).",
-        "teacher_title": "Portal Guru — Asisten Penilaian & Mitra Berpikir",
-        "teacher_sub": "Ruang kerja rahasia untuk menilai tugas siswa secara otomatis, audit kerentanan AI, dan perencanaan ajar.",
+        "teacher_title_1": "Portal Guru &",
+        "teacher_title_2": "Studio Penilaian",
+        "teacher_sub": "Ruang kerja spasial rahasia untuk menilai tugas siswa secara otomatis, audit kerentanan AI, dan perencanaan ajar.",
         "pwd_title": "🔒 Otentikasi Pendidik Diperlukan",
         "pwd_label": "Masukkan Kata Sandi Rahasia Guru:",
-        "btn_login": "Buka Portal Guru",
+        "btn_login": "Buka Portal Guru →",
         "err_pwd": "Kata sandi salah.",
         "teacher_option_label": "Pilih Fitur Operasional",
         "teacher_opt1": "Asisten Penilaian AI (Evaluasi Berbasis Rubrik)",
@@ -142,18 +156,28 @@ TRANSLATIONS = {
         "grade_sub_header": "2. Jawaban Siswa yang Akan Dinilai",
         "grade_sub_uploader": "Unggah Berkas Tugas Siswa (.txt, .md, .pdf, .docx, .xlsx, .csv)",
         "grade_sub_placeholder": "Tempel esai atau jawaban siswa di sini...",
-        "btn_grade": "Nilai Jawaban Siswa",
+        "btn_grade": "Nilai Jawaban Siswa →",
         "grade_out_header": "### Laporan Penilaian & Umpan Balik Otomatis",
         "btn_download_report": "Unduh Laporan Nilai (.txt)",
-        "btn_teacher_run": "Jalankan Analisis Guru",
+        "btn_teacher_run": "Jalankan Analisis Guru →",
         "teacher_out_header": "### Hasil Rekomendasi Pendidik",
         "ai_key_label": "Kunci API OpenAI (Opsional)",
         "badge_authenticated": "🔒 Terautentikasi sebagai Pendidik",
-        "btn_logout": "Keluar"
+        "btn_logout": "Keluar",
+        "feat1_title": "Berbasis Materi",
+        "feat1_sub": "Tanpa asumsi eksternal",
+        "feat2_title": "Petunjuk Minimal",
+        "feat2_sub": "Temukan jawaban mandiri",
+        "feat3_title": "Perisai Kosinus",
+        "feat3_sub": "Uji kepemilikan konsep",
+        "feat4_title": "Asisten Penilaian",
+        "feat4_sub": "Skor sesuai rubrik"
     },
     "Javanese": {
-        "title": "Socratic Box | VERA-TRI",
-        "subtitle": "Mesin AI adhedhasar materi lan sipat sinis kanggo integritas kurikulum & mikir kritis",
+        "pill_badge": "✦ Kawruh Pedagogis Spasial • VERA-TRI",
+        "title_line1": "Mikir Jero ing",
+        "title_line2": "Saben Wektu",
+        "subtitle": "Mesin Socratic Box 3D adhedhasar materi lan sipat sinis kanggo integritas kurikulum, sinau mandhiri, lan biji otomatis.",
         "role_label": "Peran Operasional",
         "role_student": "Mode Siswa (Socratic Sandbox)",
         "role_teacher": "Mode Guru (Portal Kunci)",
@@ -169,7 +193,7 @@ TRANSLATIONS = {
         "sub_caption": "Kirim wangsulan utawa pitakon sampeyan kanggo nampa evaluasi sing tegas.",
         "sub_uploader": "Unggah Berkas Wangsulan (.txt, .md, .pdf, .docx, .xlsx, .csv)",
         "sub_placeholder": "Tulis wangsulan, esai, utawa pitakon sampeyan ing kene...",
-        "btn_evaluate": "Kirim kanggo Evaluasi Sokratik",
+        "btn_evaluate": "Kirim kanggo Evaluasi Sokratik →",
         "verdict_title": "### Hasil Evaluasi Socratic Box",
         "err_no_mat": "Luput: Materi piwulangan wajib diisi kanggo nemtokake watesan konteks.",
         "err_no_sub": "Nyuwun tulung lebokake wangsulan utawa pitakon sadurunge evaluasi.",
@@ -179,15 +203,16 @@ TRANSLATIONS = {
         "orig_placeholder": "Tempel utawa unggah dokumen tugas lengkap...",
         "sum_step": "Langkah 2: Ringkesan Tertulis",
         "sum_placeholder": "Tulis ringkesan cekak saka gaweyan sampeyan...",
-        "btn_verify": "Uji Skor Koherensi",
+        "btn_verify": "Uji Skor Koherensi →",
         "ver_pass": "✅ VERIFIKASI HASIL: Watesan koherensi kasil (Skor ≥ 0,40). Tugas terverifikasi.",
         "ver_fail": "❌ VERIFIKASI LUPUT: Keselarasan semantik cendhek (Skor < 0,40). Sisa nyoba: ",
         "ver_warn": "⚠️ PERINGATAN RESMI: Potensi plagiarisme AI terdeteksi. Tugas dibatalake (Skor: 0).",
-        "teacher_title": "Portal Guru — Asisten Biji & Mitra Mikir",
-        "teacher_sub": "Piranti wadi kanggo mbiji tugas siswa kanthi otomatis, audit karentanan AI, lan rencana piwulangan.",
+        "teacher_title_1": "Portal Guru &",
+        "teacher_title_2": "Studio Biji AI",
+        "teacher_sub": "Papan wadi kanggo mbiji tugas siswa kanthi otomatis, audit karentanan AI, lan rencana piwulangan.",
         "pwd_title": "🔒 Otentikasi Pendidik Dipunbutuhake",
         "pwd_label": "Lebokake Sandi Wadi Guru:",
-        "btn_login": "Muka Portal Guru",
+        "btn_login": "Muka Portal Guru →",
         "err_pwd": "Sandi wadi salah.",
         "teacher_option_label": "Pilih Fitur Operasional",
         "teacher_opt1": "Asisten Biji AI (Evaluasi Adhedhasar Rubrik)",
@@ -200,14 +225,22 @@ TRANSLATIONS = {
         "grade_sub_header": "2. Wangsulan Siswa sing Arep Dibiji",
         "grade_sub_uploader": "Unggah Berkas Tugas Siswa (.txt, .md, .pdf, .docx, .xlsx, .csv)",
         "grade_sub_placeholder": "Tempel esai utawa wangsulan siswa ing kene...",
-        "btn_grade": "Biji Wangsulan Siswa",
+        "btn_grade": "Biji Wangsulan Siswa →",
         "grade_out_header": "### Laporan Biji & Evaluasi Otomatis",
         "btn_download_report": "Undhuh Laporan Biji (.txt)",
-        "btn_teacher_run": "Jalanake Analisis Guru",
+        "btn_teacher_run": "Jalanake Analisis Guru →",
         "teacher_out_header": "### Hasil Rekomendasi Pendidik",
         "ai_key_label": "Kunci API OpenAI (Opsional)",
         "badge_authenticated": "🔒 Terautentikasi minangka Pendidik",
-        "btn_logout": "Metu"
+        "btn_logout": "Metu",
+        "feat1_title": "Adhedhasar Materi",
+        "feat1_sub": "Ora ngira-ngira dhewe",
+        "feat2_title": "Pituduh Cekak",
+        "feat2_sub": "Golek wangsulan mandhiri",
+        "feat3_title": "Tameng Kosinus",
+        "feat3_sub": "Uji kapemilikan konsep",
+        "feat4_title": "Asisten Biji AI",
+        "feat4_sub": "Biji manut rubrik"
     }
 }
 
@@ -273,16 +306,16 @@ def read_uploaded_file(uploaded_file) -> str:
 
 
 # ---------------------------------------------------------
-# Page Configuration & Styling
+# Page Configuration & State Setup
 # ---------------------------------------------------------
 st.set_page_config(
-    page_title="VERA-TRI | Socratic Box",
-    page_icon="🛡️",
+    page_title="VERA-TRI | Spatial Socratic Box",
+    page_icon="🔮",
     layout="wide"
 )
 
 if "theme_mode" not in st.session_state:
-    st.session_state.theme_mode = "🌙 Dark Mode"
+    st.session_state.theme_mode = "☀️ Spatial Sky (Light)"
 if "selected_lang" not in st.session_state:
     st.session_state.selected_lang = "English"
 if "teacher_authenticated" not in st.session_state:
@@ -294,55 +327,111 @@ if "last_grade_report" not in st.session_state:
 
 
 # ---------------------------------------------------------
-# Complete Light & Dark Mode CSS Theme Engine
+# 3D Spatial iOS Glassmorphism & Aurora Ribbon CSS Engine
 # ---------------------------------------------------------
-is_dark = st.session_state.theme_mode == "🌙 Dark Mode"
+is_dark = st.session_state.theme_mode == "🌙 Spatial Midnight (Dark)"
 
 if is_dark:
-    bg_color = "#0B1120"
-    sidebar_bg = "#111827"
-    surface_bg = "#1E293B"
-    surface_hover = "#334155"
-    border_color = "#334155"
+    sky_gradient = "radial-gradient(circle at 80% 15%, #1E1B4B 0%, #0F172A 45%, #060913 100%)"
+    glass_bg = "rgba(23, 32, 54, 0.58)"
+    glass_strong = "rgba(18, 25, 44, 0.78)"
+    glass_border = "rgba(255, 255, 255, 0.16)"
+    glass_highlight = "inset 0 1px 1px rgba(255, 255, 255, 0.25), 0 20px 40px rgba(0, 0, 0, 0.45)"
     text_primary = "#F8FAFC"
-    text_secondary = "#94A3B8"
-    placeholder_color = "#64748B"
+    text_secondary = "#CBD5E1"
+    placeholder_color = "#94A3B8"
+    pill_btn_bg = "linear-gradient(135deg, #FFFFFF 0%, #E0E7FF 100%)"
+    pill_btn_text = "#0F172A"
+    accent_word_grad = "linear-gradient(120deg, #C4B5FD 0%, #F472B6 50%, #FBBF24 100%)"
     color_scheme = "dark"
-    glow_effect = "0 8px 28px rgba(99, 102, 241, 0.30)"
 else:
-    bg_color = "#F1F5F9"
-    sidebar_bg = "#FFFFFF"
-    surface_bg = "#FFFFFF"
-    surface_hover = "#E2E8F0"
-    border_color = "#CBD5E1"
+    # Inspired by luminous sky-blue & golden horizon reference
+    sky_gradient = "linear-gradient(155deg, #1D5E9A 0%, #3B82C4 38%, #8EC5E8 72%, #FCE3B4 100%)"
+    glass_bg = "rgba(255, 255, 255, 0.48)"
+    glass_strong = "rgba(255, 255, 255, 0.72)"
+    glass_border = "rgba(255, 255, 255, 0.65)"
+    glass_highlight = "inset 0 1.5px 2px rgba(255, 255, 255, 0.85), 0 18px 38px rgba(15, 45, 85, 0.14)"
     text_primary = "#0F172A"
-    text_secondary = "#475569"
-    placeholder_color = "#64748B"
+    text_secondary = "#1E293B"
+    placeholder_color = "#475569"
+    pill_btn_bg = "linear-gradient(135deg, #FFFFFF 0%, #F8FAFC 100%)"
+    pill_btn_text = "#0F172A"
+    accent_word_grad = "linear-gradient(120deg, #EDE9FE 0%, #FDE68A 60%, #FFFFFF 100%)"
     color_scheme = "light"
-    glow_effect = "0 4px 14px rgba(99, 102, 241, 0.16)"
-
-accent_gradient = "linear-gradient(135deg, #4F46E5 0%, #9333EA 100%)"
 
 st.markdown(f"""
     <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
     :root {{
         color-scheme: {color_scheme};
     }}
 
-    /* Main App & Top Header Bar */
-    .stApp, [data-testid="stAppViewContainer"], [data-testid="stHeader"] {{
-        background-color: {bg_color} !important;
+    /* Smooth Keyframe Animations */
+    @keyframes floatSlow {{
+        0%, 100% {{ transform: translateY(0px) rotate(0deg); }}
+        50% {{ transform: translateY(-8px) rotate(0.6deg); }}
+    }}
+
+    @keyframes auroraFlow {{
+        0% {{ transform: translateX(-3%) translateY(0%) scale(1.02); opacity: 0.88; }}
+        50% {{ transform: translateX(3%) translateY(-2%) scale(1.06); opacity: 1; }}
+        100% {{ transform: translateX(-3%) translateY(0%) scale(1.02); opacity: 0.88; }}
+    }}
+
+    @keyframes fadeSlideUp {{
+        from {{ opacity: 0; transform: translateY(18px); }}
+        to {{ opacity: 1; transform: translateY(0px); }}
+    }}
+
+    /* Main Spatial Background */
+    .stApp, [data-testid="stAppViewContainer"] {{
+        background: {sky_gradient} !important;
+        background-attachment: fixed !important;
         color: {text_primary} !important;
-        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
     }}
 
-    /* Sidebar Container */
+    [data-testid="stHeader"] {{
+        background: transparent !important;
+    }}
+
+    /* Flowing 3D Iridescent Light Ribbon Backdrop */
+    .aurora-ribbon-container {{
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        pointer-events: none;
+        z-index: 0;
+        overflow: hidden;
+    }}
+    .aurora-svg {{
+        width: 115%;
+        height: 115%;
+        margin-left: -5%;
+        animation: auroraFlow 14s ease-in-out infinite;
+        filter: blur(18px);
+    }}
+
+    /* Elevate Main Content Above Ribbon */
+    .block-container {{
+        position: relative;
+        z-index: 2;
+        animation: fadeSlideUp 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }}
+
+    /* iOS 23 Frosted Spatial Sidebar */
     section[data-testid="stSidebar"], section[data-testid="stSidebar"] > div {{
-        background-color: {sidebar_bg} !important;
-        border-right: 1px solid {border_color} !important;
+        background: {glass_strong} !important;
+        backdrop-filter: blur(28px) saturate(180%) !important;
+        -webkit-backdrop-filter: blur(28px) saturate(180%) !important;
+        border-right: 1px solid {glass_border} !important;
+        box-shadow: {glass_highlight} !important;
     }}
 
-    /* Global Typography & Markdown Text */
+    /* Global Typography */
     .stApp h1, .stApp h2, .stApp h3, .stApp h4, .stApp h5, .stApp h6,
     .stApp p, .stApp span, .stApp label, .stApp li,
     [data-testid="stMarkdownContainer"] p,
@@ -352,83 +441,188 @@ st.markdown(f"""
         color: {text_primary} !important;
     }}
 
-    /* Hero Title & Subtitle */
-    .hero-title {{
-        font-size: 2.6rem;
+    /* Spatial Hero Section */
+    .ios-pill-badge {{
+        display: inline-block;
+        padding: 6px 16px;
+        border-radius: 999px;
+        background: {glass_bg};
+        border: 1px solid {glass_border};
+        backdrop-filter: blur(16px);
+        box-shadow: {glass_highlight};
+        font-size: 0.82rem;
+        font-weight: 600;
+        color: {"#F8FAFC" if is_dark else "#FFFFFF"} !important;
+        margin-bottom: 1rem;
+        animation: floatSlow 6s ease-in-out infinite;
+    }}
+
+    .hero-headline {{
+        font-size: 3.2rem;
         font-weight: 800;
-        background: {accent_gradient};
+        line-height: 1.12;
+        letter-spacing: -0.03em;
+        color: #FFFFFF !important;
+        text-shadow: 0 6px 24px rgba(15, 23, 42, 0.22);
+        margin-bottom: 0.65rem;
+    }}
+
+    .hero-headline-accent {{
+        background: {accent_word_grad};
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
-        margin-bottom: 0.25rem;
-        letter-spacing: -0.02em;
     }}
-    .hero-subtitle {{
+
+    .hero-subcopy {{
         font-size: 1.05rem;
-        color: {text_secondary} !important;
-        margin-bottom: 1.75rem;
+        line-height: 1.6;
+        color: {"#E2E8F0" if is_dark else "#F8FAFC"} !important;
+        text-shadow: 0 2px 12px rgba(15, 23, 42, 0.25);
+        max-width: 680px;
+        margin-bottom: 1.8rem;
         font-weight: 500;
     }}
 
-    /* Tabs Styling */
-    button[data-baseweb="tab"] {{
-        background-color: transparent !important;
-        color: {text_secondary} !important;
-        font-weight: 600 !important;
-    }}
-    button[data-baseweb="tab"][aria-selected="true"] {{
-        color: #6366F1 !important;
-        border-bottom-color: #6366F1 !important;
-    }}
-    button[data-baseweb="tab"] p {{
-        color: inherit !important;
+    /* 3D Floating Feature Glass Cards */
+    .spatial-card-grid {{
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+        gap: 14px;
+        margin-bottom: 2rem;
     }}
 
-    /* Textareas & Text Inputs */
+    .spatial-glass-card {{
+        background: {glass_bg};
+        backdrop-filter: blur(24px) saturate(180%);
+        -webkit-backdrop-filter: blur(24px) saturate(180%);
+        border: 1.5px solid {glass_border};
+        border-radius: 22px;
+        padding: 16px 18px;
+        box-shadow: {glass_highlight};
+        transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }}
+
+    .spatial-glass-card:hover {{
+        transform: translateY(-6px) scale(1.02);
+        box-shadow: 0 24px 48px rgba(15, 23, 42, 0.22);
+    }}
+
+    .spatial-icon-orb {{
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, rgba(255,255,255,0.85), rgba(255,255,255,0.25));
+        border: 1px solid rgba(255,255,255,0.8);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+        box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+        flex-shrink: 0;
+    }}
+
+    .spatial-card-title {{
+        font-weight: 700;
+        font-size: 0.92rem;
+        color: {text_primary} !important;
+        margin: 0;
+    }}
+
+    .spatial-card-sub {{
+        font-size: 0.78rem;
+        color: {text_secondary} !important;
+        margin: 0;
+    }}
+
+    /* 3D Glass Tabs */
+    .stTabs [data-baseweb="tab-list"] {{
+        background: {glass_bg} !important;
+        backdrop-filter: blur(20px) !important;
+        border: 1px solid {glass_border} !important;
+        border-radius: 999px !important;
+        padding: 6px !important;
+        gap: 6px !important;
+        box-shadow: {glass_highlight} !important;
+        width: fit-content;
+    }}
+    button[data-baseweb="tab"] {{
+        border-radius: 999px !important;
+        padding: 8px 20px !important;
+        background: transparent !important;
+        color: {text_primary} !important;
+        font-weight: 600 !important;
+        transition: all 0.3s ease !important;
+        border: none !important;
+    }}
+    button[data-baseweb="tab"][aria-selected="true"] {{
+        background: {pill_btn_bg} !important;
+        color: {pill_btn_text} !important;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14) !important;
+    }}
+    button[data-baseweb="tab"][aria-selected="true"] p {{
+        color: {pill_btn_text} !important;
+    }}
+
+    /* 3D Glass Textareas & Inputs */
     .stTextArea textarea, .stTextInput input {{
-        background-color: {surface_bg} !important;
+        background: {glass_strong} !important;
+        backdrop-filter: blur(24px) saturate(180%) !important;
+        -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
         color: {text_primary} !important;
         caret-color: {text_primary} !important;
-        border: 1.5px solid {border_color} !important;
-        border-radius: 12px !important;
-        font-size: 0.95rem !important;
+        border: 1.5px solid {glass_border} !important;
+        border-radius: 20px !important;
+        padding: 14px 16px !important;
+        box-shadow: {glass_highlight} !important;
+        transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1) !important;
     }}
     .stTextArea textarea::placeholder, .stTextInput input::placeholder {{
         color: {placeholder_color} !important;
         opacity: 1 !important;
     }}
     .stTextArea textarea:focus, .stTextInput input:focus {{
-        border-color: #6366F1 !important;
-        box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2) !important;
+        transform: translateY(-2px);
+        border-color: #FFFFFF !important;
+        box-shadow: 0 12px 32px rgba(99, 102, 241, 0.28) !important;
     }}
 
-    /* Selectbox / Dropdown Menus */
+    /* Selectbox Dropdown Glass */
     div[data-baseweb="select"] > div {{
-        background-color: {surface_bg} !important;
+        background: {glass_strong} !important;
+        backdrop-filter: blur(20px) !important;
         color: {text_primary} !important;
-        border: 1.5px solid {border_color} !important;
-        border-radius: 10px !important;
+        border: 1.5px solid {glass_border} !important;
+        border-radius: 16px !important;
+        box-shadow: {glass_highlight} !important;
     }}
     div[data-baseweb="select"] span, div[data-baseweb="select"] svg {{
         color: {text_primary} !important;
         fill: {text_primary} !important;
     }}
     ul[data-baseweb="menu"] {{
-        background-color: {surface_bg} !important;
-        border: 1px solid {border_color} !important;
+        background: {glass_strong} !important;
+        backdrop-filter: blur(28px) !important;
+        border: 1px solid {glass_border} !important;
+        border-radius: 16px !important;
     }}
     ul[data-baseweb="menu"] li {{
         color: {text_primary} !important;
-        background-color: {surface_bg} !important;
-    }}
-    ul[data-baseweb="menu"] li:hover {{
-        background-color: {surface_hover} !important;
     }}
 
-    /* File Uploader Dropzone */
+    /* File Uploader Spatial Dropzone */
     [data-testid="stFileUploaderDropzone"] {{
-        background-color: {surface_bg} !important;
-        border: 1.5px dashed {border_color} !important;
-        border-radius: 12px !important;
+        background: {glass_bg} !important;
+        backdrop-filter: blur(22px) !important;
+        border: 1.5px dashed {glass_border} !important;
+        border-radius: 20px !important;
+        box-shadow: {glass_highlight} !important;
+        transition: transform 0.3s ease !important;
+    }}
+    [data-testid="stFileUploaderDropzone"]:hover {{
+        transform: translateY(-2px);
     }}
     [data-testid="stFileUploaderDropzone"] span,
     [data-testid="stFileUploaderDropzone"] small,
@@ -436,59 +630,79 @@ st.markdown(f"""
         color: {text_primary} !important;
     }}
     [data-testid="stFileUploaderDropzone"] button {{
-        background: {surface_hover} !important;
-        color: {text_primary} !important;
-        border: 1px solid {border_color} !important;
-        box-shadow: none !important;
+        background: {pill_btn_bg} !important;
+        color: {pill_btn_text} !important;
+        border-radius: 999px !important;
+        border: none !important;
+        font-weight: 600 !important;
     }}
 
-    /* Primary & Download Buttons */
+    /* iOS White Pill Action Buttons */
     .stButton > button, .stDownloadButton > button {{
-        background: {accent_gradient} !important;
-        color: #FFFFFF !important;
-        border: none !important;
-        border-radius: 12px !important;
-        padding: 0.65rem 1.6rem !important;
-        font-weight: 600 !important;
-        box-shadow: {glow_effect} !important;
-        transition: all 0.25s ease !important;
+        background: {pill_btn_bg} !important;
+        color: {pill_btn_text} !important;
+        border: 1px solid rgba(255, 255, 255, 0.85) !important;
+        border-radius: 999px !important;
+        padding: 0.72rem 2rem !important;
+        font-weight: 700 !important;
+        letter-spacing: -0.01em !important;
+        box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18), inset 0 2px 2px #FFFFFF !important;
+        transition: all 0.32s cubic-bezier(0.22, 1, 0.36, 1) !important;
     }}
     .stButton > button p, .stDownloadButton > button p {{
-        color: #FFFFFF !important;
+        color: {pill_btn_text} !important;
     }}
     .stButton > button:hover, .stDownloadButton > button:hover {{
-        transform: translateY(-2px);
-        opacity: 0.95;
+        transform: translateY(-3px) scale(1.03);
+        box-shadow: 0 18px 36px rgba(15, 23, 42, 0.26) !important;
     }}
 
-    /* Info / Success / Warning / Error Alerts */
+    /* Glass Alerts & Verdicts */
     .stAlert {{
-        background-color: {surface_bg} !important;
-        border: 1.5px solid {border_color} !important;
-        border-radius: 12px !important;
+        background: {glass_strong} !important;
+        backdrop-filter: blur(26px) saturate(180%) !important;
+        border: 1.5px solid {glass_border} !important;
+        border-radius: 20px !important;
+        box-shadow: {glass_highlight} !important;
     }}
     .stAlert p, .stAlert span, .stAlert li {{
         color: {text_primary} !important;
     }}
-
-    /* Horizontal Divider */
-    hr {{
-        border-color: {border_color} !important;
-    }}
     </style>
+
+    <!-- 3D Luminous Flowing Aurora Silk Ribbon SVG -->
+    <div class="aurora-ribbon-container">
+        <svg class="aurora-svg" viewBox="0 0 1440 900" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+            <defs>
+                <linearGradient id="ribbonGrad1" x1="0%" y1="80%" x2="100%" y2="15%">
+                    <stop offset="0%" stop-color="#FDE047" stop-opacity="0.75"/>
+                    <stop offset="35%" stop-color="#F472B6" stop-opacity="0.70"/>
+                    <stop offset="70%" stop-color="#818CF8" stop-opacity="0.75"/>
+                    <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.80"/>
+                </linearGradient>
+                <linearGradient id="ribbonGrad2" x1="10%" y1="90%" x2="95%" y2="10%">
+                    <stop offset="0%" stop-color="#FB923C" stop-opacity="0.65"/>
+                    <stop offset="50%" stop-color="#E879F9" stop-opacity="0.65"/>
+                    <stop offset="100%" stop-color="#60A5FA" stop-opacity="0.70"/>
+                </linearGradient>
+            </defs>
+            <path d="M-120,760 C220,720 420,420 760,410 C1080,400 1240,180 1560,60 L1560,240 C1240,360 1080,560 760,570 C420,580 220,840 -120,880 Z" fill="url(#ribbonGrad1)"/>
+            <path d="M-120,810 C250,760 460,470 790,460 C1110,450 1270,230 1560,110 L1560,210 C1270,330 1110,530 790,540 C460,550 250,820 -120,860 Z" fill="url(#ribbonGrad2)"/>
+        </svg>
+    </div>
 """, unsafe_allow_html=True)
 
 
 # ---------------------------------------------------------
 # Sidebar Configuration & Language Switcher
 # ---------------------------------------------------------
-st.sidebar.title("🛡️ VERA-TRI Platform")
+st.sidebar.title("🔮 VERA-TRI Spatial")
 st.sidebar.caption("Socratic Box & AI Grading Suite")
 
 theme_choice = st.sidebar.radio(
     "🎨 " + TRANSLATIONS[st.session_state.selected_lang]["theme_label"],
-    ["🌙 Dark Mode", "☀️ Light Mode"],
-    index=0 if is_dark else 1
+    ["☀️ Spatial Sky (Light)", "🌙 Spatial Midnight (Dark)"],
+    index=1 if is_dark else 0
 )
 if theme_choice != st.session_state.theme_mode:
     st.session_state.theme_mode = theme_choice
@@ -652,11 +866,54 @@ verifier = AuthenticityVerifier(threshold=0.40)
 
 
 # ---------------------------------------------------------
+# Reusable Spatial Feature Strip Component
+# ---------------------------------------------------------
+def render_spatial_feature_strip(t_dict):
+    st.markdown(f"""
+        <div class="spatial-card-grid">
+            <div class="spatial-glass-card">
+                <div class="spatial-icon-orb">📚</div>
+                <div>
+                    <p class="spatial-card-title">{t_dict["feat1_title"]}</p>
+                    <p class="spatial-card-sub">{t_dict["feat1_sub"]}</p>
+                </div>
+            </div>
+            <div class="spatial-glass-card">
+                <div class="spatial-icon-orb">🧊</div>
+                <div>
+                    <p class="spatial-card-title">{t_dict["feat2_title"]}</p>
+                    <p class="spatial-card-sub">{t_dict["feat2_sub"]}</p>
+                </div>
+            </div>
+            <div class="spatial-glass-card">
+                <div class="spatial-icon-orb">🛡️</div>
+                <div>
+                    <p class="spatial-card-title">{t_dict["feat3_title"]}</p>
+                    <p class="spatial-card-sub">{t_dict["feat3_sub"]}</p>
+                </div>
+            </div>
+            <div class="spatial-glass-card">
+                <div class="spatial-icon-orb">✨</div>
+                <div>
+                    <p class="spatial-card-title">{t_dict["feat4_title"]}</p>
+                    <p class="spatial-card-sub">{t_dict["feat4_sub"]}</p>
+                </div>
+            </div>
+        </div>
+    """, unsafe_allow_html=True)
+
+
+# ---------------------------------------------------------
 # STUDENT MODE INTERFACE
 # ---------------------------------------------------------
 if role_choice == t["role_student"]:
-    st.markdown(f'<div class="hero-title">{t["title"]}</div>', unsafe_allow_html=True)
-    st.markdown(f'<div class="hero-subtitle">{t["subtitle"]}</div>', unsafe_allow_html=True)
+    st.markdown(f"""
+        <div class="ios-pill-badge">{t["pill_badge"]}</div>
+        <div class="hero-headline">{t["title_line1"]}<br><span class="hero-headline-accent">{t["title_line2"]}</span></div>
+        <div class="hero-subcopy">{t["subtitle"]}</div>
+    """, unsafe_allow_html=True)
+
+    render_spatial_feature_strip(t)
 
     tab1, tab2 = st.tabs([t["tab_sandbox"], t["tab_verify"]])
 
@@ -736,8 +993,13 @@ if role_choice == t["role_student"]:
 # TEACHER MODE INTERFACE (PASSWORD-PROTECTED)
 # ---------------------------------------------------------
 else:
-    st.markdown(f'<div class="hero-title">{t["teacher_title"]}</div>', unsafe_allow_html=True)
-    st.markdown(f'<div class="hero-subtitle">{t["teacher_sub"]}</div>', unsafe_allow_html=True)
+    st.markdown(f"""
+        <div class="ios-pill-badge">{t["pill_badge"]}</div>
+        <div class="hero-headline">{t["teacher_title_1"]}<br><span class="hero-headline-accent">{t["teacher_title_2"]}</span></div>
+        <div class="hero-subcopy">{t["teacher_sub"]}</div>
+    """, unsafe_allow_html=True)
+
+    render_spatial_feature_strip(t)
 
     if not st.session_state.teacher_authenticated:
         st.subheader(t["pwd_title"])
