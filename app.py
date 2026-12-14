@@ -1414,3 +1414,77 @@ else:
     else:
         st.success(t["badge_authenticated"])
         if st.button(t["btn_logout"]):
+            st.session_state.teacher_authenticated = False
+            st.rerun()
+
+        st.divider()
+
+        teacher_option = st.selectbox(
+            t["teacher_option_label"],
+            [t["teacher_opt1"], t["teacher_opt2"], t["teacher_opt3"], t["teacher_opt4"]]
+        )
+
+        # -----------------------------------------------------
+        # OPTION 1: AI GRADING ASSISTANT
+        # -----------------------------------------------------
+        if teacher_option == t["teacher_opt1"]:
+            st.subheader(t["rubric_header"])
+            rub_file = st.file_uploader(t["rubric_uploader"], type=["txt", "md", "pdf", "docx", "xlsx", "csv"], key="rub_file")
+            rub_text = read_uploaded_file(rub_file) if rub_file else ""
+            rubric_input = st.text_area(
+                "Rubric / Key:",
+                value=rub_text,
+                height=130,
+                placeholder=t["rubric_placeholder"]
+            )
+
+            st.subheader(t["grade_sub_header"])
+            gsub_file = st.file_uploader(t["grade_sub_uploader"], type=["txt", "md", "pdf", "docx", "xlsx", "csv"], key="gsub_file")
+            gsub_text = read_uploaded_file(gsub_file) if gsub_file else ""
+            grade_sub_input = st.text_area(
+                "Student Submission:",
+                value=gsub_text,
+                height=150,
+                placeholder=t["grade_sub_placeholder"]
+            )
+
+            if st.button(t["btn_grade"], type="primary"):
+                if not rubric_input.strip() or not grade_sub_input.strip():
+                    st.warning("Both the grading rubric and the student submission are required.")
+                else:
+                    with st.spinner("Evaluating student work against rubric..."):
+                        grade_res = engine.grade_submission(rubric_input, grade_sub_input)
+                        st.session_state.last_grade_report = grade_res
+
+            if st.session_state.last_grade_report:
+                st.markdown(t["grade_out_header"])
+                st.info(st.session_state.last_grade_report)
+                st.download_button(
+                    label=t["btn_download_report"],
+                    data=st.session_state.last_grade_report,
+                    file_name="VERA_TRI_Grading_Report.txt",
+                    mime="text/plain"
+                )
+
+        # -----------------------------------------------------
+        # OPTIONS 2, 3, 4: CURRICULUM SHIELDING & PLANNING
+        # -----------------------------------------------------
+        else:
+            t_file = st.file_uploader(t["mat_uploader"], type=["txt", "md", "pdf", "docx", "xlsx", "csv"], key="t_file")
+            t_file_text = read_uploaded_file(t_file) if t_file else ""
+
+            teacher_input = st.text_area(
+                "Draft Content / Prompt:",
+                value=t_file_text,
+                height=140,
+                placeholder="Paste your assignment question, prompt, or lesson draft here..."
+            )
+
+            if st.button(t["btn_teacher_run"], type="primary"):
+                if not teacher_input.strip():
+                    st.warning("Please enter draft content or upload a file.")
+                else:
+                    with st.spinner("Analyzing curriculum strength..."):
+                        res = engine.assist_teacher(teacher_option, teacher_input)
+                        st.markdown(t["teacher_out_header"])
+                        st.info(res)
