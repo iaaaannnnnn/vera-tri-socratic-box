@@ -1,11 +1,20 @@
+import io
 import os
-import streamlit as st
+import tempfile
+import av
+from docx import Document
+from PIL import Image, ImageOps
+from pypdf import PdfReader
+import pytesseract
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
+import speech_recognition as sr
+import streamlit as st
+from streamlit_mic_recorder import mic_recorder
 
-# ---------------------------------------------------------
-# Optional File Parsing & OpenAI Dependencies
-# ---------------------------------------------------------
+# =========================================================
+# Optional File Parsing, Gemini Vision & OpenAI Dependencies
+# =========================================================
 try:
     import pypdf
     HAS_PYPDF = True
@@ -30,10 +39,16 @@ try:
 except ImportError:
     HAS_OPENAI = False
 
+try:
+    import google.generativeai as genai
+    HAS_GEMINI = True
+except ImportError:
+    HAS_GEMINI = False
 
-# ---------------------------------------------------------
+
+# =========================================================
 # UI Translation Dictionary (EN / ID / JV)
-# ---------------------------------------------------------
+# =========================================================
 TRANSLATIONS = {
     "English": {
         "pill_badge": "✦ Liquid Glass Spatial Engine • VERA-TRI",
@@ -46,7 +61,7 @@ TRANSLATIONS = {
         "theme_label": "Visual Theme",
         "lang_label": "Interface Language",
         "tab_sandbox": "📝 Socratic Sandbox",
-        "tab_verify": "📄 Authenticity Check",
+        "tab_verify": "🎙️ Essay-Speech Verification",
         "mat_header": "1. Grounding Material (Mandatory Scope)",
         "mat_caption": "Upload or paste learning resources. Evaluation is strictly confined to this scope.",
         "mat_uploader": "Upload Reference Material (.txt, .md, .pdf, .docx, .xlsx, .csv)",
@@ -60,16 +75,16 @@ TRANSLATIONS = {
         "verdict_title": "### 📦 Socratic Box Verdict",
         "err_no_mat": "Error: Learning material is mandatory to establish contextual boundaries.",
         "err_no_sub": "Please enter your submission before evaluating.",
-        "verify_header": "Text Authenticity Validation Engine",
-        "verify_desc": "Compare full written work against a short summary using TF-IDF Cosine Similarity.",
-        "orig_step": "Step 1: Original Written Work",
-        "orig_placeholder": "Paste or upload complete written assignment...",
-        "sum_step": "Step 2: Written Summary",
-        "sum_placeholder": "Type a concise summary of your work...",
-        "btn_verify": "Validate Coherence Score →",
-        "ver_pass": "✅ VERIFICATION PASSED: Coherence threshold met (Score ≥ 0.40). Assignment authenticated.",
+        "verify_header": "Essay-Speech & Text Authenticity Verification",
+        "verify_desc": "Upload an assignment file or photo (handwritten or printed), provide a written or 20s-chunked voice explanation, and verify coherence via TF-IDF Cosine Similarity (threshold ≥ 0.40, max 3 attempts).",
+        "orig_step": "1. Upload Assignment Document / Photo",
+        "orig_placeholder": "Extracted assignment text will appear here (you can also paste or edit it)...",
+        "sum_step": "2. Coherence & Speech Verification",
+        "sum_placeholder": "Type your summary or edit your transcribed speech here...",
+        "btn_verify": "Submit & Validate Coherence →",
+        "ver_pass": "🎉 VERIFICATION PASSED: Your explanation is coherent with the assignment (Score ≥ 0.40). Assignment authenticated!",
         "ver_fail": "❌ VERIFICATION FAILED: Low semantic alignment (Score < 0.40). Remaining attempts: ",
-        "ver_warn": "⚠️ FORMAL WARNING: Potential AI-assisted plagiarism flagged. Assignment voided (Score: 0).",
+        "ver_warn": "⚠️ FORMAL WARNING: 3 failed attempts to prove coherence. Potential AI plagiarism flagged — assignment voided (Score: 0).",
         "teacher_title_1": "Teacher Portal &",
         "teacher_title_2": "Grading Studio",
         "teacher_sub": "Confidential spatial workspace to grade student submissions, audit AI vulnerability, and plan lessons.",
@@ -94,6 +109,7 @@ TRANSLATIONS = {
         "btn_teacher_run": "Run Teacher Analysis →",
         "teacher_out_header": "### 🧭 Educator Advisory Output",
         "ai_key_label": "OpenAI API Key (Optional)",
+        "gemini_key_label": "Gemini API Key for Handwriting OCR (Optional)",
         "badge_authenticated": "🔒 Authenticated as Educator",
         "btn_logout": "Logout",
         "feat1_title": "Material Grounded",
@@ -118,7 +134,7 @@ TRANSLATIONS = {
         "theme_label": "Tema Visual",
         "lang_label": "Bahasa Antarmuka",
         "tab_sandbox": "📝 Socratic Sandbox",
-        "tab_verify": "📄 Uji Otentisitas",
+        "tab_verify": "🎙️ Verifikasi Esai & Suara",
         "mat_header": "1. Materi Pembelajaran (Batas Konteks Wajib)",
         "mat_caption": "Unggah atau tempel materi. Evaluasi dibatasi secara ketat pada batasan ini.",
         "mat_uploader": "Unggah Berkas Referensi (.txt, .md, .pdf, .docx, .xlsx, .csv)",
@@ -132,16 +148,16 @@ TRANSLATIONS = {
         "verdict_title": "### 📦 Hasil Evaluasi Socratic Box",
         "err_no_mat": "Kesalahan: Materi pembelajaran wajib diisi untuk menentukan batas konteks.",
         "err_no_sub": "Mohon masukkan jawaban atau pertanyaan Anda sebelum melakukan evaluasi.",
-        "verify_header": "Mesin Validasi Otentisitas Teks",
-        "verify_desc": "Bandingkan karya tulis lengkap dengan ringkasan menggunakan TF-IDF Cosine Similarity.",
-        "orig_step": "Langkah 1: Karya Tulis Asli",
-        "orig_placeholder": "Tempel atau unggah dokumen tugas lengkap...",
-        "sum_step": "Langkah 2: Ringkasan Tertulis",
-        "sum_placeholder": "Tuliskan ringkasan singkat dari pekerjaan Anda...",
-        "btn_verify": "Uji Skor Koherensi →",
-        "ver_pass": "✅ VERIFIKASI BERHASIL: Ambang batas koherensi terpenuhi (Skor ≥ 0,40). Tugas terautentikasi.",
-        "ver_fail": "❌ VERIFIKASI GAGAL: Keselarasan semantik rendah (Skor < 0,40). Sisa percobaan: ",
-        "ver_warn": "⚠️ PERINGATAN RESMI: Terdeteksi potensi plagiarisme AI. Tugas dibatalkan (Skor: 0).",
+        "verify_header": "Validasi Keaslian Tugas & Penjelasan Lisan (Essay-Speech Verification)",
+        "verify_desc": "Unggah dokumen atau foto tugas (tulisan tangan atau teks cetak), rekam penjelasan lisan (diproses per segmen 20 detik dengan jeda 2.0s), lalu uji koherensi dengan TF-IDF Cosine Similarity (ambang batas ≥ 0.40, maksimal 3 percobaan).",
+        "orig_step": "1. Unggah Dokumen / Foto Tugas Siswa",
+        "orig_placeholder": "Hasil ekstraksi teks tugas akan muncul di sini (dapat juga ditempel atau diedit)...",
+        "sum_step": "2. Uji Koherensi & Rekaman Suara",
+        "sum_placeholder": "Ketik ringkasan tugasmu atau edit hasil transkripsi suara di sini...",
+        "btn_verify": "Kirim & Validasi Koherensi →",
+        "ver_pass": "🎉 SELAMAT! Ringkasan kamu BERKOHERENI dengan tugas (Skor ≥ 0.40). Tugas divalidasi asli dan lulus!",
+        "ver_fail": "❌ TIDAK BERKOHEREN! Keselarasan semantik di bawah 0.40. Sisa kesempatan: ",
+        "ver_warn": "🚨 PERINGATAN KERAS: 3 kali gagal membuktikan koherensi! Kamu diindikasikan menjiplak AI. Tugas DIBATALKAN (Nilai 0).",
         "teacher_title_1": "Portal Guru &",
         "teacher_title_2": "Studio Penilaian",
         "teacher_sub": "Ruang kerja spasial rahasia untuk menilai tugas siswa secara otomatis, audit kerentanan AI, dan perencanaan ajar.",
@@ -166,6 +182,7 @@ TRANSLATIONS = {
         "btn_teacher_run": "Jalankan Analisis Guru →",
         "teacher_out_header": "### 🧭 Hasil Rekomendasi Pendidik",
         "ai_key_label": "Kunci API OpenAI (Opsional)",
+        "gemini_key_label": "Kunci API Gemini untuk OCR Tulisan Tangan (Opsional)",
         "badge_authenticated": "🔒 Terautentikasi sebagai Pendidik",
         "btn_logout": "Keluar",
         "feat1_title": "Berbasis Materi",
@@ -190,7 +207,7 @@ TRANSLATIONS = {
         "theme_label": "Tema Visual",
         "lang_label": "Basa Antarmuka",
         "tab_sandbox": "📝 Socratic Sandbox",
-        "tab_verify": "📄 Uji Otentisitas",
+        "tab_verify": "🎙️ Verifikasi Esai & Swara",
         "mat_header": "1. Materi Piwulangan (Wajib Dadi Watesan)",
         "mat_caption": "Unggah utawa tempel materi. Evaluasi dibatesi kanthi kenceng ing watesan iki.",
         "mat_uploader": "Unggah Berkas Referensi (.txt, .md, .pdf, .docx, .xlsx, .csv)",
@@ -204,16 +221,16 @@ TRANSLATIONS = {
         "verdict_title": "### 📦 Hasil Evaluasi Socratic Box",
         "err_no_mat": "Luput: Materi piwulangan wajib diisi kanggo nemtokake watesan konteks.",
         "err_no_sub": "Nyuwun tulung lebokake wangsulan utawa pitakon sadurunge evaluasi.",
-        "verify_header": "Mesin Validasi Otentisitas Teks",
-        "verify_desc": "Bandhingake karya tulis lengkap karo ringkesan nganggo TF-IDF Cosine Similarity.",
-        "orig_step": "Langkah 1: Karya Tulis Asli",
-        "orig_placeholder": "Tempel utawa unggah dokumen tugas lengkap...",
-        "sum_step": "Langkah 2: Ringkesan Tertulis",
-        "sum_placeholder": "Tulis ringkesan cekak saka gaweyan sampeyan...",
-        "btn_verify": "Uji Skor Koherensi →",
-        "ver_pass": "✅ VERIFIKASI HASIL: Watesan koherensi kasil (Skor ≥ 0,40). Tugas terverifikasi.",
-        "ver_fail": "❌ VERIFIKASI LUPUT: Keselarasan semantik cendhek (Skor < 0,40). Sisa nyoba: ",
-        "ver_warn": "⚠️ PERINGATAN RESMI: Potensi plagiarisme AI terdeteksi. Tugas dibatalake (Skor: 0).",
+        "verify_header": "Validasi Keaslian Tugas & Katrangan Swara",
+        "verify_desc": "Unggah berkas utawa foto tugas (tulisan tangan utawa cetak), rekam swara (segmen 20 detik), lan uji koherensi nganggo TF-IDF Cosine Similarity (wates ≥ 0.40, maksimal 3 nyoba).",
+        "orig_step": "1. Unggah Dokumen / Foto Tugas Siswa",
+        "orig_placeholder": "Asil ekstraksi teks tugas bakal katon ing kene...",
+        "sum_step": "2. Uji Koherensi & Rekaman Swara",
+        "sum_placeholder": "Tulis ringkesan utawa sunting asil swara ing kene...",
+        "btn_verify": "Kirim & Validasi Koherensi →",
+        "ver_pass": "🎉 HASIL! Ringkesan sampeyan KOHEREN karo tugas (Skor ≥ 0.40). Tugas terverifikasi!",
+        "ver_fail": "❌ DURUNG KOHEREN! Skor ing ngisor 0.40. Sisa nyoba: ",
+        "ver_warn": "🚨 PÈNGETAN: 3 kaping gagal mbuktekake koherensi! Indikasi njiplak AI — tugas DIBATALAKEN (Biji 0).",
         "teacher_title_1": "Portal Guru &",
         "teacher_title_2": "Studio Biji AI",
         "teacher_sub": "Papan wadi kanggo mbiji tugas siswa kanthi otomatis, audit karentanan AI, lan rencana piwulangan.",
@@ -238,6 +255,7 @@ TRANSLATIONS = {
         "btn_teacher_run": "Jalanake Analisis Guru →",
         "teacher_out_header": "### 🧭 Hasil Rekomendasi Pendidik",
         "ai_key_label": "Kunci API OpenAI (Opsional)",
+        "gemini_key_label": "Kunci API Gemini kanggo OCR Tulisan Tangan (Opsional)",
         "badge_authenticated": "🔒 Terautentikasi minangka Pendidik",
         "btn_logout": "Metu",
         "feat1_title": "Adhedhasar Materi",
@@ -269,9 +287,9 @@ SAMPLE_PRESETS = {
 }
 
 
-# ---------------------------------------------------------
-# Helper Function: File Text Extractor
-# ---------------------------------------------------------
+# =========================================================
+# Helper Functions: File, OCR & Audio Processing
+# =========================================================
 def read_uploaded_file(uploaded_file) -> str:
     """Extracts text content from .txt, .md, .pdf, .docx, .xlsx, and .csv files."""
     if uploaded_file is None:
@@ -329,11 +347,133 @@ def read_uploaded_file(uploaded_file) -> str:
         return ""
 
 
-# ---------------------------------------------------------
+def ekstrak_teks_dengan_gemini(image_file, gemini_api_key: str) -> str:
+    """Khusus untuk Tulis Tangan: Menggunakan AI Gemini Vision API."""
+    if not HAS_GEMINI:
+        return "[ERROR_SYSTEM] `google-generativeai` belum terpasang."
+    if not gemini_api_key:
+        return "[ERROR_SYSTEM] GEMINI_API_KEY belum diisi di environment atau sidebar."
+    try:
+        genai.configure(api_key=gemini_api_key)
+        img = Image.open(image_file)
+        model = genai.GenerativeModel("gemini-2.5-flash")
+        response = model.generate_content([
+            "Transcribe all the text visible in this handwritten assignment image accurately. Ignore decorative elements, lines, or background noise, and output only the extracted educational text content.",
+            img
+        ])
+        if response and hasattr(response, "text") and response.text:
+            return response.text.strip()
+        return ""
+    except Exception as e:
+        return f"[ERROR_SYSTEM] Gagal membaca gambar dengan Gemini Vision: {e}"
+
+
+def ekstrak_teks_dengan_tesseract(image_file) -> str:
+    """Khusus untuk Teks Cetak/Ketik: Menggunakan Tesseract OCR."""
+    try:
+        img = Image.open(image_file)
+        img = ImageOps.grayscale(img)
+        threshold = 150
+        img = img.point(lambda p: 255 if p > threshold else 0)
+        custom_config = r"--oem 3 --psm 6"
+        raw_teks = pytesseract.image_to_string(img, lang="eng", config=custom_config)
+        return raw_teks.strip()
+    except Exception as e:
+        return f"[ERROR_SYSTEM] Gagal membaca dengan Tesseract: {e}"
+
+
+def ekstrak_teks_tugas_multi_format(uploaded_file, mode_gambar: str, gemini_api_key: str) -> str:
+    """Membaca file tugas (.pdf, .docx, .txt, .png, .jpg, .jpeg) untuk modul Essay-Speech Verification."""
+    if uploaded_file is None:
+        return ""
+
+    file_extension = uploaded_file.name.split(".")[-1].lower()
+    if file_extension == "txt":
+        return str(uploaded_file.read(), "utf-8")
+
+    elif file_extension == "pdf":
+        reader = PdfReader(uploaded_file)
+        teks = ""
+        for page in reader.pages:
+            extracted = page.extract_text()
+            if extracted:
+                teks += extracted + "\n"
+        return teks.strip()
+
+    elif file_extension == "docx":
+        doc = Document(uploaded_file)
+        return "\n".join([para.text for para in doc.paragraphs if para.text.strip()])
+
+    elif file_extension in ["png", "jpg", "jpeg"]:
+        if "Tulis Tangan" in mode_gambar:
+            return ekstrak_teks_dengan_gemini(uploaded_file, gemini_api_key)
+        return ekstrak_teks_dengan_tesseract(uploaded_file)
+
+    return ""
+
+
+def transkripsi_audio_chunked(audio_bytes: bytes, lang_code: str, chunk_duration: int = 20, pause_threshold: float = 2.0) -> str:
+    """Mengonversi audio ke PCM 16kHz WAV via PyAV lalu memecahnya per chunk_duration detik untuk dikenali SpeechRecognition."""
+    temp_path = None
+    try:
+        input_container = av.open(io.BytesIO(audio_bytes))
+        output_buffer = io.BytesIO()
+        output_container = av.open(output_buffer, mode="w", format="wav")
+
+        in_stream = input_container.streams.audio[0]
+        out_stream = output_container.add_stream("pcm_s16le", rate=16000)
+
+        for frame in input_container.decode(in_stream):
+            for packet in out_stream.encode(frame):
+                output_container.mux(packet)
+        for packet in out_stream.encode():
+            output_container.mux(packet)
+
+        output_container.close()
+        output_buffer.seek(0)
+
+        with tempfile.NamedTemporaryFile(delete=False, suffix=".wav") as temp_audio:
+            temp_audio.write(output_buffer.read())
+            temp_path = temp_audio.name
+
+        recognizer = sr.Recognizer()
+        recognizer.pause_threshold = pause_threshold
+
+        with sr.AudioFile(temp_path) as source:
+            audio_total = recognizer.record(source)
+
+        sample_rate = audio_total.sample_rate
+        sample_width = audio_total.sample_width
+        raw_data = audio_total.frame_data
+
+        bytes_per_second = sample_rate * sample_width
+        chunk_size = chunk_duration * bytes_per_second
+
+        full_text = []
+        for i in range(0, len(raw_data), chunk_size):
+            chunk_bytes = raw_data[i:i + chunk_size]
+            chunk_audio = sr.AudioData(chunk_bytes, sample_rate, sample_width)
+            try:
+                text_part = recognizer.recognize_google(chunk_audio, language=lang_code)
+                if text_part:
+                    full_text.append(text_part)
+            except Exception:
+                pass
+
+        return " ".join(full_text).strip()
+    finally:
+        if temp_path and os.path.exists(temp_path):
+            try:
+                os.unlink(temp_path)
+            except Exception:
+                pass
+
+
+# =========================================================
 # Page Configuration & Session State Initialization
-# ---------------------------------------------------------
+# =========================================================
 st.set_page_config(
-    page_title="VERA-TRI | Spatial Socratic Box",
+    page_title="VERA-TRI | Spatial Socratic Box & Essay-Speech Verification",
     page_icon="🔮",
     layout="wide"
 )
@@ -345,25 +485,28 @@ defaults = {
     "auth_attempts": 0,
     "last_grade_report": "",
     "demo_mat": "",
-    "demo_sub": ""
+    "demo_sub": "",
+    "percobaan": 0,
+    "status_selesai": False,
+    "hasil_suara": "",
+    "last_audio_hash": None
 }
 for k, v in defaults.items():
     if k not in st.session_state:
         st.session_state[k] = v
 
 
-# ---------------------------------------------------------
+# =========================================================
 # iOS Liquid Glass & High-Contrast Specular Border CSS Engine
-# ---------------------------------------------------------
+# =========================================================
 is_dark = st.session_state.theme_mode == "🌙 Spatial Midnight (Dark)"
 
 if is_dark:
-    # Deep Indigo / Midnight Aurora Palette
     sky_gradient = "radial-gradient(circle at 82% 12%, #2E1065 0%, #0F172A 46%, #040711 100%)"
-    glass_surface = "rgba(15, 23, 42, 0.80)"        # High-contrast frosted slate (WCAG AAA)
+    glass_surface = "rgba(15, 23, 42, 0.80)"
     glass_card = "rgba(30, 41, 59, 0.68)"
     glass_sidebar = "rgba(11, 17, 32, 0.86)"
-    specular_border = "rgba(255, 255, 255, 0.22)"   # Crisp 1px specular rim
+    specular_border = "rgba(255, 255, 255, 0.22)"
     focus_border = "#A855F7"
     shadow_3d = "0 20px 45px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.24)"
     text_primary = "#F8FAFC"
@@ -376,12 +519,11 @@ if is_dark:
     accent_word_grad = "linear-gradient(120deg, #C4B5FD 0%, #F472B6 50%, #FBBF24 100%)"
     color_scheme = "dark"
 else:
-    # Luminous Sky Horizon Palette with High-Contrast Frosted White Panels
     sky_gradient = "linear-gradient(155deg, #164E87 0%, #2B72B8 38%, #7CC0E8 74%, #FDE4B8 100%)"
-    glass_surface = "rgba(255, 255, 255, 0.88)"     # High-opacity frosted white for 100% text legibility
+    glass_surface = "rgba(255, 255, 255, 0.88)"
     glass_card = "rgba(255, 255, 255, 0.72)"
     glass_sidebar = "rgba(255, 255, 255, 0.88)"
-    specular_border = "rgba(255, 255, 255, 0.92)"   # Bright glass rim highlight
+    specular_border = "rgba(255, 255, 255, 0.92)"
     focus_border = "#4F46E5"
     shadow_3d = "0 18px 40px rgba(15, 45, 85, 0.16), inset 0 1.5px 1px rgba(255, 255, 255, 1)"
     text_primary = "#0F172A"
@@ -402,7 +544,6 @@ st.markdown(f"""
         color-scheme: {color_scheme};
     }}
 
-    /* GPU-Accelerated Smooth Animations */
     @keyframes floatSlow {{
         0%, 100% {{ transform: translate3d(0, 0px, 0); }}
         50% {{ transform: translate3d(0, -6px, 0); }}
@@ -419,7 +560,6 @@ st.markdown(f"""
         to {{ opacity: 1; transform: translate3d(0, 0, 0); }}
     }}
 
-    /* Main Spatial Canvas */
     .stApp, [data-testid="stAppViewContainer"] {{
         background: {sky_gradient} !important;
         background-attachment: fixed !important;
@@ -431,7 +571,6 @@ st.markdown(f"""
         background: transparent !important;
     }}
 
-    /* 3D Flowing Iridescent Light Ribbon */
     .aurora-ribbon-container {{
         position: fixed;
         inset: 0;
@@ -448,7 +587,6 @@ st.markdown(f"""
         will-change: transform, opacity;
     }}
 
-    /* Main Content Container */
     .block-container {{
         position: relative;
         z-index: 2;
@@ -456,7 +594,6 @@ st.markdown(f"""
         animation: fadeSlideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1);
     }}
 
-    /* iOS Frosted Sidebar */
     section[data-testid="stSidebar"], section[data-testid="stSidebar"] > div {{
         background: {glass_sidebar} !important;
         backdrop-filter: blur(28px) saturate(180%) !important;
@@ -465,7 +602,6 @@ st.markdown(f"""
         box-shadow: {shadow_3d} !important;
     }}
 
-    /* Global Content Typography (High Contrast) */
     .stApp h1, .stApp h2, .stApp h3, .stApp h4, .stApp h5, .stApp h6,
     .stApp p, .stApp span, .stApp label, .stApp li,
     [data-testid="stMarkdownContainer"] p,
@@ -475,7 +611,6 @@ st.markdown(f"""
         color: {text_primary} !important;
     }}
 
-    /* Hero Section Typography (Protected Contrast over Sky/Midnight) */
     .ios-pill-badge {{
         display: inline-flex;
         align-items: center;
@@ -516,12 +651,11 @@ st.markdown(f"""
         line-height: 1.6;
         color: {hero_sub} !important;
         text-shadow: 0 2px 14px rgba(15, 23, 42, 0.35);
-        max-width: 700px;
+        max-width: 720px;
         margin-bottom: 1.6rem;
         font-weight: 500;
     }}
 
-    /* 3D Floating Glass Feature Cards */
     .spatial-card-grid {{
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -575,7 +709,6 @@ st.markdown(f"""
         margin: 0;
     }}
 
-    /* Segmented Pill Tabs */
     .stTabs [data-baseweb="tab-list"] {{
         background: {glass_card} !important;
         backdrop-filter: blur(22px) !important;
@@ -607,7 +740,6 @@ st.markdown(f"""
         display: none !important;
     }}
 
-    /* Precision Border & High-Contrast Textarea / Input Styling */
     div[data-baseweb="textarea"], div[data-baseweb="input"] {{
         background: {glass_surface} !important;
         backdrop-filter: blur(26px) saturate(180%) !important;
@@ -637,7 +769,6 @@ st.markdown(f"""
         opacity: 1 !important;
     }}
 
-    /* Selectbox Dropdown Precision Border */
     div[data-baseweb="select"] > div {{
         background: {glass_surface} !important;
         backdrop-filter: blur(22px) !important;
@@ -661,7 +792,6 @@ st.markdown(f"""
         color: {text_primary} !important;
     }}
 
-    /* File Uploader Dropzone with Clean Border */
     [data-testid="stFileUploaderDropzone"] {{
         background: {glass_surface} !important;
         backdrop-filter: blur(24px) !important;
@@ -687,7 +817,6 @@ st.markdown(f"""
         box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12) !important;
     }}
 
-    /* iOS Tactile Pill Action Buttons */
     .stButton > button, .stDownloadButton > button {{
         background: {pill_bg} !important;
         color: {pill_text} !important;
@@ -707,7 +836,6 @@ st.markdown(f"""
         box-shadow: 0 16px 32px rgba(15, 23, 42, 0.26) !important;
     }}
 
-    /* Frosted Glass Alerts & Verdict Cards */
     .stAlert {{
         background: {glass_surface} !important;
         backdrop-filter: blur(28px) saturate(180%) !important;
@@ -719,7 +847,6 @@ st.markdown(f"""
         color: {text_primary} !important;
     }}
 
-    /* Sidebar Telemetry Pill */
     .telemetry-box {{
         background: {glass_card};
         border: 1px solid {specular_border};
@@ -731,7 +858,6 @@ st.markdown(f"""
     }}
     </style>
 
-    <!-- 3D Luminous Flowing Aurora Silk Ribbon SVG -->
     <div class="aurora-ribbon-container">
         <svg class="aurora-svg" viewBox="0 0 1440 900" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
             <defs>
@@ -754,11 +880,11 @@ st.markdown(f"""
 """, unsafe_allow_html=True)
 
 
-# ---------------------------------------------------------
+# =========================================================
 # Sidebar Configuration & Language Switcher
-# ---------------------------------------------------------
+# =========================================================
 st.sidebar.title("🔮 VERA-TRI Spatial")
-st.sidebar.caption("Socratic Box & AI Grading Suite")
+st.sidebar.caption("Socratic Box, Essay-Speech Verification & AI Grading Suite")
 
 theme_choice = st.sidebar.radio(
     "🎨 " + TRANSLATIONS[st.session_state.selected_lang]["theme_label"],
@@ -787,6 +913,10 @@ role_choice = st.sidebar.radio(
 
 api_key_input = st.sidebar.text_input(t["ai_key_label"], type="password")
 active_key = api_key_input or os.environ.get("OPENAI_API_KEY")
+
+gemini_key_input = st.sidebar.text_input(t["gemini_key_label"], type="password")
+active_gemini_key = gemini_key_input or os.environ.get("GEMINI_API_KEY")
+
 engine_badge = t["status_engine_live"] if (HAS_OPENAI and active_key) else t["status_engine_mock"]
 
 st.sidebar.markdown(f"""
@@ -794,14 +924,14 @@ st.sidebar.markdown(f"""
         <strong>System Telemetry</strong><br>
         • Engine: {engine_badge}<br>
         • Language: <strong>{st.session_state.selected_lang}</strong><br>
-        • Parsers: TXT, PDF, DOCX, XLSX
+        • OCR & Audio: Gemini Vision, Tesseract, PyAV (20s chunks)
     </div>
 """, unsafe_allow_html=True)
 
 
-# ---------------------------------------------------------
+# =========================================================
 # Core Engines (Socratic Sandbox, AI Grader & Verification)
-# ---------------------------------------------------------
+# =========================================================
 class SocraticSandboxEngine:
     def __init__(self, api_key: str = None, language: str = "English"):
         self.api_key = api_key or os.environ.get("OPENAI_API_KEY")
@@ -887,7 +1017,7 @@ class SocraticSandboxEngine:
                 "Javanese": (
                     "**BIJI TOTAL: 78 / 100**\n\n"
                     "**Rincian Kriteria:**\n"
-                    "- Ketepatan Konsep Utama: 40/50 (Definisi utama bener, nanging mekanisme terusan durung jangkep)\n"
+                    "- Pangerten Konsep Utama: 40/50 (Definisi utama bener, nanging mekanisme terusan durung jangkep)\n"
                     "- Landhesan Materi: 23/30 (Ngarah ing materi inti nanging kurang tuladha)\n"
                     "- Struktur Basa: 15/20 (Runut lan cetha)\n\n"
                     "**Evaluasi:** Pangerten dhasar wis apik, nanging perlu njlentrehake maneh gegayutan antarvariabel."
@@ -936,7 +1066,7 @@ class AuthenticityVerifier:
     def compute_similarity(text_a: str, text_b: str, language: str = "English") -> float:
         if not text_a.strip() or not text_b.strip():
             return 0.0
-        stop_setting = 'english' if language == "English" else None
+        stop_setting = "english" if language == "English" else None
         vectorizer = TfidfVectorizer(stop_words=stop_setting)
         try:
             tfidf = vectorizer.fit_transform([text_a, text_b])
@@ -949,9 +1079,9 @@ engine = SocraticSandboxEngine(api_key=api_key_input, language=st.session_state.
 verifier = AuthenticityVerifier(threshold=0.40)
 
 
-# ---------------------------------------------------------
+# =========================================================
 # Reusable Spatial Feature Strip Component
-# ---------------------------------------------------------
+# =========================================================
 def render_spatial_feature_strip(t_dict):
     st.markdown(f"""
         <div class="spatial-card-grid">
@@ -987,9 +1117,9 @@ def render_spatial_feature_strip(t_dict):
     """, unsafe_allow_html=True)
 
 
-# ---------------------------------------------------------
+# =========================================================
 # STUDENT MODE INTERFACE
-# ---------------------------------------------------------
+# =========================================================
 if role_choice == t["role_student"]:
     st.markdown(f"""
         <div class="ios-pill-badge">{t["pill_badge"]}</div>
@@ -1001,6 +1131,9 @@ if role_choice == t["role_student"]:
 
     tab1, tab2 = st.tabs([t["tab_sandbox"], t["tab_verify"]])
 
+    # -----------------------------------------------------
+    # TAB 1: SOCRATIC SANDBOX
+    # -----------------------------------------------------
     with tab1:
         if st.button(t["btn_demo"], key="load_demo_btn"):
             preset = SAMPLE_PRESETS[st.session_state.selected_lang]
@@ -1044,43 +1177,162 @@ if role_choice == t["role_student"]:
                     st.markdown(t["verdict_title"])
                     st.info(result)
 
+    # -----------------------------------------------------
+    # TAB 2: ESSAY-SPEECH VERIFICATION (LENGKAP)
+    # -----------------------------------------------------
     with tab2:
         st.subheader(t["verify_header"])
         st.write(t["verify_desc"])
 
         st.markdown(f"#### {t['orig_step']}")
-        orig_file = st.file_uploader(t["mat_uploader"], type=["txt", "md", "pdf", "docx", "xlsx", "csv"], key="ver_orig")
-        orig_text = read_uploaded_file(orig_file) if orig_file else ""
+        essay_file = st.file_uploader(
+            "Pilih file tugas (PDF, DOCX, TXT, PNG, JPG)",
+            type=["pdf", "docx", "txt", "png", "jpg", "jpeg"],
+            key="essay_speech_file"
+        )
 
-        original_doc = st.text_area("Original Text:", value=orig_text, height=130, placeholder=t["orig_placeholder"])
-
-        st.markdown(f"#### {t['sum_step']}")
-        sum_file = st.file_uploader(t["sub_uploader"], type=["txt", "md", "pdf", "docx", "xlsx", "csv"], key="ver_sum")
-        sum_text = read_uploaded_file(sum_file) if sum_file else ""
-
-        summary_doc = st.text_area("Summary Text:", value=sum_text, height=100, placeholder=t["sum_placeholder"])
-
-        if st.button(t["btn_verify"]):
-            if not original_doc.strip() or not summary_doc.strip():
-                st.error("Both fields are required.")
-            else:
-                score = verifier.compute_similarity(original_doc, summary_doc, language=st.session_state.selected_lang)
-                st.markdown(f"#### Cosine Similarity Score ({st.session_state.selected_lang}): **{score:.4f}**")
-
-                if score >= 0.40:
-                    st.success(t["ver_pass"])
+        teks_tugas = ""
+        if essay_file is not None:
+            try:
+                file_extension = essay_file.name.split(".")[-1].lower()
+                mode_gambar = "Ketikkan Komputer / Cetak"
+                if file_extension in ["png", "jpg", "jpeg"]:
+                    mode_gambar = st.radio(
+                        "Jenis foto tugas yang diunggah:",
+                        ["Tulis Tangan", "Ketikkan Komputer / Cetak"],
+                        key="essay_image_mode"
+                    )
+                    if "Tulis Tangan" in mode_gambar:
+                        with st.spinner("🤖 Sistem sedang membaca tulisan tangan siswa (Gemini Vision)..."):
+                            teks_tugas = ekstrak_teks_tugas_multi_format(essay_file, mode_gambar, active_gemini_key)
+                    else:
+                        with st.spinner("🔍 Sistem sedang membaca teks cetak (Tesseract OCR)..."):
+                            teks_tugas = ekstrak_teks_tugas_multi_format(essay_file, mode_gambar, active_gemini_key)
                 else:
-                    st.session_state.auth_attempts += 1
-                    remaining = max(0, 3 - st.session_state.auth_attempts)
-                    st.error(f"{t['ver_fail']}{remaining}")
+                    with st.spinner("📄 Membaca dokumen tugas..."):
+                        teks_tugas = ekstrak_teks_tugas_multi_format(essay_file, mode_gambar, active_gemini_key)
 
-                    if st.session_state.auth_attempts >= 3:
-                        st.error(t["ver_warn"])
+                if teks_tugas.startswith("[ERROR_SYSTEM]"):
+                    st.error(teks_tugas)
+                    teks_tugas = ""
+                elif len(teks_tugas.strip()) > 0:
+                    st.success(f"File berhasil dibaca! Total karakter: {len(teks_tugas)}")
+                    with st.expander("Lihat Hasil Ekstrak Teks Tugas"):
+                        st.write(teks_tugas)
+                else:
+                    st.warning("File kosong atau teks gagal diekstrak secara optimal.")
+            except Exception as e:
+                st.error(f"Terjadi kesalahan saat memproses file: {e}")
+
+        original_doc = st.text_area(
+            "Teks Tugas Acuan (Original Text):",
+            value=teks_tugas,
+            height=130,
+            placeholder=t["orig_placeholder"],
+            key="essay_orig_text"
+        )
+
+        if original_doc.strip() and not st.session_state.status_selesai:
+            st.markdown("---")
+            st.markdown(f"#### {t['sum_step']} (Percobaan ke-{st.session_state.percobaan + 1} dari 3)")
+            st.info("Pilih metode untuk memasukkan ringkasan atau penjelasan lisan tugasmu.")
+
+            metode = st.radio(
+                "Pilih Metode Input Ringkasan:",
+                ["Ketik Teks Manual", "Rekam Suara (Tombol Start/Stop)"],
+                key="essay_input_method"
+            )
+            bahasa_lisan = st.selectbox(
+                "Pilih Bahasa Penjelasan Lisan:",
+                ["Bahasa Indonesia (id-ID)", "Bahasa Inggris (en-US)"],
+                key="essay_speech_lang"
+            )
+            lang_code = "id-ID" if "Indonesia" in bahasa_lisan else "en-US"
+
+            if metode == "Rekam Suara (Tombol Start/Stop)":
+                st.markdown("🎙️ **Gunakan Tombol Rekam:**")
+                st.warning("⚠️ **PASTIKAN MEREKAM DI RUANGAN YANG TIDAK BERISIK** agar suara terdengar jelas oleh sistem.")
+                st.markdown("• Klik **Mulai Rekam (Start)**, jelaskan tugasmu selengkap-lengkapnya, lalu klik **Selesai (Stop)**.")
+
+                audio_data = mic_recorder(
+                    start_prompt="🔴 Mulai Rekam (Start)",
+                    stop_prompt="⏹️ Selesai (Stop)",
+                    key="recorder_suara_manual"
+                )
+
+                if audio_data and isinstance(audio_data, dict) and "bytes" in audio_data:
+                    audio_bytes = audio_data["bytes"]
+                    st.audio(audio_bytes, format="audio/wav")
+
+                    audio_sig = (len(audio_bytes), audio_bytes[:64], lang_code)
+                    if st.session_state.last_audio_hash != audio_sig:
+                        with st.spinner("⏳ Memproses rekaman audio panjang menjadi teks secara utuh (segmen 20 detik)..."):
+                            try:
+                                hasil_transkrip = transkripsi_audio_chunked(
+                                    audio_bytes=audio_bytes,
+                                    lang_code=lang_code,
+                                    chunk_duration=20,
+                                    pause_threshold=2.0
+                                )
+                                st.session_state.hasil_suara = hasil_transkrip
+                                st.session_state.last_audio_hash = audio_sig
+                                if hasil_transkrip:
+                                    st.success("✅ Seluruh suara berhasil dikonversi menjadi teks secara utuh!")
+                                else:
+                                    st.warning("⚠️ Audio terdengar kosong atau kurang jelas, silakan ulangi rekaman.")
+                            except Exception as e:
+                                st.error(f"⚠️ Gagal mengenali suara secara utuh: {e}")
+
+            ringkasan_input = st.text_area(
+                "Hasil Teks Suara / Ketik Manual:",
+                value=st.session_state.hasil_suara,
+                height=110,
+                placeholder=t["sum_placeholder"],
+                key="essay_summary_input"
+            )
+            st.session_state.hasil_suara = ringkasan_input
+
+            if st.button(t["btn_verify"], key="btn_validate_essay_speech"):
+                if not ringkasan_input.strip():
+                    st.warning("⚠️ Ringkasan masih kosong! Silakan ketik atau rekam suara terlebih dahulu.")
+                else:
+                    st.session_state.percobaan += 1
+
+                    try:
+                        vectorizer = TfidfVectorizer().fit_transform([original_doc, ringkasan_input])
+                        vectors = vectorizer.toarray()
+                        skor = float(cosine_similarity([vectors[0]], [vectors[1]])[0][0])
+                    except Exception as e:
+                        skor = 0.0
+                        st.warning(f"Catatan perhitungan kemiripan: {e}")
+
+                    threshold = 0.40
+                    st.metric(label="Skor Kekoherenan Makna", value=f"{skor:.2f}", delta=f"Minimal: {threshold:.2f}")
+
+                    if skor >= threshold:
+                        st.success(t["ver_pass"])
+                        st.session_state.status_selesai = True
+                    else:
+                        if st.session_state.percobaan < 3:
+                            sisa = 3 - st.session_state.percobaan
+                            st.error(f"{t['ver_fail']}{sisa}")
+                        else:
+                            st.error(t["ver_warn"])
+                            st.session_state.status_selesai = True
+
+        if st.session_state.status_selesai:
+            st.markdown("---")
+            if st.button("Ulangi Pengujian", key="btn_reset_essay_speech"):
+                st.session_state.percobaan = 0
+                st.session_state.status_selesai = False
+                st.session_state.hasil_suara = ""
+                st.session_state.last_audio_hash = None
+                st.rerun()
 
 
-# ---------------------------------------------------------
+# =========================================================
 # TEACHER MODE INTERFACE (PASSWORD-PROTECTED)
-# ---------------------------------------------------------
+# =========================================================
 else:
     st.markdown(f"""
         <div class="ios-pill-badge">{t["pill_badge"]}</div>
