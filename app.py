@@ -1,7 +1,6 @@
 import os
 import io
 import wave
-import tempfile
 import streamlit as st
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
@@ -376,7 +375,6 @@ def extract_text_from_image(uploaded_file, photo_mode: str, gemini_api_key: str 
             return response.text.strip() if response and response.text else ""
 
         else:
-            # Printed / Typed mode using Tesseract OCR with Grayscale + Thresholding + --oem 3 --psm 6
             if not HAS_TESSERACT:
                 st.warning("⚠️ `pytesseract` missing. Install via `pip install pytesseract` and system `tesseract-ocr`.")
                 return ""
@@ -476,6 +474,943 @@ def convert_audio_to_16k_wav(audio_bytes: bytes) -> bytes:
                     for packet in out_stream.encode(r_frame):
                         out_container.mux(packet)
 
-            # Flush remaining resampler & encoder buffers
             for r_frame in resampler.resample(None):
-                for
+                for packet in out_stream.encode(r_frame):
+                    out_container.mux(packet)
+            for packet in out_stream.encode(None):
+                out_container.mux(packet)
+
+    return output_buffer.getvalue()
+
+
+def transcribe_long_audio_chunked(audio_bytes: bytes, spoken_lang: str = "id-ID") -> str:
+    """
+    Converts audio to 16kHz PCM WAV via PyAV, splits into 20-second chunks,
+    and transcribes each segment via `recognize_google` with pause_threshold=2.0.
+    """
+    if not HAS_SR:
+        st.warning("⚠️ `SpeechRecognition` missing. Install via `pip install SpeechRecognition`.")
+        return ""
+    if not HAS_AV:
+        st.warning("⚠️ `av` (PyAV) missing. Install via `pip install av`.")
+        return ""
+
+    try:
+        wav_bytes = convert_audio_to_16k_wav(audio_bytes)
+        recognizer = sr.Recognizer()
+        recognizer.pause_threshold = 2.0
+
+        transcript_segments = []
+        chunk_duration_sec = 20
+
+        with wave.open(io.BytesIO(wav_bytes), "rb") as wf:
+            sample_rate = wf.getframerate()
+            sample_width = wf.getsampwidth()
+            n_channels = wf.getnchannels()
+            total_frames = wf.getnframes()
+            frames_per_chunk = int(sample_rate * chunk_duration_sec)
+
+            if total_frames == 0:
+                return ""
+
+            start_frame = 0
+            while start_frame < total_frames:
+                wf.setpos(start_frame)
+                raw_pcm = wf.readframes(frames_per_chunk)
+                start_frame += frames_per_chunk
+
+                if not raw_pcm:
+                    continue
+
+                chunk_io = io.BytesIO()
+                with wave.open(chunk_io, "wb") as chunk_wf:
+                    chunk_wf.setnchannels(n_channels)
+                    chunk_wf.setsampwidth(sample_width)
+                    chunk_wf.setframerate(sample_rate)
+                    chunk_wf.writeframes(raw_pcm)
+                chunk_io.seek(0)
+
+                with sr.AudioFile(chunk_io) as source:
+                    audio_data = recognizer.record(source)
+                    try:
+                        segment_text = recognizer.recognize_google(audio_data, language=spoken_lang)
+                        if segment_text.strip():
+                            transcript_segments.append(segment_text.strip())
+                    except sr.UnknownValueError:
+                        continue
+                    except sr.RequestError as req_err:
+                        st.error(f"Speech recognition API error: {req_err}")
+                        break
+
+        return " ".join(transcript_segments).strip()
+
+    except Exception as e:
+        st.error(f"Audio transcription error: {e}")
+        return ""
+
+
+# ---------------------------------------------------------
+# Page Configuration & Session State Initialization
+# ---------------------------------------------------------
+st.set_page_config(
+    page_title="VERA-TRI | Spatial Socratic Box",
+    page_icon="🔮",
+    layout="wide"
+)
+
+defaults = {
+    "theme_mode": "☀️ Spatial Sky (Light)",
+    "selected_lang": "English",
+    "teacher_authenticated": False,
+    "auth_attempts": 0,
+    "last_grade_report": "",
+    "demo_mat": "",
+    "demo_sub": "",
+    "verify_orig_text": "",
+    "last_orig_sig": "",
+    "verify_summary_text": "",
+    "last_audio_id": None,
+    "verify_status": None,
+    "verify_score": None
+}
+for k, v in defaults.items():
+    if k not in st.session_state:
+        st.session_state[k] = v
+
+
+# ---------------------------------------------------------
+# iOS Liquid Glass & High-Contrast Specular Border CSS Engine
+# ---------------------------------------------------------
+is_dark = st.session_state.theme_mode == "🌙 Spatial Midnight (Dark)"
+
+if is_dark:
+    sky_gradient = "radial-gradient(circle at 82% 12%, #2E1065 0%, #0F172A 46%, #040711 100%)"
+    glass_surface = "rgba(15, 23, 42, 0.80)"
+    glass_card = "rgba(30, 41, 59, 0.68)"
+    glass_sidebar = "rgba(11, 17, 32, 0.86)"
+    specular_border = "rgba(255, 255, 255, 0.22)"
+    focus_border = "#A855F7"
+    shadow_3d = "0 20px 45px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.24)"
+    text_primary = "#F8FAFC"
+    text_secondary = "#CBD5E1"
+    hero_text = "#FFFFFF"
+    hero_sub = "#E2E8F0"
+    placeholder_color = "#94A3B8"
+    pill_bg = "linear-gradient(135deg, #FFFFFF 0%, #E0E7FF 100%)"
+    pill_text = "#0F172A"
+    accent_word_grad = "linear-gradient(120deg, #C4B5FD 0%, #F472B6 50%, #FBBF24 100%)"
+    color_scheme = "dark"
+else:
+    sky_gradient = "linear-gradient(155deg, #164E87 0%, #2B72B8 38%, #7CC0E8 74%, #FDE4B8 100%)"
+    glass_surface = "rgba(255, 255, 255, 0.88)"
+    glass_card = "rgba(255, 255, 255, 0.72)"
+    glass_sidebar = "rgba(255, 255, 255, 0.88)"
+    specular_border = "rgba(255, 255, 255, 0.92)"
+    focus_border = "#4F46E5"
+    shadow_3d = "0 18px 40px rgba(15, 45, 85, 0.16), inset 0 1.5px 1px rgba(255, 255, 255, 1)"
+    text_primary = "#0F172A"
+    text_secondary = "#334155"
+    hero_text = "#FFFFFF"
+    hero_sub = "#F8FAFC"
+    placeholder_color = "#64748B"
+    pill_bg = "linear-gradient(135deg, #FFFFFF 0%, #F1F5F9 100%)"
+    pill_text = "#0F172A"
+    accent_word_grad = "linear-gradient(120deg, #FEF08A 0%, #FBCFE8 55%, #FFFFFF 100%)"
+    color_scheme = "light"
+
+st.markdown(f"""
+    <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+    :root {{
+        color-scheme: {color_scheme};
+    }}
+
+    @keyframes floatSlow {{
+        0%, 100% {{ transform: translate3d(0, 0px, 0); }}
+        50% {{ transform: translate3d(0, -6px, 0); }}
+    }}
+
+    @keyframes auroraFlow {{
+        0% {{ transform: translate3d(-2%, 0%, 0) scale(1.02); opacity: 0.85; }}
+        50% {{ transform: translate3d(2%, -1.5%, 0) scale(1.05); opacity: 1; }}
+        100% {{ transform: translate3d(-2%, 0%, 0) scale(1.02); opacity: 0.85; }}
+    }}
+
+    @keyframes fadeSlideUp {{
+        from {{ opacity: 0; transform: translate3d(0, 14px, 0); }}
+        to {{ opacity: 1; transform: translate3d(0, 0, 0); }}
+    }}
+
+    .stApp, [data-testid="stAppViewContainer"] {{
+        background: {sky_gradient} !important;
+        background-attachment: fixed !important;
+        color: {text_primary} !important;
+        font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+    }}
+
+    [data-testid="stHeader"] {{
+        background: transparent !important;
+    }}
+
+    .aurora-ribbon-container {{
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+        overflow: hidden;
+    }}
+    .aurora-svg {{
+        width: 112%;
+        height: 112%;
+        margin-left: -4%;
+        animation: auroraFlow 16s ease-in-out infinite;
+        filter: blur(20px);
+        will-change: transform, opacity;
+    }}
+
+    .block-container {{
+        position: relative;
+        z-index: 2;
+        padding-top: 2.2rem !important;
+        animation: fadeSlideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }}
+
+    section[data-testid="stSidebar"], section[data-testid="stSidebar"] > div {{
+        background: {glass_sidebar} !important;
+        backdrop-filter: blur(28px) saturate(180%) !important;
+        -webkit-backdrop-filter: blur(28px) saturate(180%) !important;
+        border-right: 1px solid {specular_border} !important;
+        box-shadow: {shadow_3d} !important;
+    }}
+
+    .stApp h1, .stApp h2, .stApp h3, .stApp h4, .stApp h5, .stApp h6,
+    .stApp p, .stApp span, .stApp label, .stApp li,
+    [data-testid="stMarkdownContainer"] p,
+    [data-testid="stMarkdownContainer"] li,
+    [data-testid="stMarkdownContainer"] strong,
+    [data-testid="stCaptionContainer"] {{
+        color: {text_primary} !important;
+    }}
+
+    .ios-pill-badge {{
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 7px 18px;
+        border-radius: 999px;
+        background: rgba(15, 23, 42, 0.38);
+        border: 1px solid rgba(255, 255, 255, 0.45);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.18), inset 0 1px 0 rgba(255,255,255,0.4);
+        font-size: 0.82rem;
+        font-weight: 700;
+        color: #FFFFFF !important;
+        margin-bottom: 1rem;
+        animation: floatSlow 5s ease-in-out infinite;
+    }}
+
+    .hero-headline {{
+        font-size: 3.1rem;
+        font-weight: 800;
+        line-height: 1.1;
+        letter-spacing: -0.03em;
+        color: {hero_text} !important;
+        text-shadow: 0 4px 24px rgba(15, 23, 42, 0.28);
+        margin-bottom: 0.65rem;
+    }}
+
+    .hero-headline-accent {{
+        background: {accent_word_grad};
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        filter: drop-shadow(0 2px 10px rgba(15, 23, 42, 0.22));
+    }}
+
+    .hero-subcopy {{
+        font-size: 1.04rem;
+        line-height: 1.6;
+        color: {hero_sub} !important;
+        text-shadow: 0 2px 14px rgba(15, 23, 42, 0.35);
+        max-width: 700px;
+        margin-bottom: 1.6rem;
+        font-weight: 500;
+    }}
+
+    .spatial-card-grid {{
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 14px;
+        margin-bottom: 1.8rem;
+    }}
+
+    .spatial-glass-card {{
+        background: {glass_surface};
+        backdrop-filter: blur(26px) saturate(180%);
+        -webkit-backdrop-filter: blur(26px) saturate(180%);
+        border: 1px solid {specular_border};
+        border-radius: 22px;
+        padding: 15px 18px;
+        box-shadow: {shadow_3d};
+        transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease;
+        display: flex;
+        align-items: center;
+        gap: 13px;
+    }}
+
+    .spatial-glass-card:hover {{
+        transform: translate3d(0, -5px, 0) scale(1.015);
+        box-shadow: 0 24px 48px rgba(15, 23, 42, 0.24), inset 0 1.5px 1px rgba(255, 255, 255, 0.9);
+    }}
+
+    .spatial-icon-orb {{
+        width: 44px;
+        height: 44px;
+        border-radius: 14px;
+        background: linear-gradient(135deg, rgba(99, 102, 241, 0.22), rgba(168, 85, 247, 0.22));
+        border: 1px solid {specular_border};
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.25rem;
+        box-shadow: 0 6px 14px rgba(15, 23, 42, 0.12);
+        flex-shrink: 0;
+    }}
+
+    .spatial-card-title {{
+        font-weight: 700;
+        font-size: 0.94rem;
+        color: {text_primary} !important;
+        margin: 0 0 2px 0;
+    }}
+
+    .spatial-card-sub {{
+        font-size: 0.79rem;
+        color: {text_secondary} !important;
+        margin: 0;
+    }}
+
+    .stTabs [data-baseweb="tab-list"] {{
+        background: {glass_card} !important;
+        backdrop-filter: blur(22px) !important;
+        border: 1px solid {specular_border} !important;
+        border-radius: 999px !important;
+        padding: 5px !important;
+        gap: 6px !important;
+        box-shadow: {shadow_3d} !important;
+        width: fit-content;
+    }}
+    button[data-baseweb="tab"] {{
+        border-radius: 999px !important;
+        padding: 8px 22px !important;
+        background: transparent !important;
+        color: {text_primary} !important;
+        font-weight: 700 !important;
+        transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1) !important;
+        border: none !important;
+    }}
+    button[data-baseweb="tab"][aria-selected="true"] {{
+        background: {pill_bg} !important;
+        color: {pill_text} !important;
+        box-shadow: 0 6px 18px rgba(15, 23, 42, 0.16) !important;
+    }}
+    button[data-baseweb="tab"][aria-selected="true"] p {{
+        color: {pill_text} !important;
+    }}
+    [data-baseweb="tab-highlight"] {{
+        display: none !important;
+    }}
+
+    div[data-baseweb="textarea"], div[data-baseweb="input"] {{
+        background: {glass_surface} !important;
+        backdrop-filter: blur(26px) saturate(180%) !important;
+        -webkit-backdrop-filter: blur(26px) saturate(180%) !important;
+        border: 1.5px solid {specular_border} !important;
+        border-radius: 18px !important;
+        box-shadow: {shadow_3d} !important;
+        transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease !important;
+        overflow: hidden !important;
+    }}
+    div[data-baseweb="textarea"]:focus-within, div[data-baseweb="input"]:focus-within {{
+        border-color: {focus_border} !important;
+        box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.25), {shadow_3d} !important;
+        transform: translate3d(0, -1px, 0);
+    }}
+    .stTextArea textarea, .stTextInput input {{
+        background: transparent !important;
+        color: {text_primary} !important;
+        caret-color: {text_primary} !important;
+        border: none !important;
+        padding: 14px 16px !important;
+        font-size: 0.96rem !important;
+        line-height: 1.55 !important;
+    }}
+    .stTextArea textarea::placeholder, .stTextInput input::placeholder {{
+        color: {placeholder_color} !important;
+        opacity: 1 !important;
+    }}
+
+    div[data-baseweb="select"] > div {{
+        background: {glass_surface} !important;
+        backdrop-filter: blur(22px) !important;
+        color: {text_primary} !important;
+        border: 1.5px solid {specular_border} !important;
+        border-radius: 16px !important;
+        box-shadow: {shadow_3d} !important;
+    }}
+    div[data-baseweb="select"] span, div[data-baseweb="select"] svg {{
+        color: {text_primary} !important;
+        fill: {text_primary} !important;
+    }}
+    ul[data-baseweb="menu"] {{
+        background: {glass_surface} !important;
+        backdrop-filter: blur(28px) !important;
+        border: 1px solid {specular_border} !important;
+        border-radius: 16px !important;
+        box-shadow: {shadow_3d} !important;
+    }}
+    ul[data-baseweb="menu"] li {{
+        color: {text_primary} !important;
+    }}
+
+    [data-testid="stFileUploaderDropzone"] {{
+        background: {glass_surface} !important;
+        backdrop-filter: blur(24px) !important;
+        border: 1.5px dashed {focus_border} !important;
+        border-radius: 18px !important;
+        box-shadow: {shadow_3d} !important;
+        transition: transform 0.28s ease, border-color 0.28s ease !important;
+    }}
+    [data-testid="stFileUploaderDropzone"]:hover {{
+        transform: translate3d(0, -2px, 0);
+    }}
+    [data-testid="stFileUploaderDropzone"] span,
+    [data-testid="stFileUploaderDropzone"] small,
+    [data-testid="stFileUploaderDropzone"] div {{
+        color: {text_primary} !important;
+    }}
+    [data-testid="stFileUploaderDropzone"] button {{
+        background: {pill_bg} !important;
+        color: {pill_text} !important;
+        border-radius: 999px !important;
+        border: 1px solid {specular_border} !important;
+        font-weight: 700 !important;
+        box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12) !important;
+    }}
+
+    .stButton > button, .stDownloadButton > button {{
+        background: {pill_bg} !important;
+        color: {pill_text} !important;
+        border: 1px solid rgba(255, 255, 255, 0.95) !important;
+        border-radius: 999px !important;
+        padding: 0.72rem 1.9rem !important;
+        font-weight: 700 !important;
+        letter-spacing: -0.01em !important;
+        box-shadow: 0 10px 24px rgba(15, 23, 42, 0.18), inset 0 1.5px 1px #FFFFFF !important;
+        transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease !important;
+    }}
+    .stButton > button p, .stDownloadButton > button p {{
+        color: {pill_text} !important;
+    }}
+    .stButton > button:hover, .stDownloadButton > button:hover {{
+        transform: translate3d(0, -3px, 0) scale(1.02);
+        box-shadow: 0 16px 32px rgba(15, 23, 42, 0.26) !important;
+    }}
+
+    .stAlert {{
+        background: {glass_surface} !important;
+        backdrop-filter: blur(28px) saturate(180%) !important;
+        border: 1.5px solid {specular_border} !important;
+        border-radius: 20px !important;
+        box-shadow: {shadow_3d} !important;
+    }}
+    .stAlert p, .stAlert span, .stAlert li {{
+        color: {text_primary} !important;
+    }}
+
+    .telemetry-box {{
+        background: {glass_card};
+        border: 1px solid {specular_border};
+        border-radius: 14px;
+        padding: 10px 14px;
+        font-size: 0.80rem;
+        margin-top: 10px;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+    }}
+    </style>
+
+    <!-- 3D Luminous Flowing Aurora Silk Ribbon SVG -->
+    <div class="aurora-ribbon-container">
+        <svg class="aurora-svg" viewBox="0 0 1440 900" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+            <defs>
+                <linearGradient id="ribbonGrad1" x1="0%" y1="80%" x2="100%" y2="15%">
+                    <stop offset="0%" stop-color="#FDE047" stop-opacity="0.72"/>
+                    <stop offset="35%" stop-color="#F472B6" stop-opacity="0.68"/>
+                    <stop offset="70%" stop-color="#818CF8" stop-opacity="0.72"/>
+                    <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.78"/>
+                </linearGradient>
+                <linearGradient id="ribbonGrad2" x1="10%" y1="90%" x2="95%" y2="10%">
+                    <stop offset="0%" stop-color="#FB923C" stop-opacity="0.62"/>
+                    <stop offset="50%" stop-color="#E879F9" stop-opacity="0.62"/>
+                    <stop offset="100%" stop-color="#60A5FA" stop-opacity="0.68"/>
+                </linearGradient>
+            </defs>
+            <path d="M-120,760 C220,720 420,420 760,410 C1080,400 1240,180 1560,60 L1560,240 C1240,360 1080,560 760,570 C420,580 220,840 -120,880 Z" fill="url(#ribbonGrad1)"/>
+            <path d="M-120,810 C250,760 460,470 790,460 C1110,450 1270,230 1560,110 L1560,210 C1270,330 1110,530 790,540 C460,550 250,820 -120,860 Z" fill="url(#ribbonGrad2)"/>
+        </svg>
+    </div>
+""", unsafe_allow_html=True)
+
+
+# ---------------------------------------------------------
+# Sidebar Configuration & Language Switcher
+# ---------------------------------------------------------
+st.sidebar.title("🔮 VERA-TRI Spatial")
+st.sidebar.caption("Socratic Box, Speech Auth & Grading Suite")
+
+theme_choice = st.sidebar.radio(
+    "🎨 " + TRANSLATIONS[st.session_state.selected_lang]["theme_label"],
+    ["☀️ Spatial Sky (Light)", "🌙 Spatial Midnight (Dark)"],
+    index=1 if is_dark else 0
+)
+if theme_choice != st.session_state.theme_mode:
+    st.session_state.theme_mode = theme_choice
+    st.rerun()
+
+lang_choice = st.sidebar.selectbox(
+    "🌐 " + TRANSLATIONS[st.session_state.selected_lang]["lang_label"],
+    ["English", "Indonesian", "Javanese"],
+    index=["English", "Indonesian", "Javanese"].index(st.session_state.selected_lang)
+)
+if lang_choice != st.session_state.selected_lang:
+    st.session_state.selected_lang = lang_choice
+    st.rerun()
+
+t = TRANSLATIONS[st.session_state.selected_lang]
+
+role_choice = st.sidebar.radio(
+    "⚙️ " + t["role_label"],
+    [t["role_student"], t["role_teacher"]]
+)
+
+api_key_input = st.sidebar.text_input(t["ai_key_label"], type="password")
+gemini_key_input = st.sidebar.text_input(t["gemini_key_label"], type="password")
+
+active_openai_key = api_key_input or os.environ.get("OPENAI_API_KEY")
+engine_badge = t["status_engine_live"] if (HAS_OPENAI and active_openai_key) else t["status_engine_mock"]
+
+st.sidebar.markdown(f"""
+    <div class="telemetry-box">
+        <strong>System Telemetry</strong><br>
+        • Tutor Engine: {engine_badge}<br>
+        • Language: <strong>{st.session_state.selected_lang}</strong><br>
+        • Docs & OCR: PDF, DOCX, XLSX, IMG<br>
+        • Audio: 16kHz PyAV + 20s Chunks
+    </div>
+""", unsafe_allow_html=True)
+
+
+# ---------------------------------------------------------
+# Core Engines (Socratic Sandbox, AI Grader & Verification)
+# ---------------------------------------------------------
+class SocraticSandboxEngine:
+    def __init__(self, api_key: str = None, language: str = "English"):
+        self.api_key = api_key or os.environ.get("OPENAI_API_KEY")
+        self.client = OpenAI(api_key=self.api_key) if (HAS_OPENAI and self.api_key) else None
+        self.language = language
+
+        lang_map = {
+            "English": "Respond strictly in English.",
+            "Indonesian": "Jawablah seluruhnya dalam Bahasa Indonesia yang lugas dan baku.",
+            "Javanese": "Wangsulana kabeh ing Basa Jawa ingkang trep (Krama/Ngoko lugu)."
+        }
+
+        self.student_system_prompt = (
+            f"You are the Socratic Box AI Evaluator under the VERA-TRI framework. Follow 5 strict rules:\n"
+            f"1. Material-grounded: Judge strictly using uploaded resources. Trace every verdict to this text.\n"
+            f"2. Minimal feedback: Give ONLY a clear verdict ('Correct'/'Incorrect', 'Benar'/'Salah', or 'Bener'/'Luput') and a tiny hint. NEVER supply the answer or complete solution.\n"
+            f"3. Honest uncertainty: Explicitly admit when material is insufficient rather than guessing.\n"
+            f"4. Independent learning: Help students discover mistakes instead of correcting them.\n"
+            f"5. Cynical personality: Brief, neutral, cold, and unencouraging.\n"
+            f"LANGUAGE REQUIREMENT: {lang_map.get(language, 'Respond in English.')}"
+        )
+
+        self.teacher_system_prompt = (
+            f"You are the Socratic Box Teacher Assistant — a collaborative thinking partner for educators.\n"
+            f"Help teachers refine assessment strategies, analyze AI vulnerability in questions, "
+            f"suggest higher-order tasks, and design effective lesson plans.\n"
+            f"LANGUAGE REQUIREMENT: {lang_map.get(language, 'Respond in English.')}"
+        )
+
+        self.grading_system_prompt = (
+            f"You are a rigorous, objective AI Grading Assistant for educators.\n"
+            f"Evaluate the student's submission strictly against the provided grading rubric and answer key.\n"
+            f"Provide:\n"
+            f"1. Overall Numeric Score (0-100)\n"
+            f"2. Criterion-by-Criterion Breakdown\n"
+            f"3. Key Strengths & Conceptual Gaps\n"
+            f"4. Actionable Feedback for the Student\n"
+            f"LANGUAGE REQUIREMENT: {lang_map.get(language, 'Respond in English.')}"
+        )
+
+    def evaluate_student(self, material: str, submission: str) -> str:
+        if not self.client:
+            mock_responses = {
+                "English": "**VERDICT: Incorrect**\n\n*Hint:* Check where light-dependent reactions and the Calvin cycle actually occur in your uploaded material—you swapped the organelles and products.",
+                "Indonesian": "**VONIS: Salah**\n\n*Petunjuk:* Periksa kembali di mana reaksi terang dan siklus Calvin berlangsung pada materi Anda—Anda menukar organel dan hasilnya.",
+                "Javanese": "**VONIS: Salah**\n\n*Pituduh:* Priksa maneh ing ngendi reaksi padhang lan siklus Calvin kedadeyan ing materi—sampeyan ijol-ijolan organel lan asile."
+            }
+            return mock_responses.get(self.language, mock_responses["English"])
+
+        try:
+            combined_prompt = f"--- MATERIAL ---\n{material}\n\n--- SUBMISSION ---\n{submission}"
+            response = self.client.chat.completions.create(
+                model="gpt-4o-mini",
+                messages=[
+                    {"role": "system", "content": self.student_system_prompt},
+                    {"role": "user", "content": combined_prompt}
+                ],
+                temperature=0.1
+            )
+            return response.choices[0].message.content
+        except Exception as e:
+            return f"⚠️ API Error: {e}"
+
+    def grade_submission(self, rubric: str, submission: str) -> str:
+        if not self.client:
+            mock_grades = {
+                "English": (
+                    "**OVERALL SCORE: 78 / 100**\n\n"
+                    "**Criterion Breakdown:**\n"
+                    "- Core Concept Accuracy: 40/50 (Main definition correct, secondary mechanism incomplete)\n"
+                    "- Evidence & Grounding: 23/30 (References key material but lacks specific examples)\n"
+                    "- Clarity & Structure: 15/20 (Logical flow, concise phrasing)\n\n"
+                    "**Feedback:** Solid foundational grasp of the primary concept, but expand on how the variables interact under edge cases."
+                ),
+                "Indonesian": (
+                    "**SKOR KESELURUHAN: 78 / 100**\n\n"
+                    "**Rincian Kriteria:**\n"
+                    "- Ketepatan Konsep Utama: 40/50 (Definisi utama benar, mekanisme lanjutan belum lengkap)\n"
+                    "- Bukti & Landasan Materi: 23/30 (Merujuk materi inti namun kurang contoh spesifik)\n"
+                    "- Kejelasan & Struktur: 15/20 (Alur logis dan ringkas)\n\n"
+                    "**Umpan Balik:** Pemahaman dasar sudah baik, namun perlu penjelasan lebih mendalam terkait hubungan antarvariabel."
+                ),
+                "Javanese": (
+                    "**BIJI TOTAL: 78 / 100**\n\n"
+                    "**Rincian Kriteria:**\n"
+                    "- Ketepatan Konsep Utama: 40/50 (Definisi utama bener, nanging mekanisme terusan durung jangkep)\n"
+                    "- Landhesan Materi: 23/30 (Ngarah ing materi inti nanging kurang tuladha)\n"
+                    "- Struktur Basa: 15/20 (Runut lan cetha)\n\n"
+                    "**Evaluasi:** Pangerten dhasar wis apik, nanging perlu njlentrehake maneh gegayutan antarvariabel."
+                )
+            }
+            return mock_grades.get(self.language, mock_grades["English"])
+
+        try:
+            user_prompt = f"--- GRADING RUBRIC / ANSWER KEY ---\n{rubric}\n\n--- STUDENT SUBMISSION ---\n{submission}"
+            response = self.client.chat.completions.create(
+                model="gpt-4o-mini",
+                messages=[
+                    {"role": "system", "content": self.grading_system_prompt},
+                    {"role": "user", "content": user_prompt}
+                ],
+                temperature=0.2
+            )
+            return response.choices[0].message.content
+        except Exception as e:
+            return f"⚠️ API Error: {e}"
+
+    def assist_teacher(self, mode_key: str, content: str) -> str:
+        if not self.client:
+            return "**[Advisory Analysis Completed]**\n\nThe prompt requires local context integration and multi-step observational reasoning to prevent direct AI copy-pasting."
+
+        try:
+            user_prompt = f"Feature Mode: {mode_key}\nContent for analysis:\n{content}"
+            response = self.client.chat.completions.create(
+                model="gpt-4o-mini",
+                messages=[
+                    {"role": "system", "content": self.teacher_system_prompt},
+                    {"role": "user", "content": user_prompt}
+                ],
+                temperature=0.3
+            )
+            return response.choices[0].message.content
+        except Exception as e:
+            return f"⚠️ API Error: {e}"
+
+
+class AuthenticityVerifier:
+    def __init__(self, threshold: float = 0.40):
+        self.threshold = threshold
+
+    @staticmethod
+    def compute_similarity(text_a: str, text_b: str, language: str = "English") -> float:
+        if not text_a.strip() or not text_b.strip():
+            return 0.0
+        stop_setting = "english" if language == "English" else None
+        vectorizer = TfidfVectorizer(stop_words=stop_setting)
+        try:
+            tfidf = vectorizer.fit_transform([text_a, text_b])
+            return float(cosine_similarity(tfidf[0:1], tfidf[1:2])[0][0])
+        except ValueError:
+            return 0.0
+
+
+engine = SocraticSandboxEngine(api_key=api_key_input, language=st.session_state.selected_lang)
+verifier = AuthenticityVerifier(threshold=0.40)
+
+
+# ---------------------------------------------------------
+# Reusable Spatial Feature Strip Component
+# ---------------------------------------------------------
+def render_spatial_feature_strip(t_dict):
+    st.markdown(f"""
+        <div class="spatial-card-grid">
+            <div class="spatial-glass-card">
+                <div class="spatial-icon-orb">📚</div>
+                <div>
+                    <p class="spatial-card-title">{t_dict["feat1_title"]}</p>
+                    <p class="spatial-card-sub">{t_dict["feat1_sub"]}</p>
+                </div>
+            </div>
+            <div class="spatial-glass-card">
+                <div class="spatial-icon-orb">🧊</div>
+                <div>
+                    <p class="spatial-card-title">{t_dict["feat2_title"]}</p>
+                    <p class="spatial-card-sub">{t_dict["feat2_sub"]}</p>
+                </div>
+            </div>
+            <div class="spatial-glass-card">
+                <div class="spatial-icon-orb">🛡️</div>
+                <div>
+                    <p class="spatial-card-title">{t_dict["feat3_title"]}</p>
+                    <p class="spatial-card-sub">{t_dict["feat3_sub"]}</p>
+                </div>
+            </div>
+            <div class="spatial-glass-card">
+                <div class="spatial-icon-orb">✨</div>
+                <div>
+                    <p class="spatial-card-title">{t_dict["feat4_title"]}</p>
+                    <p class="spatial-card-sub">{t_dict["feat4_sub"]}</p>
+                </div>
+            </div>
+        </div>
+    """, unsafe_allow_html=True)
+
+
+# ---------------------------------------------------------
+# STUDENT MODE INTERFACE
+# ---------------------------------------------------------
+if role_choice == t["role_student"]:
+    st.markdown(f"""
+        <div class="ios-pill-badge">{t["pill_badge"]}</div>
+        <div class="hero-headline">{t["title_line1"]}<br><span class="hero-headline-accent">{t["title_line2"]}</span></div>
+        <div class="hero-subcopy">{t["subtitle"]}</div>
+    """, unsafe_allow_html=True)
+
+    render_spatial_feature_strip(t)
+
+    tab1, tab2 = st.tabs([t["tab_sandbox"], t["tab_verify"]])
+
+    # ---------------------------------------------------------
+    # TAB 1: SOCRATIC SANDBOX
+    # ---------------------------------------------------------
+    with tab1:
+        if st.button(t["btn_demo"], key="load_demo_btn"):
+            preset = SAMPLE_PRESETS[st.session_state.selected_lang]
+            st.session_state.demo_mat = preset["material"]
+            st.session_state.demo_sub = preset["submission"]
+
+        st.subheader(t["mat_header"])
+        st.caption(t["mat_caption"])
+
+        mat_file = st.file_uploader(t["mat_uploader"], type=["txt", "md", "pdf", "docx", "xlsx", "csv"], key="stu_mat")
+        mat_text = read_uploaded_file(mat_file) if mat_file else st.session_state.demo_mat
+
+        learning_material = st.text_area(
+            "Materi / Reference Text:",
+            value=mat_text,
+            height=150,
+            placeholder=t["mat_placeholder"]
+        )
+
+        st.subheader(t["sub_header"])
+        st.caption(t["sub_caption"])
+
+        sub_file = st.file_uploader(t["sub_uploader"], type=["txt", "md", "pdf", "docx", "xlsx", "csv"], key="stu_sub")
+        sub_text = read_uploaded_file(sub_file) if sub_file else st.session_state.demo_sub
+
+        student_submission = st.text_area(
+            "Jawaban / Submission Text:",
+            value=sub_text,
+            height=120,
+            placeholder=t["sub_placeholder"]
+        )
+
+        if st.button(t["btn_evaluate"], type="primary"):
+            if not learning_material.strip():
+                st.error(t["err_no_mat"])
+            elif not student_submission.strip():
+                st.warning(t["err_no_sub"])
+            else:
+                with st.spinner("Evaluating against material bounds..."):
+                    result = engine.evaluate_student(learning_material, student_submission)
+                    st.markdown(t["verdict_title"])
+                    st.info(result)
+
+    # ---------------------------------------------------------
+    # TAB 2: MULTIMODAL ESSAY-SPEECH AUTHENTICITY VERIFICATION
+    # ---------------------------------------------------------
+    with tab2:
+        st.subheader(t["verify_header"])
+        st.write(t["verify_desc"])
+
+        st.markdown(f"#### {t['orig_step']}")
+        orig_file = st.file_uploader(
+            t["orig_uploader"],
+            type=["txt", "md", "pdf", "docx", "xlsx", "csv", "png", "jpg", "jpeg"],
+            key="ver_orig"
+        )
+
+        photo_mode = t["photo_mode_printed"]
+        if orig_file is not None and orig_file.name.lower().endswith((".png", ".jpg", ".jpeg")):
+            photo_mode = st.radio(
+                t["photo_mode_label"],
+                [t["photo_mode_printed"], t["photo_mode_handwritten"]],
+                horizontal=True,
+                key="photo_ocr_mode"
+            )
+
+        if orig_file is not None:
+            current_sig = f"{orig_file.name}_{orig_file.size}_{photo_mode}"
+            if current_sig != st.session_state.last_orig_sig:
+                with st.spinner("Extracting text from uploaded assignment..."):
+                    extracted = read_uploaded_file(
+                        orig_file,
+                        photo_mode=photo_mode,
+                        gemini_api_key=gemini_key_input
+                    )
+                    st.session_state.verify_orig_text = extracted
+                    st.session_state.last_orig_sig = current_sig
+
+        original_doc = st.text_area(
+            "Reference Assignment Text (Review or Edit):",
+            key="verify_orig_text",
+            height=150,
+            placeholder=t["orig_placeholder"]
+        )
+
+        st.markdown(f"#### {t['sum_step']}")
+        input_method = st.radio(
+            t["input_mode_label"],
+            [t["input_mode_manual"], t["input_mode_voice"]],
+            horizontal=True,
+            key="summary_input_method"
+        )
+
+        spoken_lang = "id-ID"
+        if input_method == t["input_mode_voice"]:
+            st.info(t["quiet_room_notice"])
+            spoken_lang = st.selectbox(
+                t["spoken_lang_label"],
+                ["id-ID", "en-US"],
+                index=0 if st.session_state.selected_lang != "English" else 1,
+                key="spoken_lang_select"
+            )
+
+            if not HAS_MIC_RECORDER:
+                st.warning("⚠️ `streamlit-mic-recorder` is not installed. Install via `pip install streamlit-mic-recorder` or switch to Manual Text Input.")
+            else:
+                audio_recording = mic_recorder(
+                    start_prompt="🎙️ Start Recording",
+                    stop_prompt="⏹️ Stop Recording",
+                    just_once=False,
+                    use_container_width=False,
+                    key="speech_mic_recorder"
+                )
+
+                if audio_recording and audio_recording.get("bytes"):
+                    st.audio(audio_recording["bytes"])
+                    rec_id = audio_recording.get("id") or hash(audio_recording["bytes"])
+                    if rec_id != st.session_state.last_audio_id:
+                        with st.spinner("Converting to 16kHz WAV & transcribing 20s chunks..."):
+                            transcribed = transcribe_long_audio_chunked(
+                                audio_recording["bytes"],
+                                spoken_lang=spoken_lang
+                            )
+                            st.session_state.verify_summary_text = transcribed
+                            st.session_state.last_audio_id = rec_id
+
+        summary_doc = st.text_area(
+            t["transcribed_label"],
+            key="verify_summary_text",
+            height=120,
+            placeholder=t["sum_placeholder"]
+        )
+
+        col_v1, col_v2 = st.columns([2, 1])
+        with col_v1:
+            validate_clicked = st.button(
+                t["btn_verify"],
+                type="primary",
+                disabled=(st.session_state.auth_attempts >= 3 or st.session_state.verify_status == "passed")
+            )
+        with col_v2:
+            if st.button(t["btn_reset"], key="reset_verify_btn"):
+                st.session_state.auth_attempts = 0
+                st.session_state.verify_status = None
+                st.session_state.verify_score = None
+                st.session_state.verify_summary_text = ""
+                st.session_state.last_audio_id = None
+                st.rerun()
+
+        if validate_clicked:
+            if not original_doc.strip() or not summary_doc.strip():
+                st.error("Both the reference assignment text and the summary/speech transcription are required.")
+            else:
+                eval_lang = "English" if (input_method == t["input_mode_voice"] and spoken_lang == "en-US") else st.session_state.selected_lang
+                score = verifier.compute_similarity(original_doc, summary_doc, language=eval_lang)
+                st.session_state.verify_score = score
+
+                if score >= 0.40:
+                    st.session_state.verify_status = "passed"
+                else:
+                    st.session_state.auth_attempts += 1
+                    st.session_state.verify_status = "voided" if st.session_state.auth_attempts >= 3 else "failed"
+
+        if st.session_state.verify_score is not None:
+            st.markdown(f"#### Cosine Similarity Score: **{st.session_state.verify_score:.4f}** (Threshold: ≥ 0.40)")
+            if st.session_state.verify_status == "passed":
+                st.success(t["ver_pass"])
+            elif st.session_state.verify_status == "failed":
+                remaining = max(0, 3 - st.session_state.auth_attempts)
+                st.error(f"{t['ver_fail']}{remaining}")
+            elif st.session_state.verify_status == "voided":
+                st.error(t["ver_warn"])
+
+
+# ---------------------------------------------------------
+# TEACHER MODE INTERFACE (PASSWORD-PROTECTED)
+# ---------------------------------------------------------
+else:
+    st.markdown(f"""
+        <div class="ios-pill-badge">{t["pill_badge"]}</div>
+        <div class="hero-headline">{t["teacher_title_1"]}<br><span class="hero-headline-accent">{t["teacher_title_2"]}</span></div>
+        <div class="hero-subcopy">{t["teacher_sub"]}</div>
+    """, unsafe_allow_html=True)
+
+    render_spatial_feature_strip(t)
+
+    if not st.session_state.teacher_authenticated:
+        st.subheader(t["pwd_title"])
+        pwd = st.text_input(t["pwd_label"], type="password")
+        if st.button(t["btn_login"]):
+            if pwd == "veratri2026":
+                st.session_state.teacher_authenticated = True
+                st.rerun()
+            else:
+                st.error(t["err_pwd"])
+    else:
+        st.success(t["badge_authenticated"])
+        if st.button(t["btn_logout"]):
