@@ -74,256 +74,277 @@ except ImportError:
 # ---------------------------------------------------------
 TRANSLATIONS = {
     "English": {
-        "pill_badge": "✦ Liquid Glass Spatial Engine • VERA-TRI",
-        "title_line1": "Think Deeper in",
-        "title_line2": "Every Moment",
-        "subtitle": "Material-grounded, cynicism-driven 3D Socratic Box engineered for curriculum integrity, multimodal authenticity verification, and automated rubric grading.",
-        "role_label": "Operational Role",
-        "role_student": "Student Mode (Socratic Sandbox)",
-        "role_teacher": "Teacher Mode (Protected Portal)",
-        "theme_label": "Visual Theme",
-        "lang_label": "Interface Language",
-        "tab_sandbox": "📝 Socratic Sandbox",
-        "tab_verify": "🎙️ Essay-Speech Verification",
-        "mat_header": "1. Grounding Material (Mandatory Scope)",
-        "mat_caption": "Upload or paste learning resources. Evaluation is strictly confined to this scope.",
-        "mat_uploader": "Upload Reference Material (.txt, .md, .pdf, .docx, .xlsx, .csv)",
+        "eyebrow": "COLLECTION '26 // @VERA-TRI.SYSTEM",
+        "title_prefix": "VERA-TRI",
+        "title_italic": "Socratic Box",
+        "title_role_pre": "An",
+        "title_role_bold": "AI Integrity Engine",
+        "title_role_post": "engineered for academic rigor.",
+        "subtitle": "Material-grounded, cynicism-driven Socratic evaluation, multimodal OCR & speech coherence verification, and rubric-aligned educator grading.",
+        "role_label": "OPERATIONAL MODE",
+        "role_student": "Student Sandbox",
+        "role_teacher": "Educator Portal",
+        "theme_label": "SURFACE MODE",
+        "lang_label": "INTERFACE LOCALE",
+        "tab_sandbox": "01 // Socratic Sandbox",
+        "tab_verify": "02 // Essay-Speech Verification",
+        "mat_header": "01 / GROUNDING MATERIAL (MANDATORY SCOPE)",
+        "mat_caption": "Upload or paste learning resources. Evaluation is strictly confined to this boundary.",
+        "mat_uploader": "Drop Reference File (.txt, .md, .pdf, .docx, .xlsx, .csv)",
         "mat_placeholder": "Mandatory: Upload a file above or paste study material here to lock the AI's knowledge boundary...",
-        "sub_header": "2. Student Submission",
+        "sub_header": "02 / STUDENT SUBMISSION",
         "sub_caption": "Submit your question or proposed answer for cold, diagnostic feedback.",
-        "sub_uploader": "Upload Submission File (.txt, .md, .pdf, .docx, .xlsx, .csv)",
+        "sub_uploader": "Drop Submission File (.txt, .md, .pdf, .docx, .xlsx, .csv)",
         "sub_placeholder": "Type your answer, essay response, or question here...",
-        "btn_evaluate": "Submit for Socratic Verdict →",
-        "btn_demo": "✨ Load Sample Material & Answer",
-        "verdict_title": "### 📦 Socratic Box Verdict",
+        "btn_evaluate": "Execute Socratic Verdict →",
+        "btn_demo": "✦ Load Sample Preset",
+        "verdict_title": "### [ SYSTEM VERDICT ]",
         "err_no_mat": "Error: Learning material is mandatory to establish contextual boundaries.",
         "err_no_sub": "Please enter your submission before evaluating.",
-        "verify_header": "Multimodal Essay-Speech Authenticity Engine",
-        "verify_desc": "Upload your written or photographed assignment, then verify conceptual ownership via a written summary or voice explanation using TF-IDF Cosine Similarity.",
-        "orig_step": "Step 1: Original Assignment (Document or Photo)",
+        "verify_header": "Multimodal Essay-Speech Authenticity Protocol",
+        "verify_desc": "Upload your written or photographed assignment, then prove conceptual ownership via a written summary or oral explanation using TF-IDF Cosine Similarity.",
+        "orig_step": "01 / ORIGINAL ASSIGNMENT (DOCUMENT OR PHOTO)",
         "orig_uploader": "Upload Assignment (.txt, .md, .pdf, .docx, .xlsx, .csv, .png, .jpg, .jpeg)",
-        "photo_mode_label": "Photo Extraction Mode",
+        "photo_mode_label": "PHOTO EXTRACTION PIPELINE",
         "photo_mode_printed": "Printed / Typed (Tesseract OCR)",
         "photo_mode_handwritten": "Handwritten (Gemini Vision AI)",
-        "orig_placeholder": "Extracted or pasted complete assignment text (you may review/edit before verifying)...",
-        "sum_step": "Step 2: Summary or Oral Explanation",
-        "input_mode_label": "Summary Input Method",
+        "orig_placeholder": "Extracted or pasted complete assignment text (review or edit before validating)...",
+        "sum_step": "02 / SUMMARY OR ORAL EXPLANATION",
+        "input_mode_label": "VERIFICATION INPUT CHANNEL",
         "input_mode_manual": "Manual Text Input",
-        "input_mode_voice": "Voice Recording (Start/Stop Button)",
-        "spoken_lang_label": "Spoken Language",
-        "quiet_room_notice": "🔇 **Quiet Environment Reminder:** Please record your oral summary in a quiet, noise-free room and speak clearly near your microphone for accurate transcription.",
+        "input_mode_voice": "Voice Recording (Start/Stop)",
+        "spoken_lang_label": "SPOKEN LANGUAGE",
+        "quiet_room_notice": "🔇 **Quiet Environment Notice:** Record your oral summary in a quiet, noise-free room and speak clearly near your microphone for accurate chunked transcription.",
         "transcribed_label": "Transcribed / Entered Summary (Review before validating):",
         "sum_placeholder": "Type a concise summary of your work or record your voice explanation above...",
         "btn_verify": "Validate Coherence Score →",
-        "btn_reset": "🔄 Reset Attempts & Audio",
-        "ver_pass": "✅ VERIFICATION PASSED: Coherence threshold met (Score ≥ 0.40). Assignment authenticated.",
-        "ver_fail": "❌ VERIFICATION FAILED: Low semantic alignment (Score < 0.40). Remaining attempts: ",
+        "btn_reset": "↺ Reset Attempts",
+        "ver_pass": "✅ AUTHENTICATED: Coherence threshold met (Score ≥ 0.40). Assignment verified.",
+        "ver_fail": "❌ REJECTED: Low semantic alignment (Score < 0.40). Remaining attempts: ",
         "ver_warn": "⚠️ FORMAL WARNING: Maximum 3 attempts exceeded. Potential AI-assisted plagiarism flagged — Assignment VOIDED (Score: 0).",
-        "teacher_title_1": "Teacher Portal &",
+        "teacher_title_1": "Educator",
         "teacher_title_2": "Grading Studio",
-        "teacher_sub": "Confidential spatial workspace to grade student submissions, audit AI vulnerability, and plan lessons.",
-        "pwd_title": "🔒 Educator Authentication Required",
-        "pwd_label": "Enter Confidential Teacher Password:",
-        "btn_login": "Unlock Teacher Portal →",
-        "err_pwd": "Invalid password. Hint: veratri2026",
-        "teacher_option_label": "Select Operational Feature",
+        "teacher_sub": "Protected monochrome workspace for automated rubric grading, AI vulnerability audits, and curriculum design.",
+        "pwd_title": "🔒 EDUCATOR AUTHENTICATION REQUIRED",
+        "pwd_label": "Enter Confidential Access Key:",
+        "btn_login": "Unlock Portal →",
+        "err_pwd": "Access denied. Hint: veratri2026",
+        "teacher_option_label": "SELECT OPERATIONAL MODULE",
         "teacher_opt1": "AI Grading Assistant (Rubric-Based Evaluation)",
-        "teacher_opt2": "Analysis of Assignments (AI Vulnerability Audit)",
-        "teacher_opt3": "Lesson Planning Suggestions",
-        "teacher_opt4": "Ideas for Creative Tasks (Higher-Order Thinking)",
-        "rubric_header": "1. Grading Rubric & Answer Key (Mandatory)",
+        "teacher_opt2": "Assignment Audit (AI Vulnerability Analysis)",
+        "teacher_opt3": "Lesson Planning Architecture",
+        "teacher_opt4": "Creative HOTS Task Generator",
+        "rubric_header": "01 / GRADING RUBRIC & ANSWER KEY (MANDATORY)",
         "rubric_uploader": "Upload Rubric / Answer Key (.txt, .md, .pdf, .docx, .xlsx, .csv)",
         "rubric_placeholder": "Paste grading criteria, point weights, and expected key concepts...",
-        "grade_sub_header": "2. Student Work to Grade",
+        "grade_sub_header": "02 / STUDENT SUBMISSION TO GRADE",
         "grade_sub_uploader": "Upload Student Assignment (.txt, .md, .pdf, .docx, .xlsx, .csv)",
         "grade_sub_placeholder": "Paste the student's essay, code explanation, or answer here...",
-        "btn_grade": "Grade Submission →",
-        "grade_out_header": "### 📊 Automated Grading & Feedback Report",
-        "btn_download_report": "Download Grading Report (.txt)",
-        "btn_teacher_run": "Run Teacher Analysis →",
-        "teacher_out_header": "### 🧭 Educator Advisory Output",
-        "ai_key_label": "OpenAI API Key (Optional)",
-        "gemini_key_label": "Gemini API Key (Optional - Handwritten OCR)",
-        "badge_authenticated": "🔒 Authenticated as Educator",
-        "btn_logout": "Logout",
+        "btn_grade": "Run Rubric Evaluation →",
+        "grade_out_header": "### [ AUTOMATED GRADING REPORT ]",
+        "btn_download_report": "Export Report (.txt)",
+        "btn_teacher_run": "Execute Curriculum Analysis →",
+        "teacher_out_header": "### [ EDUCATOR ADVISORY OUTPUT ]",
+        "ai_key_label": "OPENAI API KEY (OPTIONAL)",
+        "gemini_key_label": "GEMINI API KEY (HANDWRITTEN OCR)",
+        "badge_authenticated": "● SESSION AUTHENTICATED // EDUCATOR CLEARANCE",
+        "btn_logout": "Lock Session",
+        "feat1_num": "01",
         "feat1_title": "Material Grounded",
-        "feat1_sub": "Zero external guessing",
-        "feat2_title": "Minimal Hints",
-        "feat2_sub": "Earn your own insight",
+        "feat1_sub": "Zero external hallucination",
+        "feat2_num": "02",
+        "feat2_title": "Socratic Friction",
+        "feat2_sub": "Cold diagnostic hints only",
+        "feat3_num": "03",
         "feat3_title": "Multimodal Shield",
-        "feat3_sub": "OCR + Speech + Cosine",
-        "feat4_title": "AI Grading Suite",
-        "feat4_sub": "Rubric-aligned scoring",
-        "status_engine_live": "🟢 Live GPT-4o-Mini",
-        "status_engine_mock": "🟡 Demo Sandbox Mode"
+        "feat3_sub": "OCR + 20s Audio + Cosine",
+        "feat4_num": "04",
+        "feat4_title": "Rubric Studio",
+        "feat4_sub": "Automated educator grading",
+        "status_engine_live": "LIVE // GPT-4O-MINI",
+        "status_engine_mock": "SANDBOX // LOCAL ENGINE"
     },
     "Indonesian": {
-        "pill_badge": "✦ Mesin Spasial Liquid Glass • VERA-TRI",
-        "title_line1": "Berpikir Kritis di",
-        "title_line2": "Setiap Momen",
-        "subtitle": "Mesin Socratic Box 3D berbasis materi dan bernada sinis untuk integritas kurikulum, verifikasi otentisitas multimodal, dan penilaian otomatis.",
-        "role_label": "Peran Operasional",
-        "role_student": "Mode Siswa (Socratic Sandbox)",
-        "role_teacher": "Mode Guru (Portal Terproteksi)",
-        "theme_label": "Tema Visual",
-        "lang_label": "Bahasa Antarmuka",
-        "tab_sandbox": "📝 Socratic Sandbox",
-        "tab_verify": "🎙️ Verifikasi Esai-Suara",
-        "mat_header": "1. Materi Pembelajaran (Batas Konteks Wajib)",
-        "mat_caption": "Unggah atau tempel materi. Evaluasi dibatasi secara ketat pada batasan ini.",
+        "eyebrow": "KOLEKSI '26 // @VERA-TRI.SYSTEM",
+        "title_prefix": "VERA-TRI",
+        "title_italic": "Socratic Box",
+        "title_role_pre": "Sebuah",
+        "title_role_bold": "Mesin Integritas AI",
+        "title_role_post": "yang dirancang untuk ketegasan akademik.",
+        "subtitle": "Evaluasi Sokratik berbasis materi yang objektif, verifikasi koherensi OCR & suara multimodal, serta studio penilaian rubrik otomatis.",
+        "role_label": "MODE OPERASIONAL",
+        "role_student": "Sandbox Siswa",
+        "role_teacher": "Portal Guru",
+        "theme_label": "TAMPILAN PERMUKAAN",
+        "lang_label": "BAHASA ANTARMUKA",
+        "tab_sandbox": "01 // Socratic Sandbox",
+        "tab_verify": "02 // Verifikasi Esai-Suara",
+        "mat_header": "01 / MATERI PEMBELAJARAN (BATAS KONTEKS WAJIB)",
+        "mat_caption": "Unggah atau tempel materi. Evaluasi dibatasi secara ketat pada ruang lingkup ini.",
         "mat_uploader": "Unggah Berkas Referensi (.txt, .md, .pdf, .docx, .xlsx, .csv)",
-        "mat_placeholder": "Wajib: Unggah berkas atau tempel materi untuk membatasi ruang lingkup AI...",
-        "sub_header": "2. Jawaban / Pertanyaan Siswa",
-        "sub_caption": "Kirimkan jawaban atau pertanyaan Anda untuk mendapatkan evaluasi yang tegas.",
+        "mat_placeholder": "Wajib: Unggah berkas atau tempel materi untuk mengunci batas pengetahuan AI...",
+        "sub_header": "02 / JAWABAN SISWA",
+        "sub_caption": "Kirimkan pertanyaan atau jawaban Anda untuk evaluasi diagnostik yang tegas.",
         "sub_uploader": "Unggah Berkas Jawaban (.txt, .md, .pdf, .docx, .xlsx, .csv)",
         "sub_placeholder": "Tuliskan jawaban, esai, atau pertanyaan Anda di sini...",
-        "btn_evaluate": "Kirim untuk Evaluasi Sokratik →",
-        "btn_demo": "✨ Muat Contoh Materi & Jawaban",
-        "verdict_title": "### 📦 Hasil Evaluasi Socratic Box",
+        "btn_evaluate": "Jalankan Evaluasi Sokratik →",
+        "btn_demo": "✦ Muat Contoh Materi",
+        "verdict_title": "### [ VONIS SISTEM ]",
         "err_no_mat": "Kesalahan: Materi pembelajaran wajib diisi untuk menentukan batas konteks.",
         "err_no_sub": "Mohon masukkan jawaban atau pertanyaan Anda sebelum melakukan evaluasi.",
-        "verify_header": "Mesin Validasi Otentisitas Esai & Suara",
+        "verify_header": "Protokol Otentisitas Esai & Suara Multimodal",
         "verify_desc": "Unggah dokumen atau foto tugas Anda, lalu buktikan pemahaman melalui ringkasan tertulis atau penjelasan lisan menggunakan TF-IDF Cosine Similarity.",
-        "orig_step": "Langkah 1: Tugas Asli (Dokumen atau Foto)",
+        "orig_step": "01 / TUGAS ASLI (DOKUMEN ATAU FOTO)",
         "orig_uploader": "Unggah Tugas (.txt, .md, .pdf, .docx, .xlsx, .csv, .png, .jpg, .jpeg)",
-        "photo_mode_label": "Mode Ekstraksi Foto",
+        "photo_mode_label": "MODE EKSTRAKSI FOTO",
         "photo_mode_printed": "Cetakan / Ketikan (Tesseract OCR)",
         "photo_mode_handwritten": "Tulisan Tangan (Gemini Vision AI)",
-        "orig_placeholder": "Teks tugas lengkap hasil ekstraksi atau tempelan (dapat ditinjau/diedit sebelum validasi)...",
-        "sum_step": "Langkah 2: Ringkasan Tertulis atau Penjelasan Lisan",
-        "input_mode_label": "Metode Input Ringkasan",
+        "orig_placeholder": "Teks tugas lengkap hasil ekstraksi atau tempelan (tinjau atau edit sebelum validasi)...",
+        "sum_step": "02 / RINGKASAN TERTULIS ATAU PENJELASAN LISAN",
+        "input_mode_label": "METODE INPUT RINGKASAN",
         "input_mode_manual": "Input Teks Manual",
-        "input_mode_voice": "Rekaman Suara (Tombol Mulai/Berhenti)",
-        "spoken_lang_label": "Bahasa Lisan",
-        "quiet_room_notice": "🔇 **Pengingat Ruangan Tenang:** Harap rekam ringkasan lisan Anda di ruangan yang tenang dan bebas bising serta berbicara dengan jelas agar transkripsi akurat.",
+        "input_mode_voice": "Rekaman Suara (Mulai/Berhenti)",
+        "spoken_lang_label": "BAHASA LISAN",
+        "quiet_room_notice": "🔇 **Pengingat Ruangan Tenang:** Rekam ringkasan lisan Anda di ruangan yang tenang dan bebas bising serta berbicara dengan jelas agar transkripsi akurat.",
         "transcribed_label": "Hasil Transkripsi / Ringkasan (Tinjau sebelum validasi):",
         "sum_placeholder": "Tuliskan ringkasan singkat pekerjaan Anda atau rekam penjelasan suara di atas...",
-        "btn_verify": "Uji Skor Koherensi →",
-        "btn_reset": "🔄 Reset Percobaan & Audio",
-        "ver_pass": "✅ VERIFIKASI BERHASIL: Ambang batas koherensi terpenuhi (Skor ≥ 0,40). Tugas terautentikasi.",
-        "ver_fail": "❌ VERIFIKASI GAGAL: Keselarasan semantik rendah (Skor < 0,40). Sisa percobaan: ",
+        "btn_verify": "Validasi Skor Koherensi →",
+        "btn_reset": "↺ Reset Percobaan",
+        "ver_pass": "✅ TERAUTENTIKASI: Ambang batas koherensi terpenuhi (Skor ≥ 0,40). Tugas terverifikasi.",
+        "ver_fail": "❌ DITOLAK: Keselarasan semantik rendah (Skor < 0,40). Sisa percobaan: ",
         "ver_warn": "⚠️ PERINGATAN RESMI: Batas maksimal 3 percobaan terlampaui. Terdeteksi potensi plagiarisme AI — Tugas DIBATALKAN (Skor: 0).",
-        "teacher_title_1": "Portal Guru &",
-        "teacher_title_2": "Studio Penilaian",
-        "teacher_sub": "Ruang kerja spasial rahasia untuk menilai tugas siswa secara otomatis, audit kerentanan AI, dan perencanaan ajar.",
-        "pwd_title": "🔒 Otentikasi Pendidik Diperlukan",
-        "pwd_label": "Masukkan Kata Sandi Rahasia Guru:",
-        "btn_login": "Buka Portal Guru →",
-        "err_pwd": "Kata sandi salah. Petunjuk: veratri2026",
-        "teacher_option_label": "Pilih Fitur Operasional",
+        "teacher_title_1": "Studio",
+        "teacher_title_2": "Penilaian Guru",
+        "teacher_sub": "Ruang kerja monokrom terproteksi untuk penilaian rubrik otomatis, audit kerentanan AI, dan perencanaan ajar.",
+        "pwd_title": "🔒 OTENTIKASI PENDIDIK DIPERLUKAN",
+        "pwd_label": "Masukkan Kata Sandi Akses Guru:",
+        "btn_login": "Buka Portal →",
+        "err_pwd": "Akses ditolak. Petunjuk: veratri2026",
+        "teacher_option_label": "PILIH MODUL OPERASIONAL",
         "teacher_opt1": "Asisten Penilaian AI (Evaluasi Berbasis Rubrik)",
-        "teacher_opt2": "Analisis Tugas (Audit Kerentanan AI)",
-        "teacher_opt3": "Saran Perencanaan Pembelajaran",
-        "teacher_opt4": "Ide Tugas Kreatif (Berpikir Tingkat Tinggi / HOTS)",
-        "rubric_header": "1. Rubrik Penilaian & Kunci Jawaban (Wajib)",
+        "teacher_opt2": "Audit Tugas (Analisis Kerentanan AI)",
+        "teacher_opt3": "Arsitektur Perencanaan Pembelajaran",
+        "teacher_opt4": "Generator Tugas Kreatif (HOTS)",
+        "rubric_header": "01 / RUBRIK PENILAIAN & KUNCI JAWABAN (WAJIB)",
         "rubric_uploader": "Unggah Rubrik / Kunci Jawaban (.txt, .md, .pdf, .docx, .xlsx, .csv)",
         "rubric_placeholder": "Tempel kriteria penilaian, bobot poin, dan konsep kunci yang diharapkan...",
-        "grade_sub_header": "2. Jawaban Siswa yang Akan Dinilai",
+        "grade_sub_header": "02 / JAWABAN SISWA YANG AKAN DINILAI",
         "grade_sub_uploader": "Unggah Berkas Tugas Siswa (.txt, .md, .pdf, .docx, .xlsx, .csv)",
         "grade_sub_placeholder": "Tempel esai atau jawaban siswa di sini...",
-        "btn_grade": "Nilai Jawaban Siswa →",
-        "grade_out_header": "### 📊 Laporan Penilaian & Umpan Balik Otomatis",
-        "btn_download_report": "Unduh Laporan Nilai (.txt)",
-        "btn_teacher_run": "Jalankan Analisis Guru →",
-        "teacher_out_header": "### 🧭 Hasil Rekomendasi Pendidik",
-        "ai_key_label": "Kunci API OpenAI (Opsional)",
-        "gemini_key_label": "Kunci API Gemini (Opsional - OCR Tulisan Tangan)",
-        "badge_authenticated": "🔒 Terautentikasi sebagai Pendidik",
-        "btn_logout": "Keluar",
+        "btn_grade": "Jalankan Evaluasi Rubrik →",
+        "grade_out_header": "### [ LAPORAN PENILAIAN OTOMATIS ]",
+        "btn_download_report": "Unduh Laporan (.txt)",
+        "btn_teacher_run": "Jalankan Analisis Kurikulum →",
+        "teacher_out_header": "### [ REKOMENDASI PENDIDIK ]",
+        "ai_key_label": "KUNCI API OPENAI (OPSIONAL)",
+        "gemini_key_label": "KUNCI API GEMINI (OCR TULISAN TANGAN)",
+        "badge_authenticated": "● SESI TERAUTENTIKASI // AKSES PENDIDIK",
+        "btn_logout": "Kunci Sesi",
+        "feat1_num": "01",
         "feat1_title": "Berbasis Materi",
-        "feat1_sub": "Tanpa asumsi eksternal",
-        "feat2_title": "Petunjuk Minimal",
-        "feat2_sub": "Temukan jawaban mandiri",
+        "feat1_sub": "Nol asumsi eksternal",
+        "feat2_num": "02",
+        "feat2_title": "Friksi Sokratik",
+        "feat2_sub": "Petunjuk diagnostik singkat",
+        "feat3_num": "03",
         "feat3_title": "Perisai Multimodal",
-        "feat3_sub": "OCR + Suara + Kosinus",
-        "feat4_title": "Asisten Penilaian",
-        "feat4_sub": "Skor sesuai rubrik",
-        "status_engine_live": "🟢 GPT-4o-Mini Aktif",
-        "status_engine_mock": "🟡 Mode Simulasi Demo"
+        "feat3_sub": "OCR + Audio 20d + Kosinus",
+        "feat4_num": "04",
+        "feat4_title": "Studio Rubrik",
+        "feat4_sub": "Penilaian otomatis terukur",
+        "status_engine_live": "AKTIF // GPT-4O-MINI",
+        "status_engine_mock": "SANDBOX // MESIN LOKAL"
     },
     "Javanese": {
-        "pill_badge": "✦ Mesin Spasial Liquid Glass • VERA-TRI",
-        "title_line1": "Mikir Jero ing",
-        "title_line2": "Saben Wektu",
-        "subtitle": "Mesin Socratic Box 3D adhedhasar materi lan sipat sinis kanggo integritas kurikulum, verifikasi otentisitas multimodal, lan biji otomatis.",
-        "role_label": "Peran Operasional",
-        "role_student": "Mode Siswa (Socratic Sandbox)",
-        "role_teacher": "Mode Guru (Portal Kunci)",
-        "theme_label": "Tema Visual",
-        "lang_label": "Basa Antarmuka",
-        "tab_sandbox": "📝 Socratic Sandbox",
-        "tab_verify": "🎙️ Verifikasi Esai-Swara",
-        "mat_header": "1. Materi Piwulangan (Wajib Dadi Watesan)",
+        "eyebrow": "KOLEKSI '26 // @VERA-TRI.SYSTEM",
+        "title_prefix": "VERA-TRI",
+        "title_italic": "Socratic Box",
+        "title_role_pre": "Sawijining",
+        "title_role_bold": "Mesin Integritas AI",
+        "title_role_post": "ingkang dipunrancang kagem katentreman akademik.",
+        "subtitle": "Evaluasi Sokratik adhedhasar materi ingkang objektif, verifikasi koherensi OCR & swara multimodal, saha studio biji rubrik otomatis.",
+        "role_label": "MODE OPERASIONAL",
+        "role_student": "Sandbox Siswa",
+        "role_teacher": "Portal Guru",
+        "theme_label": "TAMPILAN PERMUKAAN",
+        "lang_label": "BASA ANTARMUKA",
+        "tab_sandbox": "01 // Socratic Sandbox",
+        "tab_verify": "02 // Verifikasi Esai-Swara",
+        "mat_header": "01 / MATERI PIWULANGAN (WATES KONTEKS WAJIB)",
         "mat_caption": "Unggah utawa tempel materi. Evaluasi dibatesi kanthi kenceng ing watesan iki.",
         "mat_uploader": "Unggah Berkas Referensi (.txt, .md, .pdf, .docx, .xlsx, .csv)",
-        "mat_placeholder": "Wajib: Unggah berkas utawa tempel materi kanggo mbatesi ruang lingkup AI...",
-        "sub_header": "2. Wangsulan / Pitakon Siswa",
-        "sub_caption": "Kirim wangsulan utawa pitakon sampeyan kanggo nampa evaluasi sing tegas.",
+        "mat_placeholder": "Wajib: Unggah berkas utawa tempel materi kanggo ngunci wates pangerten AI...",
+        "sub_header": "02 / WANGSULAN SISWA",
+        "sub_caption": "Kirim pitakon utawa wangsulan sampeyan kanggo evaluasi diagnostik sing tegas.",
         "sub_uploader": "Unggah Berkas Wangsulan (.txt, .md, .pdf, .docx, .xlsx, .csv)",
         "sub_placeholder": "Tulis wangsulan, esai, utawa pitakon sampeyan ing kene...",
-        "btn_evaluate": "Kirim kanggo Evaluasi Sokratik →",
-        "btn_demo": "✨ Muat Tuladha Materi & Wangsulan",
-        "verdict_title": "### 📦 Hasil Evaluasi Socratic Box",
+        "btn_evaluate": "Jalanake Evaluasi Sokratik →",
+        "btn_demo": "✦ Muat Tuladha Materi",
+        "verdict_title": "### [ VONIS SISTEM ]",
         "err_no_mat": "Luput: Materi piwulangan wajib diisi kanggo nemtokake watesan konteks.",
         "err_no_sub": "Nyuwun tulung lebokake wangsulan utawa pitakon sadurunge evaluasi.",
-        "verify_header": "Mesin Validasi Otentisitas Esai & Swara",
+        "verify_header": "Protokol Otentisitas Esai & Swara Multimodal",
         "verify_desc": "Unggah dokumen utawa foto tugas sampeyan, banjur buktiake pangerten lumantar ringkesan tulisan utawa andharan lisan nganggo TF-IDF Cosine Similarity.",
-        "orig_step": "Langkah 1: Tugas Asli (Dokumen utawa Foto)",
+        "orig_step": "01 / TUGAS ASLI (DOKUMEN UTAWA FOTO)",
         "orig_uploader": "Unggah Tugas (.txt, .md, .pdf, .docx, .xlsx, .csv, .png, .jpg, .jpeg)",
-        "photo_mode_label": "Mode Ekstraksi Foto",
+        "photo_mode_label": "MODE EKSTRAKSI FOTO",
         "photo_mode_printed": "Cithakan / Ketikan (Tesseract OCR)",
         "photo_mode_handwritten": "Tulisan Tangan (Gemini Vision AI)",
-        "orig_placeholder": "Teks tugas lengkap asil ekstraksi utawa tempelan (saged dipunpriksa/diedit sadurunge validasi)...",
-        "sum_step": "Langkah 2: Ringkesan Tertulis utawa Andharan Lisan",
-        "input_mode_label": "Cara Input Ringkesan",
+        "orig_placeholder": "Teks tugas lengkap asil ekstraksi utawa tempelan (priksa utawa edit sadurunge validasi)...",
+        "sum_step": "02 / RINGKESAN TERTULIS UTAWA ANDHARAN LISAN",
+        "input_mode_label": "METODE INPUT RINGKESAN",
         "input_mode_manual": "Input Teks Manual",
-        "input_mode_voice": "Rekaman Swara (Tombol Wiwit/Mandheg)",
-        "spoken_lang_label": "Basa Lisan",
-        "quiet_room_notice": "🔇 **Pènget Papan Sepi:** Nyuwun tulung rekam ringkesan lisan sampeyan ing ruangan ingkang sepi lan boten rame supados transkripsi akurat.",
+        "input_mode_voice": "Rekaman Swara (Wiwit/Mandheg)",
+        "spoken_lang_label": "BASA LISAN",
+        "quiet_room_notice": "🔇 **Pènget Papan Sepi:** Rekam ringkesan lisan sampeyan ing ruangan ingkang sepi lan boten rame supados transkripsi akurat.",
         "transcribed_label": "Asil Transkripsi / Ringkesan (Priksa sadurunge validasi):",
         "sum_placeholder": "Tulis ringkesan cekak gaweyan sampeyan utawa rekam andharan swara ing ndhuwur...",
-        "btn_verify": "Uji Skor Koherensi →",
-        "btn_reset": "🔄 Reset Nyoba & Audio",
-        "ver_pass": "✅ VERIFIKASI HASIL: Watesan koherensi kasil (Skor ≥ 0,40). Tugas terverifikasi.",
-        "ver_fail": "❌ VERIFIKASI LUPUT: Keselarasan semantik cendhek (Skor < 0,40). Sisa nyoba: ",
+        "btn_verify": "Validasi Skor Koherensi →",
+        "btn_reset": "↺ Reset Nyoba",
+        "ver_pass": "✅ TERAUTENTIKASI: Watesan koherensi kasil (Skor ≥ 0,40). Tugas terverifikasi.",
+        "ver_fail": "❌ DITOLAK: Keselarasan semantik cendhek (Skor < 0,40). Sisa nyoba: ",
         "ver_warn": "⚠️ PERINGATAN RESMI: Wates maksimal 3 nyoba sampun telas. Potensi plagiarisme AI terdeteksi — Tugas DIBATALAKE (Skor: 0).",
-        "teacher_title_1": "Portal Guru &",
-        "teacher_title_2": "Studio Biji AI",
-        "teacher_sub": "Papan wadi kanggo mbiji tugas siswa kanthi otomatis, audit karentanan AI, lan rencana piwulangan.",
-        "pwd_title": "🔒 Otentikasi Pendidik Dipunbutuhake",
+        "teacher_title_1": "Studio",
+        "teacher_title_2": "Biji Guru",
+        "teacher_sub": "Papan wadi monokrom kanggo biji rubrik otomatis, audit karentanan AI, lan rencana piwulangan.",
+        "pwd_title": "🔒 OTENTIKASI PENDIDIK DIPUNBUTUHAKE",
         "pwd_label": "Lebokake Sandi Wadi Guru:",
-        "btn_login": "Muka Portal Guru →",
+        "btn_login": "Muka Portal →",
         "err_pwd": "Sandi wadi salah. Pituduh: veratri2026",
-        "teacher_option_label": "Pilih Fitur Operasional",
+        "teacher_option_label": "PILIH MODUL OPERASIONAL",
         "teacher_opt1": "Asisten Biji AI (Evaluasi Adhedhasar Rubrik)",
-        "teacher_opt2": "Analisis Tugas (Audit Karentanan AI)",
-        "teacher_opt3": "Saran Perencanaan Piwulangan",
-        "teacher_opt4": "Ide Tugas Kreatif (Mikir Tingkat Tinggi / HOTS)",
-        "rubric_header": "1. Rubrik Biji & Kunci Wangsulan (Wajib)",
+        "teacher_opt2": "Audit Tugas (Analisis Karentanan AI)",
+        "teacher_opt3": "Arsitektur Perencanaan Piwulangan",
+        "teacher_opt4": "Generator Tugas Kreatif (HOTS)",
+        "rubric_header": "01 / RUBRIK BIJI & KUNCI WANGSULAN (WAJIB)",
         "rubric_uploader": "Unggah Rubrik / Kunci Wangsulan (.txt, .md, .pdf, .docx, .xlsx, .csv)",
         "rubric_placeholder": "Tempel kriteria biji, bobot poin, lan konsep utama sing dikarepake...",
-        "grade_sub_header": "2. Wangsulan Siswa sing Arep Dibiji",
+        "grade_sub_header": "02 / WANGSULAN SISWA SING AREP DIBIJI",
         "grade_sub_uploader": "Unggah Berkas Tugas Siswa (.txt, .md, .pdf, .docx, .xlsx, .csv)",
         "grade_sub_placeholder": "Tempel esai utawa wangsulan siswa ing kene...",
-        "btn_grade": "Biji Wangsulan Siswa →",
-        "grade_out_header": "### 📊 Laporan Biji & Evaluasi Otomatis",
-        "btn_download_report": "Undhuh Laporan Biji (.txt)",
-        "btn_teacher_run": "Jalanake Analisis Guru →",
-        "teacher_out_header": "### 🧭 Hasil Rekomendasi Pendidik",
-        "ai_key_label": "Kunci API OpenAI (Opsional)",
-        "gemini_key_label": "Kunci API Gemini (Opsional - OCR Tulisan Tangan)",
-        "badge_authenticated": "🔒 Terautentikasi minangka Pendidik",
-        "btn_logout": "Metu",
+        "btn_grade": "Jalanake Evaluasi Rubrik →",
+        "grade_out_header": "### [ LAPORAN BIJI OTOMATIS ]",
+        "btn_download_report": "Undhuh Laporan (.txt)",
+        "btn_teacher_run": "Jalanake Analisis Kurikulum →",
+        "teacher_out_header": "### [ REKOMENDASI PENDIDIK ]",
+        "ai_key_label": "KUNCI API OPENAI (OPSIONAL)",
+        "gemini_key_label": "KUNCI API GEMINI (OCR TULISAN TANGAN)",
+        "badge_authenticated": "● SESI TERAUTENTIKASI // AKSES PENDIDIK",
+        "btn_logout": "Kunci Sesi",
+        "feat1_num": "01",
         "feat1_title": "Adhedhasar Materi",
-        "feat1_sub": "Ora ngira-ngira dhewe",
-        "feat2_title": "Pituduh Cekak",
-        "feat2_sub": "Golek wangsulan mandhiri",
+        "feat1_sub": "Nol asumsi eksternal",
+        "feat2_num": "02",
+        "feat2_title": "Friksi Sokratik",
+        "feat2_sub": "Pituduh diagnostik cekak",
+        "feat3_num": "03",
         "feat3_title": "Tameng Multimodal",
-        "feat3_sub": "OCR + Swara + Kosinus",
-        "feat4_title": "Asisten Biji AI",
-        "feat4_sub": "Biji manut rubrik",
-        "status_engine_live": "🟢 GPT-4o-Mini Aktif",
-        "status_engine_mock": "🟡 Mode Simulasi Demo"
+        "feat3_sub": "OCR + Audio 20d + Kosinus",
+        "feat4_num": "04",
+        "feat4_title": "Studio Rubrik",
+        "feat4_sub": "Biji otomatis terukur",
+        "status_engine_live": "AKTIF // GPT-4O-MINI",
+        "status_engine_mock": "SANDBOX // MESIN LOKAL"
     }
 }
 
@@ -553,13 +574,14 @@ def transcribe_long_audio_chunked(audio_bytes: bytes, spoken_lang: str = "id-ID"
 # Page Configuration & Session State Initialization
 # ---------------------------------------------------------
 st.set_page_config(
-    page_title="VERA-TRI | Spatial Socratic Box",
-    page_icon="🔮",
-    layout="wide"
+    page_title="VERA-TRI // Kinetic Spatial Engine",
+    page_icon="◈",
+    layout="wide",
+    initial_sidebar_state="expanded"
 )
 
 defaults = {
-    "theme_mode": "☀️ Spatial Sky (Light)",
+    "theme_mode": "● OBSIDIAN DARK",
     "selected_lang": "English",
     "teacher_authenticated": False,
     "auth_attempts": 0,
@@ -579,72 +601,82 @@ for k, v in defaults.items():
 
 
 # ---------------------------------------------------------
-# iOS Liquid Glass & High-Contrast Specular Border CSS Engine
+# Kinetic Monochrome Noir & Editorial Light CSS Engine
 # ---------------------------------------------------------
-is_dark = st.session_state.theme_mode == "🌙 Spatial Midnight (Dark)"
+is_dark = st.session_state.theme_mode == "● OBSIDIAN DARK"
 
 if is_dark:
-    sky_gradient = "radial-gradient(circle at 82% 12%, #2E1065 0%, #0F172A 46%, #040711 100%)"
-    glass_surface = "rgba(15, 23, 42, 0.80)"
-    glass_card = "rgba(30, 41, 59, 0.68)"
-    glass_sidebar = "rgba(11, 17, 32, 0.86)"
-    specular_border = "rgba(255, 255, 255, 0.22)"
-    focus_border = "#A855F7"
-    shadow_3d = "0 20px 45px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.24)"
-    text_primary = "#F8FAFC"
-    text_secondary = "#CBD5E1"
-    hero_text = "#FFFFFF"
-    hero_sub = "#E2E8F0"
-    placeholder_color = "#94A3B8"
-    pill_bg = "linear-gradient(135deg, #FFFFFF 0%, #E0E7FF 100%)"
-    pill_text = "#0F172A"
-    accent_word_grad = "linear-gradient(120deg, #C4B5FD 0%, #F472B6 50%, #FBBF24 100%)"
+    bg_primary = "#0A0A0C"
+    bg_elevated = "rgba(18, 18, 22, 0.78)"
+    bg_card = "rgba(22, 22, 27, 0.72)"
+    bg_card_hover = "rgba(30, 30, 38, 0.92)"
+    bg_sidebar = "rgba(12, 12, 15, 0.92)"
+    border_subtle = "rgba(255, 255, 255, 0.10)"
+    border_strong = "rgba(255, 255, 255, 0.24)"
+    text_primary = "#F4F4F6"
+    text_secondary = "#9CA3AF"
+    text_muted = "#6B7280"
+    btn_bg = "#F4F4F6"
+    btn_text = "#0A0A0C"
+    btn_hover_bg = "#FFFFFF"
+    grid_dot = "rgba(255, 255, 255, 0.08)"
+    scan_glow = "rgba(255, 255, 255, 0.04)"
+    card_shadow = "0 24px 48px -12px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.12)"
     color_scheme = "dark"
 else:
-    sky_gradient = "linear-gradient(155deg, #164E87 0%, #2B72B8 38%, #7CC0E8 74%, #FDE4B8 100%)"
-    glass_surface = "rgba(255, 255, 255, 0.88)"
-    glass_card = "rgba(255, 255, 255, 0.72)"
-    glass_sidebar = "rgba(255, 255, 255, 0.88)"
-    specular_border = "rgba(255, 255, 255, 0.92)"
-    focus_border = "#4F46E5"
-    shadow_3d = "0 18px 40px rgba(15, 45, 85, 0.16), inset 0 1.5px 1px rgba(255, 255, 255, 1)"
-    text_primary = "#0F172A"
-    text_secondary = "#334155"
-    hero_text = "#FFFFFF"
-    hero_sub = "#F8FAFC"
-    placeholder_color = "#64748B"
-    pill_bg = "linear-gradient(135deg, #FFFFFF 0%, #F1F5F9 100%)"
-    pill_text = "#0F172A"
-    accent_word_grad = "linear-gradient(120deg, #FEF08A 0%, #FBCFE8 55%, #FFFFFF 100%)"
+    bg_primary = "#F5F5F7"
+    bg_elevated = "rgba(255, 255, 255, 0.86)"
+    bg_card = "rgba(255, 255, 255, 0.78)"
+    bg_card_hover = "rgba(255, 255, 255, 0.98)"
+    bg_sidebar = "rgba(248, 248, 250, 0.94)"
+    border_subtle = "rgba(10, 10, 12, 0.10)"
+    border_strong = "rgba(10, 10, 12, 0.26)"
+    text_primary = "#0A0A0C"
+    text_secondary = "#4B5563"
+    text_muted = "#6B7280"
+    btn_bg = "#0A0A0C"
+    btn_text = "#F5F5F7"
+    btn_hover_bg = "#1F2937"
+    grid_dot = "rgba(10, 10, 12, 0.09)"
+    scan_glow = "rgba(10, 10, 12, 0.03)"
+    card_shadow = "0 20px 40px -15px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 1)"
     color_scheme = "light"
 
 st.markdown(f"""
     <style>
-    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
 
     :root {{
         color-scheme: {color_scheme};
+        --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
     }}
 
-    @keyframes floatSlow {{
-        0%, 100% {{ transform: translate3d(0, 0px, 0); }}
-        50% {{ transform: translate3d(0, -6px, 0); }}
+    @keyframes matrixDrift {{
+        0% {{ background-position: 0px 0px; }}
+        100% {{ background-position: 32px 32px; }}
     }}
 
-    @keyframes auroraFlow {{
-        0% {{ transform: translate3d(-2%, 0%, 0) scale(1.02); opacity: 0.85; }}
-        50% {{ transform: translate3d(2%, -1.5%, 0) scale(1.05); opacity: 1; }}
-        100% {{ transform: translate3d(-2%, 0%, 0) scale(1.02); opacity: 0.85; }}
+    @keyframes smoothReveal {{
+        from {{
+            opacity: 0;
+            transform: translate3d(0, 14px, 0);
+        }}
+        to {{
+            opacity: 1;
+            transform: translate3d(0, 0, 0);
+        }}
     }}
 
-    @keyframes fadeSlideUp {{
-        from {{ opacity: 0; transform: translate3d(0, 14px, 0); }}
-        to {{ opacity: 1; transform: translate3d(0, 0, 0); }}
+    @keyframes pulseDot {{
+        0%, 100% {{ opacity: 1; transform: scale(1); }}
+        50% {{ opacity: 0.4; transform: scale(0.85); }}
     }}
 
     .stApp, [data-testid="stAppViewContainer"] {{
-        background: {sky_gradient} !important;
-        background-attachment: fixed !important;
+        background-color: {bg_primary} !important;
+        background-image: radial-gradient({grid_dot} 1px, transparent 1px) !important;
+        background-size: 32px 32px !important;
+        animation: matrixDrift 24s linear infinite;
         color: {text_primary} !important;
         font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
     }}
@@ -653,237 +685,340 @@ st.markdown(f"""
         background: transparent !important;
     }}
 
-    .aurora-ribbon-container {{
-        position: fixed;
-        inset: 0;
-        pointer-events: none;
-        z-index: 0;
-        overflow: hidden;
-    }}
-    .aurora-svg {{
-        width: 112%;
-        height: 112%;
-        margin-left: -4%;
-        animation: auroraFlow 16s ease-in-out infinite;
-        filter: blur(20px);
-        will-change: transform, opacity;
-    }}
-
     .block-container {{
-        position: relative;
-        z-index: 2;
-        padding-top: 2.2rem !important;
-        animation: fadeSlideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        max-width: 1180px !important;
+        padding-top: 1.8rem !important;
+        padding-bottom: 4rem !important;
+        animation: smoothReveal 0.65s var(--ease-out-expo) both;
     }}
 
     section[data-testid="stSidebar"], section[data-testid="stSidebar"] > div {{
-        background: {glass_sidebar} !important;
-        backdrop-filter: blur(28px) saturate(180%) !important;
-        -webkit-backdrop-filter: blur(28px) saturate(180%) !important;
-        border-right: 1px solid {specular_border} !important;
-        box-shadow: {shadow_3d} !important;
+        background: {bg_sidebar} !important;
+        backdrop-filter: blur(24px) saturate(160%) !important;
+        -webkit-backdrop-filter: blur(24px) saturate(160%) !important;
+        border-right: 1px solid {border_subtle} !important;
     }}
 
-    .stApp h1, .stApp h2, .stApp h3, .stApp h4, .stApp h5, .stApp h6,
+    .stApp h1, .stApp h2, .stApp h3, .stApp h4,
     .stApp p, .stApp span, .stApp label, .stApp li,
     [data-testid="stMarkdownContainer"] p,
     [data-testid="stMarkdownContainer"] li,
-    [data-testid="stMarkdownContainer"] strong,
-    [data-testid="stCaptionContainer"] {{
+    [data-testid="stMarkdownContainer"] strong {{
         color: {text_primary} !important;
     }}
+    [data-testid="stCaptionContainer"] p {{
+        color: {text_secondary} !important;
+    }}
 
-    .ios-pill-badge {{
+    .capsule-nav {{
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: {bg_elevated};
+        backdrop-filter: blur(24px) saturate(180%);
+        -webkit-backdrop-filter: blur(24px) saturate(180%);
+        border: 1px solid {border_subtle};
+        border-radius: 999px;
+        padding: 10px 22px;
+        margin-bottom: 2.2rem;
+        box-shadow: {card_shadow};
+        transition: border-color 0.3s var(--ease-out-expo), transform 0.3s var(--ease-out-expo);
+    }}
+    .capsule-nav:hover {{
+        border-color: {border_strong};
+    }}
+    .capsule-brand {{
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.78rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        color: {text_primary} !important;
+    }}
+    .capsule-orb {{
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: {btn_bg};
+        color: {btn_text} !important;
         display: inline-flex;
         align-items: center;
-        gap: 8px;
-        padding: 7px 18px;
-        border-radius: 999px;
-        background: rgba(15, 23, 42, 0.38);
-        border: 1px solid rgba(255, 255, 255, 0.45);
-        backdrop-filter: blur(18px);
-        -webkit-backdrop-filter: blur(18px);
-        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.18), inset 0 1px 0 rgba(255,255,255,0.4);
-        font-size: 0.82rem;
+        justify-content: center;
+        font-size: 0.75rem;
         font-weight: 700;
-        color: #FFFFFF !important;
-        margin-bottom: 1rem;
-        animation: floatSlow 5s ease-in-out infinite;
     }}
-
-    .hero-headline {{
-        font-size: 3.1rem;
-        font-weight: 800;
-        line-height: 1.1;
-        letter-spacing: -0.03em;
-        color: {hero_text} !important;
-        text-shadow: 0 4px 24px rgba(15, 23, 42, 0.28);
-        margin-bottom: 0.65rem;
-    }}
-
-    .hero-headline-accent {{
-        background: {accent_word_grad};
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        filter: drop-shadow(0 2px 10px rgba(15, 23, 42, 0.22));
-    }}
-
-    .hero-subcopy {{
-        font-size: 1.04rem;
-        line-height: 1.6;
-        color: {hero_sub} !important;
-        text-shadow: 0 2px 14px rgba(15, 23, 42, 0.35);
-        max-width: 700px;
-        margin-bottom: 1.6rem;
-        font-weight: 500;
-    }}
-
-    .spatial-card-grid {{
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-        gap: 14px;
-        margin-bottom: 1.8rem;
-    }}
-
-    .spatial-glass-card {{
-        background: {glass_surface};
-        backdrop-filter: blur(26px) saturate(180%);
-        -webkit-backdrop-filter: blur(26px) saturate(180%);
-        border: 1px solid {specular_border};
-        border-radius: 22px;
-        padding: 15px 18px;
-        box-shadow: {shadow_3d};
-        transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease;
+    .capsule-links {{
         display: flex;
+        gap: 20px;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.72rem;
+        letter-spacing: 0.06em;
+        color: {text_secondary} !important;
+    }}
+    .capsule-status {{
+        display: inline-flex;
         align-items: center;
-        gap: 13px;
+        gap: 7px;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.70rem;
+        padding: 4px 12px;
+        border-radius: 999px;
+        border: 1px solid {border_subtle};
+        background: {bg_card};
+        color: {text_primary} !important;
+    }}
+    .status-dot {{
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #10B981;
+        animation: pulseDot 2s infinite;
     }}
 
-    .spatial-glass-card:hover {{
-        transform: translate3d(0, -5px, 0) scale(1.015);
-        box-shadow: 0 24px 48px rgba(15, 23, 42, 0.24), inset 0 1.5px 1px rgba(255, 255, 255, 0.9);
+    .hero-grid {{
+        display: grid;
+        grid-template-columns: 1.55fr 0.85fr;
+        gap: 28px;
+        align-items: center;
+        margin-bottom: 2.2rem;
+    }}
+    @media (max-width: 900px) {{
+        .hero-grid {{ grid-template-columns: 1fr; }}
     }}
 
-    .spatial-icon-orb {{
-        width: 44px;
-        height: 44px;
-        border-radius: 14px;
-        background: linear-gradient(135deg, rgba(99, 102, 241, 0.22), rgba(168, 85, 247, 0.22));
-        border: 1px solid {specular_border};
+    .mono-eyebrow {{
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.74rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: {text_secondary} !important;
+        margin-bottom: 0.6rem;
+    }}
+
+    .editorial-title {{
+        font-size: 3.35rem;
+        font-weight: 700;
+        line-height: 1.06;
+        letter-spacing: -0.03em;
+        color: {text_primary} !important;
+        margin-bottom: 0.5rem;
+    }}
+    .editorial-serif-italic {{
+        font-family: 'Instrument Serif', Georgia, serif !important;
+        font-style: italic;
+        font-weight: 400;
+        font-size: 3.7rem;
+        letter-spacing: -0.01em;
+    }}
+
+    .editorial-role-line {{
+        font-size: 1.35rem;
+        color: {text_secondary} !important;
+        margin-bottom: 1rem;
+        font-weight: 400;
+    }}
+    .editorial-role-line strong {{
+        font-family: 'Instrument Serif', Georgia, serif !important;
+        font-style: italic;
+        font-weight: 400;
+        font-size: 1.7rem;
+        color: {text_primary} !important;
+    }}
+
+    .editorial-subcopy {{
+        font-size: 0.96rem;
+        line-height: 1.65;
+        color: {text_secondary} !important;
+        max-width: 600px;
+    }}
+
+    .specimen-card {{
+        background: {bg_card};
+        backdrop-filter: blur(24px);
+        border: 1px solid {border_subtle};
+        border-radius: 22px;
+        padding: 18px 20px;
+        box-shadow: {card_shadow};
+        transition: transform 0.45s var(--ease-out-expo), border-color 0.35s ease, box-shadow 0.45s var(--ease-out-expo);
+        will-change: transform;
+    }}
+    .specimen-card:hover {{
+        transform: translate3d(0, -6px, 0) rotateX(2deg) rotateY(-2deg);
+        border-color: {border_strong};
+    }}
+    .specimen-header {{
         display: flex;
+        justify-content: space-between;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.68rem;
+        letter-spacing: 0.08em;
+        color: {text_muted} !important;
+        border-bottom: 1px solid {border_subtle};
+        padding-bottom: 10px;
+        margin-bottom: 14px;
+    }}
+    .specimen-visual {{
+        height: 112px;
+        border-radius: 14px;
+        border: 1px solid {border_subtle};
+        background: linear-gradient(135deg, {scan_glow} 0%, transparent 100%);
+        display: flex;
+        flex-direction: column;
         align-items: center;
         justify-content: center;
-        font-size: 1.25rem;
-        box-shadow: 0 6px 14px rgba(15, 23, 42, 0.12);
-        flex-shrink: 0;
+        margin-bottom: 14px;
+        position: relative;
+        overflow: hidden;
     }}
-
-    .spatial-card-title {{
-        font-weight: 700;
-        font-size: 0.94rem;
+    .specimen-monogram {{
+        font-family: 'Instrument Serif', Georgia, serif;
+        font-style: italic;
+        font-size: 2.5rem;
+        letter-spacing: 0.04em;
         color: {text_primary} !important;
-        margin: 0 0 2px 0;
+    }}
+    .specimen-sub-tag {{
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.65rem;
+        letter-spacing: 0.14em;
+        color: {text_secondary} !important;
+        margin-top: 2px;
+    }}
+    .specimen-footer {{
+        display: flex;
+        justify-content: space-between;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.67rem;
+        color: {text_secondary} !important;
     }}
 
-    .spatial-card-sub {{
-        font-size: 0.79rem;
+    .bento-grid {{
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 14px;
+        margin-bottom: 2rem;
+    }}
+    .bento-card {{
+        background: {bg_card};
+        backdrop-filter: blur(20px);
+        border: 1px solid {border_subtle};
+        border-radius: 18px;
+        padding: 16px 18px;
+        box-shadow: {card_shadow};
+        transition: transform 0.35s var(--ease-out-expo), border-color 0.3s ease, background 0.3s ease;
+        will-change: transform;
+    }}
+    .bento-card:hover {{
+        transform: translate3d(0, -4px, 0);
+        border-color: {border_strong};
+        background: {bg_card_hover};
+    }}
+    .bento-num {{
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.68rem;
+        letter-spacing: 0.1em;
+        color: {text_muted} !important;
+        margin-bottom: 6px;
+    }}
+    .bento-title {{
+        font-weight: 700;
+        font-size: 0.96rem;
+        color: {text_primary} !important;
+        margin: 0 0 3px 0;
+    }}
+    .bento-sub {{
+        font-size: 0.80rem;
         color: {text_secondary} !important;
         margin: 0;
     }}
 
     .stTabs [data-baseweb="tab-list"] {{
-        background: {glass_card} !important;
-        backdrop-filter: blur(22px) !important;
-        border: 1px solid {specular_border} !important;
+        background: {bg_card} !important;
+        backdrop-filter: blur(20px) !important;
+        border: 1px solid {border_subtle} !important;
         border-radius: 999px !important;
         padding: 5px !important;
         gap: 6px !important;
-        box-shadow: {shadow_3d} !important;
         width: fit-content;
+        margin-bottom: 1.2rem;
     }}
     button[data-baseweb="tab"] {{
         border-radius: 999px !important;
         padding: 8px 22px !important;
         background: transparent !important;
-        color: {text_primary} !important;
-        font-weight: 700 !important;
-        transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1) !important;
+        font-family: 'JetBrains Mono', monospace !important;
+        font-size: 0.78rem !important;
+        letter-spacing: 0.04em !important;
+        color: {text_secondary} !important;
+        transition: all 0.3s var(--ease-out-expo) !important;
         border: none !important;
     }}
     button[data-baseweb="tab"][aria-selected="true"] {{
-        background: {pill_bg} !important;
-        color: {pill_text} !important;
-        box-shadow: 0 6px 18px rgba(15, 23, 42, 0.16) !important;
+        background: {btn_bg} !important;
+        color: {btn_text} !important;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25) !important;
     }}
     button[data-baseweb="tab"][aria-selected="true"] p {{
-        color: {pill_text} !important;
+        color: {btn_text} !important;
     }}
     [data-baseweb="tab-highlight"] {{
         display: none !important;
     }}
 
     div[data-baseweb="textarea"], div[data-baseweb="input"] {{
-        background: {glass_surface} !important;
-        backdrop-filter: blur(26px) saturate(180%) !important;
-        -webkit-backdrop-filter: blur(26px) saturate(180%) !important;
-        border: 1.5px solid {specular_border} !important;
-        border-radius: 18px !important;
-        box-shadow: {shadow_3d} !important;
-        transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease !important;
-        overflow: hidden !important;
+        background: {bg_card} !important;
+        backdrop-filter: blur(20px) !important;
+        border: 1px solid {border_subtle} !important;
+        border-radius: 16px !important;
+        transition: border-color 0.25s var(--ease-out-expo), box-shadow 0.25s var(--ease-out-expo) !important;
     }}
     div[data-baseweb="textarea"]:focus-within, div[data-baseweb="input"]:focus-within {{
-        border-color: {focus_border} !important;
-        box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.25), {shadow_3d} !important;
-        transform: translate3d(0, -1px, 0);
+        border-color: {border_strong} !important;
+        box-shadow: 0 0 0 2px {border_subtle} !important;
     }}
     .stTextArea textarea, .stTextInput input {{
         background: transparent !important;
         color: {text_primary} !important;
         caret-color: {text_primary} !important;
-        border: none !important;
-        padding: 14px 16px !important;
-        font-size: 0.96rem !important;
-        line-height: 1.55 !important;
+        font-size: 0.94rem !important;
+        line-height: 1.6 !important;
     }}
     .stTextArea textarea::placeholder, .stTextInput input::placeholder {{
-        color: {placeholder_color} !important;
+        color: {text_muted} !important;
         opacity: 1 !important;
     }}
 
     div[data-baseweb="select"] > div {{
-        background: {glass_surface} !important;
-        backdrop-filter: blur(22px) !important;
+        background: {bg_card} !important;
         color: {text_primary} !important;
-        border: 1.5px solid {specular_border} !important;
-        border-radius: 16px !important;
-        box-shadow: {shadow_3d} !important;
+        border: 1px solid {border_subtle} !important;
+        border-radius: 14px !important;
     }}
     div[data-baseweb="select"] span, div[data-baseweb="select"] svg {{
         color: {text_primary} !important;
         fill: {text_primary} !important;
     }}
     ul[data-baseweb="menu"] {{
-        background: {glass_surface} !important;
-        backdrop-filter: blur(28px) !important;
-        border: 1px solid {specular_border} !important;
-        border-radius: 16px !important;
-        box-shadow: {shadow_3d} !important;
+        background: {bg_elevated} !important;
+        backdrop-filter: blur(24px) !important;
+        border: 1px solid {border_subtle} !important;
+        border-radius: 14px !important;
     }}
     ul[data-baseweb="menu"] li {{
         color: {text_primary} !important;
     }}
 
     [data-testid="stFileUploaderDropzone"] {{
-        background: {glass_surface} !important;
-        backdrop-filter: blur(24px) !important;
-        border: 1.5px dashed {focus_border} !important;
-        border-radius: 18px !important;
-        box-shadow: {shadow_3d} !important;
-        transition: transform 0.28s ease, border-color 0.28s ease !important;
+        background: {bg_card} !important;
+        border: 1px dashed {border_strong} !important;
+        border-radius: 16px !important;
+        transition: transform 0.3s var(--ease-out-expo), border-color 0.3s ease !important;
     }}
     [data-testid="stFileUploaderDropzone"]:hover {{
         transform: translate3d(0, -2px, 0);
+        border-color: {text_primary} !important;
     }}
     [data-testid="stFileUploaderDropzone"] span,
     [data-testid="stFileUploaderDropzone"] small,
@@ -891,95 +1026,77 @@ st.markdown(f"""
         color: {text_primary} !important;
     }}
     [data-testid="stFileUploaderDropzone"] button {{
-        background: {pill_bg} !important;
-        color: {pill_text} !important;
+        background: {btn_bg} !important;
+        color: {btn_text} !important;
         border-radius: 999px !important;
-        border: 1px solid {specular_border} !important;
-        font-weight: 700 !important;
-        box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12) !important;
+        border: none !important;
+        font-family: 'JetBrains Mono', monospace !important;
+        font-size: 0.76rem !important;
     }}
 
     .stButton > button, .stDownloadButton > button {{
-        background: {pill_bg} !important;
-        color: {pill_text} !important;
-        border: 1px solid rgba(255, 255, 255, 0.95) !important;
+        background: {btn_bg} !important;
+        color: {btn_text} !important;
+        border: 1px solid {border_strong} !important;
         border-radius: 999px !important;
-        padding: 0.72rem 1.9rem !important;
-        font-weight: 700 !important;
+        padding: 0.65rem 1.75rem !important;
+        font-weight: 600 !important;
+        font-size: 0.88rem !important;
         letter-spacing: -0.01em !important;
-        box-shadow: 0 10px 24px rgba(15, 23, 42, 0.18), inset 0 1.5px 1px #FFFFFF !important;
-        transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease !important;
+        transition: transform 0.3s var(--ease-out-expo), background 0.25s ease, box-shadow 0.3s ease !important;
+        will-change: transform;
     }}
     .stButton > button p, .stDownloadButton > button p {{
-        color: {pill_text} !important;
+        color: {btn_text} !important;
     }}
     .stButton > button:hover, .stDownloadButton > button:hover {{
-        transform: translate3d(0, -3px, 0) scale(1.02);
-        box-shadow: 0 16px 32px rgba(15, 23, 42, 0.26) !important;
+        background: {btn_hover_bg} !important;
+        transform: translate3d(0, -2px, 0) scale(1.015);
+        box-shadow: 0 12px 26px rgba(0, 0, 0, 0.22) !important;
     }}
 
     .stAlert {{
-        background: {glass_surface} !important;
-        backdrop-filter: blur(28px) saturate(180%) !important;
-        border: 1.5px solid {specular_border} !important;
-        border-radius: 20px !important;
-        box-shadow: {shadow_3d} !important;
+        background: {bg_card} !important;
+        backdrop-filter: blur(22px) !important;
+        border: 1px solid {border_strong} !important;
+        border-radius: 16px !important;
     }}
     .stAlert p, .stAlert span, .stAlert li {{
         color: {text_primary} !important;
     }}
 
-    .telemetry-box {{
-        background: {glass_card};
-        border: 1px solid {specular_border};
+    .sidebar-telemetry {{
+        background: {bg_card};
+        border: 1px solid {border_subtle};
         border-radius: 14px;
-        padding: 10px 14px;
-        font-size: 0.80rem;
-        margin-top: 10px;
-        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+        padding: 12px 14px;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.73rem;
+        line-height: 1.65;
+        margin-top: 12px;
+        color: {text_secondary} !important;
     }}
     </style>
-
-    <!-- 3D Luminous Flowing Aurora Silk Ribbon SVG -->
-    <div class="aurora-ribbon-container">
-        <svg class="aurora-svg" viewBox="0 0 1440 900" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-            <defs>
-                <linearGradient id="ribbonGrad1" x1="0%" y1="80%" x2="100%" y2="15%">
-                    <stop offset="0%" stop-color="#FDE047" stop-opacity="0.72"/>
-                    <stop offset="35%" stop-color="#F472B6" stop-opacity="0.68"/>
-                    <stop offset="70%" stop-color="#818CF8" stop-opacity="0.72"/>
-                    <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.78"/>
-                </linearGradient>
-                <linearGradient id="ribbonGrad2" x1="10%" y1="90%" x2="95%" y2="10%">
-                    <stop offset="0%" stop-color="#FB923C" stop-opacity="0.62"/>
-                    <stop offset="50%" stop-color="#E879F9" stop-opacity="0.62"/>
-                    <stop offset="100%" stop-color="#60A5FA" stop-opacity="0.68"/>
-                </linearGradient>
-            </defs>
-            <path d="M-120,760 C220,720 420,420 760,410 C1080,400 1240,180 1560,60 L1560,240 C1240,360 1080,560 760,570 C420,580 220,840 -120,880 Z" fill="url(#ribbonGrad1)"/>
-            <path d="M-120,810 C250,760 460,470 790,460 C1110,450 1270,230 1560,110 L1560,210 C1270,330 1110,530 790,540 C460,550 250,820 -120,860 Z" fill="url(#ribbonGrad2)"/>
-        </svg>
-    </div>
 """, unsafe_allow_html=True)
 
 
 # ---------------------------------------------------------
 # Sidebar Configuration & Language Switcher
 # ---------------------------------------------------------
-st.sidebar.title("🔮 VERA-TRI Spatial")
-st.sidebar.caption("Socratic Box, Speech Auth & Grading Suite")
+st.sidebar.markdown("### ◈ VERA-TRI // OS")
+st.sidebar.caption("KINETIC SOCRATIC & SPEECH ENGINE")
 
 theme_choice = st.sidebar.radio(
-    "🎨 " + TRANSLATIONS[st.session_state.selected_lang]["theme_label"],
-    ["☀️ Spatial Sky (Light)", "🌙 Spatial Midnight (Dark)"],
-    index=1 if is_dark else 0
+    TRANSLATIONS[st.session_state.selected_lang]["theme_label"],
+    ["● OBSIDIAN DARK", "○ EDITORIAL LIGHT"],
+    index=0 if is_dark else 1
 )
 if theme_choice != st.session_state.theme_mode:
     st.session_state.theme_mode = theme_choice
     st.rerun()
 
 lang_choice = st.sidebar.selectbox(
-    "🌐 " + TRANSLATIONS[st.session_state.selected_lang]["lang_label"],
+    TRANSLATIONS[st.session_state.selected_lang]["lang_label"],
     ["English", "Indonesian", "Javanese"],
     index=["English", "Indonesian", "Javanese"].index(st.session_state.selected_lang)
 )
@@ -990,7 +1107,7 @@ if lang_choice != st.session_state.selected_lang:
 t = TRANSLATIONS[st.session_state.selected_lang]
 
 role_choice = st.sidebar.radio(
-    "⚙️ " + t["role_label"],
+    t["role_label"],
     [t["role_student"], t["role_teacher"]]
 )
 
@@ -1001,12 +1118,12 @@ active_openai_key = api_key_input or os.environ.get("OPENAI_API_KEY")
 engine_badge = t["status_engine_live"] if (HAS_OPENAI and active_openai_key) else t["status_engine_mock"]
 
 st.sidebar.markdown(f"""
-    <div class="telemetry-box">
-        <strong>System Telemetry</strong><br>
-        • Tutor Engine: {engine_badge}<br>
-        • Language: <strong>{st.session_state.selected_lang}</strong><br>
-        • Docs & OCR: PDF, DOCX, XLSX, IMG<br>
-        • Audio: 16kHz PyAV + 20s Chunks
+    <div class="sidebar-telemetry">
+        <strong style="color:{text_primary};">SYSTEM TELEMETRY</strong><br>
+        ENGINE : {engine_badge}<br>
+        LOCALE : {st.session_state.selected_lang.upper()}<br>
+        OCR    : {'READY' if (HAS_TESSERACT or HAS_GEMINI) else 'TEXT-ONLY'}<br>
+        AUDIO  : {'16KHZ PYAV 20S' if (HAS_AV and HAS_SR) else 'MANUAL MODE'}
     </div>
 """, unsafe_allow_html=True)
 
@@ -1162,38 +1279,54 @@ verifier = AuthenticityVerifier(threshold=0.40)
 
 
 # ---------------------------------------------------------
-# Reusable Spatial Feature Strip Component
+# Reusable Kinetic Header & Bento Strip Components
 # ---------------------------------------------------------
-def render_spatial_feature_strip(t_dict):
+def render_top_capsule(mode_label: str, status_text: str):
     st.markdown(f"""
-        <div class="spatial-card-grid">
-            <div class="spatial-glass-card">
-                <div class="spatial-icon-orb">📚</div>
-                <div>
-                    <p class="spatial-card-title">{t_dict["feat1_title"]}</p>
-                    <p class="spatial-card-sub">{t_dict["feat1_sub"]}</p>
-                </div>
+        <div class="capsule-nav">
+            <div class="capsule-brand">
+                <span class="capsule-orb">◈</span>
+                <span>VERA-TRI</span>
             </div>
-            <div class="spatial-glass-card">
-                <div class="spatial-icon-orb">🧊</div>
-                <div>
-                    <p class="spatial-card-title">{t_dict["feat2_title"]}</p>
-                    <p class="spatial-card-sub">{t_dict["feat2_sub"]}</p>
-                </div>
+            <div class="capsule-links">
+                <span>SANDBOX</span>
+                <span>•</span>
+                <span>OCR + SPEECH</span>
+                <span>•</span>
+                <span>COSINE ≥ 0.40</span>
+                <span>•</span>
+                <span>{mode_label.upper()}</span>
             </div>
-            <div class="spatial-glass-card">
-                <div class="spatial-icon-orb">🛡️</div>
-                <div>
-                    <p class="spatial-card-title">{t_dict["feat3_title"]}</p>
-                    <p class="spatial-card-sub">{t_dict["feat3_sub"]}</p>
-                </div>
+            <div class="capsule-status">
+                <span class="status-dot"></span>
+                <span>{status_text}</span>
             </div>
-            <div class="spatial-glass-card">
-                <div class="spatial-icon-orb">✨</div>
-                <div>
-                    <p class="spatial-card-title">{t_dict["feat4_title"]}</p>
-                    <p class="spatial-card-sub">{t_dict["feat4_sub"]}</p>
-                </div>
+        </div>
+    """, unsafe_allow_html=True)
+
+
+def render_bento_strip(t_dict):
+    st.markdown(f"""
+        <div class="bento-grid">
+            <div class="bento-card">
+                <div class="bento-num">{t_dict["feat1_num"]} // BOUNDARY</div>
+                <p class="bento-title">{t_dict["feat1_title"]}</p>
+                <p class="bento-sub">{t_dict["feat1_sub"]}</p>
+            </div>
+            <div class="bento-card">
+                <div class="bento-num">{t_dict["feat2_num"]} // PEDAGOGY</div>
+                <p class="bento-title">{t_dict["feat2_title"]}</p>
+                <p class="bento-sub">{t_dict["feat2_sub"]}</p>
+            </div>
+            <div class="bento-card">
+                <div class="bento-num">{t_dict["feat3_num"]} // AUTHENTICITY</div>
+                <p class="bento-title">{t_dict["feat3_title"]}</p>
+                <p class="bento-sub">{t_dict["feat3_sub"]}</p>
+            </div>
+            <div class="bento-card">
+                <div class="bento-num">{t_dict["feat4_num"]} // ASSESSMENT</div>
+                <p class="bento-title">{t_dict["feat4_title"]}</p>
+                <p class="bento-sub">{t_dict["feat4_sub"]}</p>
             </div>
         </div>
     """, unsafe_allow_html=True)
@@ -1203,13 +1336,35 @@ def render_spatial_feature_strip(t_dict):
 # STUDENT MODE INTERFACE
 # ---------------------------------------------------------
 if role_choice == t["role_student"]:
+    render_top_capsule(t["role_student"], engine_badge)
+
+    attempts_used = st.session_state.auth_attempts
     st.markdown(f"""
-        <div class="ios-pill-badge">{t["pill_badge"]}</div>
-        <div class="hero-headline">{t["title_line1"]}<br><span class="hero-headline-accent">{t["title_line2"]}</span></div>
-        <div class="hero-subcopy">{t["subtitle"]}</div>
+        <div class="hero-grid">
+            <div>
+                <div class="mono-eyebrow">{t["eyebrow"]}</div>
+                <div class="editorial-title">{t["title_prefix"]} <span class="editorial-serif-italic">{t["title_italic"]}</span></div>
+                <div class="editorial-role-line">{t["title_role_pre"]} <strong>{t["title_role_bold"]}</strong> {t["title_role_post"]}</div>
+                <div class="editorial-subcopy">{t["subtitle"]}</div>
+            </div>
+            <div class="specimen-card">
+                <div class="specimen-header">
+                    <span>@VERA-TRI.CORE</span>
+                    <span>01 // SPECIMEN</span>
+                </div>
+                <div class="specimen-visual">
+                    <div class="specimen-monogram">Veritas</div>
+                    <div class="specimen-sub-tag">TF-IDF • PYAV • OCR</div>
+                </div>
+                <div class="specimen-footer">
+                    <span>ATTEMPTS: {attempts_used}/3</span>
+                    <span>THRESHOLD: 0.40</span>
+                </div>
+            </div>
+        </div>
     """, unsafe_allow_html=True)
 
-    render_spatial_feature_strip(t)
+    render_bento_strip(t)
 
     tab1, tab2 = st.tabs([t["tab_sandbox"], t["tab_verify"]])
 
@@ -1222,27 +1377,27 @@ if role_choice == t["role_student"]:
             st.session_state.demo_mat = preset["material"]
             st.session_state.demo_sub = preset["submission"]
 
-        st.subheader(t["mat_header"])
+        st.markdown(f"#### {t['mat_header']}")
         st.caption(t["mat_caption"])
 
         mat_file = st.file_uploader(t["mat_uploader"], type=["txt", "md", "pdf", "docx", "xlsx", "csv"], key="stu_mat")
         mat_text = read_uploaded_file(mat_file) if mat_file else st.session_state.demo_mat
 
         learning_material = st.text_area(
-            "Materi / Reference Text:",
+            "Reference Material Scope:",
             value=mat_text,
-            height=150,
+            height=145,
             placeholder=t["mat_placeholder"]
         )
 
-        st.subheader(t["sub_header"])
+        st.markdown(f"#### {t['sub_header']}")
         st.caption(t["sub_caption"])
 
         sub_file = st.file_uploader(t["sub_uploader"], type=["txt", "md", "pdf", "docx", "xlsx", "csv"], key="stu_sub")
         sub_text = read_uploaded_file(sub_file) if sub_file else st.session_state.demo_sub
 
         student_submission = st.text_area(
-            "Jawaban / Submission Text:",
+            "Student Submission:",
             value=sub_text,
             height=120,
             placeholder=t["sub_placeholder"]
@@ -1297,7 +1452,7 @@ if role_choice == t["role_student"]:
         original_doc = st.text_area(
             "Reference Assignment Text (Review or Edit):",
             key="verify_orig_text",
-            height=150,
+            height=145,
             placeholder=t["orig_placeholder"]
         )
 
@@ -1334,7 +1489,7 @@ if role_choice == t["role_student"]:
                     st.audio(audio_recording["bytes"])
                     rec_id = audio_recording.get("id") or hash(audio_recording["bytes"])
                     if rec_id != st.session_state.last_audio_id:
-                        with st.spinner("Converting to 16kHz WAV & transcribing 20s chunks..."):
+                        with st.spinner("Resampling to 16kHz PCM WAV & transcribing 20s segments..."):
                             transcribed = transcribe_long_audio_chunked(
                                 audio_recording["bytes"],
                                 spoken_lang=spoken_lang
@@ -1380,7 +1535,7 @@ if role_choice == t["role_student"]:
                     st.session_state.verify_status = "voided" if st.session_state.auth_attempts >= 3 else "failed"
 
         if st.session_state.verify_score is not None:
-            st.markdown(f"#### Cosine Similarity Score: **{st.session_state.verify_score:.4f}** (Threshold: ≥ 0.40)")
+            st.markdown(f"#### Cosine Similarity Score: `{st.session_state.verify_score:.4f}` (Threshold: `≥ 0.40`)")
             if st.session_state.verify_status == "passed":
                 st.success(t["ver_pass"])
             elif st.session_state.verify_status == "failed":
@@ -1394,16 +1549,36 @@ if role_choice == t["role_student"]:
 # TEACHER MODE INTERFACE (PASSWORD-PROTECTED)
 # ---------------------------------------------------------
 else:
+    render_top_capsule(t["role_teacher"], engine_badge)
+
     st.markdown(f"""
-        <div class="ios-pill-badge">{t["pill_badge"]}</div>
-        <div class="hero-headline">{t["teacher_title_1"]}<br><span class="hero-headline-accent">{t["teacher_title_2"]}</span></div>
-        <div class="hero-subcopy">{t["teacher_sub"]}</div>
+        <div class="hero-grid">
+            <div>
+                <div class="mono-eyebrow">EDUCATOR CLEARANCE // @VERA-TRI.STUDIO</div>
+                <div class="editorial-title">{t["teacher_title_1"]} <span class="editorial-serif-italic">{t["teacher_title_2"]}</span></div>
+                <div class="editorial-subcopy">{t["teacher_sub"]}</div>
+            </div>
+            <div class="specimen-card">
+                <div class="specimen-header">
+                    <span>PORTAL.SECURITY</span>
+                    <span>02 // RUBRIC</span>
+                </div>
+                <div class="specimen-visual">
+                    <div class="specimen-monogram">Studio</div>
+                    <div class="specimen-sub-tag">RUBRIC • AUDIT • HOTS</div>
+                </div>
+                <div class="specimen-footer">
+                    <span>STATUS: {'UNLOCKED' if st.session_state.teacher_authenticated else 'LOCKED'}</span>
+                    <span>MODE: EDUCATOR</span>
+                </div>
+            </div>
+        </div>
     """, unsafe_allow_html=True)
 
-    render_spatial_feature_strip(t)
+    render_bento_strip(t)
 
     if not st.session_state.teacher_authenticated:
-        st.subheader(t["pwd_title"])
+        st.markdown(f"#### {t['pwd_title']}")
         pwd = st.text_input(t["pwd_label"], type="password")
         if st.button(t["btn_login"]):
             if pwd == "veratri2026":
@@ -1412,10 +1587,13 @@ else:
             else:
                 st.error(t["err_pwd"])
     else:
-        st.success(t["badge_authenticated"])
-        if st.button(t["btn_logout"]):
-            st.session_state.teacher_authenticated = False
-            st.rerun()
+        col_auth1, col_auth2 = st.columns([3, 1])
+        with col_auth1:
+            st.success(t["badge_authenticated"])
+        with col_auth2:
+            if st.button(t["btn_logout"]):
+                st.session_state.teacher_authenticated = False
+                st.rerun()
 
         st.divider()
 
@@ -1428,23 +1606,23 @@ else:
         # OPTION 1: AI GRADING ASSISTANT
         # -----------------------------------------------------
         if teacher_option == t["teacher_opt1"]:
-            st.subheader(t["rubric_header"])
+            st.markdown(f"#### {t['rubric_header']}")
             rub_file = st.file_uploader(t["rubric_uploader"], type=["txt", "md", "pdf", "docx", "xlsx", "csv"], key="rub_file")
             rub_text = read_uploaded_file(rub_file) if rub_file else ""
             rubric_input = st.text_area(
-                "Rubric / Key:",
+                "Rubric / Answer Key:",
                 value=rub_text,
                 height=130,
                 placeholder=t["rubric_placeholder"]
             )
 
-            st.subheader(t["grade_sub_header"])
+            st.markdown(f"#### {t['grade_sub_header']}")
             gsub_file = st.file_uploader(t["grade_sub_uploader"], type=["txt", "md", "pdf", "docx", "xlsx", "csv"], key="gsub_file")
             gsub_text = read_uploaded_file(gsub_file) if gsub_file else ""
             grade_sub_input = st.text_area(
                 "Student Submission:",
                 value=gsub_text,
-                height=150,
+                height=145,
                 placeholder=t["grade_sub_placeholder"]
             )
 
